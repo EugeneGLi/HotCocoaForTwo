@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dj0tuhjlpeowu"]
+
+[ext_resource type="PackedScene" uid="uid://cai0m5xuone5r" path="res://scenes/KitchenIngredients/ingredient.tscn" id="1_677wg"]
+
+[node name="Chocolate" unique_id=993039001 instance=ExtResource("1_677wg")]
+
+[node name="CollisionBox" parent="GrabbableTemplate" parent_id_path=PackedInt32Array(1450439087) index="1" unique_id=1875963700 groups=["Choppable"]]
+
+[editable path="GrabbableTemplate"]

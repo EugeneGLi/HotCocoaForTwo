@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cx5iaq2mjorde"
-path="res://.godot/imported/knife_PNG1512-495464114.png-9d902d077156a620ed396e5836086ff2.ctex"
+uid="uid://cji2pt5uf8gbn"
+path="res://.godot/imported/Pot2.png-943ef7d2f32f90c2c313b04c8ee5b8f0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Kitchen/knife_PNG1512-495464114.png"
-dest_files=["res://.godot/imported/knife_PNG1512-495464114.png-9d902d077156a620ed396e5836086ff2.ctex"]
+source_file="res://assets/Kitchen/Pot/Pot2.png"
+dest_files=["res://.godot/imported/Pot2.png-943ef7d2f32f90c2c313b04c8ee5b8f0.ctex"]
 
 [params]
 

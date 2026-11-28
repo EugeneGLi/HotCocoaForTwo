@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bjhawf5rwu08h"]
 
 [ext_resource type="Script" uid="uid://clcky7m2pkntc" path="res://scripts/kitchen/movable objects/knife.gd" id="1_5o4cd"]
-[ext_resource type="PackedScene" uid="uid://clgm0opwuomqn" path="res://scenes/KitchenInteractables/grabbable.tscn" id="1_ufhdc"]
-[ext_resource type="Texture2D" uid="uid://cx5iaq2mjorde" path="res://assets/Kitchen/knife_PNG1512-495464114.png" id="2_syuqf"]
+[ext_resource type="PackedScene" uid="uid://clgm0opwuomqn" path="res://scenes/KitchenIngredients/grabbable.tscn" id="1_ufhdc"]
+[ext_resource type="Texture2D" uid="uid://cx5iaq2mjorde" path="res://assets/Kitchen/temp assets/knife_PNG1512-495464114.png" id="2_syuqf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7qr1p"]
 size = Vector2(526.3563, 59.03018)

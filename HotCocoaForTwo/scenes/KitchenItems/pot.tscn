@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://oeok82n26im1"]
 
 [ext_resource type="Script" uid="uid://wegsyusm5ilb" path="res://scripts/kitchen/pot.gd" id="1_5lbjc"]
-[ext_resource type="Texture2D" uid="uid://cjeubcy04atf0" path="res://assets/Pot_Empty.png" id="1_xu6wc"]
+[ext_resource type="Texture2D" uid="uid://jn3m2r4hdp8t" path="res://assets/Kitchen/Pot/Pot0.png" id="2_lwigr"]
+[ext_resource type="Texture2D" uid="uid://ds04yw2gyfuvd" path="res://assets/Kitchen/Pot/Pot1.png" id="3_612sk"]
+[ext_resource type="Texture2D" uid="uid://cji2pt5uf8gbn" path="res://assets/Kitchen/Pot/Pot2.png" id="4_oyh5d"]
+[ext_resource type="Texture2D" uid="uid://6g408u583prj" path="res://assets/Kitchen/Pot/Pot3.png" id="5_h34jm"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e1qvk"]
 radius = 63.00003
@@ -13,11 +16,12 @@ size = Vector2(250, 80)
 [node name="Bowl2" type="RigidBody2D" unique_id=1134803651]
 freeze = true
 script = ExtResource("1_5lbjc")
+fill_textures = Array[Texture2D]([ExtResource("2_lwigr"), ExtResource("3_612sk"), ExtResource("4_oyh5d"), ExtResource("5_h34jm")])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1512527938]
-position = Vector2(6, 36)
-scale = Vector2(0.45117188, 0.4326172)
-texture = ExtResource("1_xu6wc")
+position = Vector2(3, 20)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("2_lwigr")
 
 [node name="Bowl" type="CollisionShape2D" parent="." unique_id=1478392092]
 position = Vector2(2, 60)

@@ -1,9 +1,12 @@
 ##ingredients that are added to the pot
+##this class describes the general ingredient, and is
+##abstract.
 class_name Ingredient
 extends MovableObject
 
 enum Type { CHOCOLATE, MILK, MARSHMALLOW }
 @export var type: Type = Type.CHOCOLATE
+@export var main_color: Color
 func handle_grabbed(_delta: float) -> void:
 	if isGrabbed and toFollow != null:
 			var destination := get_local_mouse_position()
