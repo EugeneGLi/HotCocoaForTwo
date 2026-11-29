@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://oeok82n26im1" path="res://scenes/Kitchen/Items/pot.tscn" id="4_j522p"]
 [ext_resource type="PackedScene" uid="uid://cai0m5xuone5r" path="res://scenes/Kitchen/Ingredients/ingredient.tscn" id="5_1v3mt"]
 [ext_resource type="PackedScene" uid="uid://tnnvhqjgdnvn" path="res://scenes/Kitchen/Items/cup.tscn" id="6_npq5f"]
+[ext_resource type="Texture2D" uid="uid://w6ytnkw58ibq" path="res://assets/Kitchen/temp assets/victory.jpg" id="7_5ijum"]
+[ext_resource type="Script" uid="uid://ho8u6q86jxkf" path="res://scripts/UI/win_screen.gd" id="8_rr32w"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_l20p6"]
 shader = ExtResource("1_qdq5b")
@@ -51,3 +53,14 @@ shape = SubResource("RectangleShape2D_e1qvk")
 
 [node name="cup" parent="." unique_id=499591205 instance=ExtResource("6_npq5f")]
 position = Vector2(1069, 468)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1385407085]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1855343521]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("7_5ijum")
+script = ExtResource("8_rr32w")
+
+[connection signal="cup_filled" from="cup" to="CanvasLayer/TextureRect" method="_on_cup_cup_filled"]
