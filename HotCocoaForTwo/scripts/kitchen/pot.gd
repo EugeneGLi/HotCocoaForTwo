@@ -49,8 +49,8 @@ func _physics_process(_delta: float) -> void:
 				ingredient.use_up() ##the ingredient disappears from the game
 	elif isGrabbed:
 			var destination := get_global_mouse_position()
-			var current := position
-			var distance := to_local(current.lerp(destination, _delta * 1/mass))
+			var current := global_position
+			var distance : Vector2 = to_local(current.lerp(destination, _delta * 1/mass))
 			linear_velocity = (distance / _delta).limit_length(max_speed)
 			angular_velocity = 0
 ##Find the node that has the Ingredient script on it. Returns null if there isn't one

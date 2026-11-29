@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://da5686gjicvl7"]
+
+[ext_resource type="Script" uid="uid://d1uij7s1hodci" path="res://scripts/UI/camera_script.gd" id="1_58oq8"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_17qah"]
+resource_local_to_scene = true
+rough = true
+absorbent = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_58oq8"]
+size = Vector2(98, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nvicj"]
+size = Vector2(1919, 13)
+
+[node name="Camera" type="Node2D" unique_id=1961589255 node_paths=PackedStringArray("rb")]
+script = ExtResource("1_58oq8")
+rb = NodePath("RigidBody2D")
+camera_damping = 0.05
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1455069726]
+collision_layer = 2147483648
+collision_mask = 2147483648
+physics_material_override = SubResource("PhysicsMaterial_17qah")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=490993072]
+position = Vector2(39, 0)
+shape = SubResource("RectangleShape2D_58oq8")
+
+[node name="Camera2D" type="Camera2D" parent="RigidBody2D" unique_id=405540575]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1215776509]
+position = Vector2(0, 16)
+collision_layer = 2147483648
+collision_mask = 2147483648
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1441737776]
+position = Vector2(21.5, 0.5)
+shape = SubResource("RectangleShape2D_nvicj")

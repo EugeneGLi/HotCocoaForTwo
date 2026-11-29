@@ -1,3 +1,24 @@
 [gd_scene format=3 uid="uid://cesftg5th0181"]
 
+[ext_resource type="Texture2D" uid="uid://w6ytnkw58ibq" path="res://assets/Kitchen/temp assets/victory.jpg" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://da5686gjicvl7" path="res://scenes/Testing Scenes/testing camera.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://cvwsvvawo2ncf" path="res://scenes/Kitchen/Scenes/kitchen.tscn" id="3_sugp2"]
+
 [node name="Main" type="Node2D" unique_id=554834825]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1117616058]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=606233276]
+offset_left = 8.0
+offset_top = -480.0
+offset_right = 1608.0
+offset_bottom = 420.0
+texture = ExtResource("1_0wfyh")
+
+[node name="Camera" parent="." unique_id=1961589255 instance=ExtResource("2_0wfyh")]
+position = Vector2(248, -24)
+camera_damping = 0.5
+camera_sensitivity = 1.4
+
+[node name="kitech" parent="." unique_id=1738999152 instance=ExtResource("3_sugp2")]
+position = Vector2(-504, -416)
