@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dc67gkvy6j36c"]
+
+[ext_resource type="PackedScene" uid="uid://cai0m5xuone5r" path="res://scenes/KitchenIngredients/ingredient.tscn" id="1_4jyae"]
+[ext_resource type="Texture2D" uid="uid://c3u6bl2ljbd2b" path="res://assets/Kitchen/temp assets/milk.png" id="2_eny8q"]
+
+[node name="Milk" unique_id=993039001 instance=ExtResource("1_4jyae")]
+scale = Vector2(0.18185909, 0.13338333)
+type = 1
+
+[node name="Sprite" parent="GrabbableTemplate" parent_id_path=PackedInt32Array(1450439087) index="0" unique_id=2049580082]
+texture = ExtResource("2_eny8q")
+
+[node name="CollisionBox" parent="GrabbableTemplate" parent_id_path=PackedInt32Array(1450439087) index="1" unique_id=1875963700 groups=["Choppable"]]
+position = Vector2(-741, -230)
+rotation = 0.015410662
+scale = Vector2(5.5486293, 6.2813873)
+
+[node name="GrabbableArea" parent="GrabbableTemplate" parent_id_path=PackedInt32Array(1450439087) index="2" unique_id=66990672]
+position = Vector2(-2, 0)
+
+[node name="CollisionShape2D" parent="GrabbableTemplate/GrabbableArea" index="0" unique_id=921676458]
+position = Vector2(-739.00006, -233.00002)
+scale = Vector2(5.120101, 8.581301)
+
+[editable path="GrabbableTemplate"]

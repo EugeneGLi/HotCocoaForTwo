@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://w6pcqmi53buo"]
+
+[node name="Chocolate" unique_id=993039001]
+
+[node name="CollisionBox" parent="GrabbableTemplate" parent_id_path=PackedInt32Array(1450439087) index="1" unique_id=1875963700 groups=["Choppable"]]
+
+[editable path="GrabbableTemplate"]
