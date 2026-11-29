@@ -1,52 +1,66 @@
 [gd_scene format=3 uid="uid://cvwsvvawo2ncf"]
 
+<<<<<<< Updated upstream
 [ext_resource type="Shader" uid="uid://ihjiyr6nhntm" path="res://shaders/tabletemp.gdshader" id="1_qdq5b"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_wwqch"]
 [ext_resource type="PackedScene" uid="uid://cai0m5xuone5r" path="res://scenes/Kitchen/Ingredients/ingredient.tscn" id="5_1v3mt"]
+=======
+[ext_resource type="PackedScene" uid="uid://da5686gjicvl7" path="res://scenes/Testing Scenes/testing camera.tscn" id="2_rr32w"]
+[ext_resource type="PackedScene" uid="uid://bmwdqam8gh4nh" path="res://scenes/Kitchen/Scenes/storage.tscn" id="3_eapj1"]
+[ext_resource type="PackedScene" uid="uid://01vnhrvylufu" path="res://scenes/Kitchen/Scenes/sink_area.tscn" id="4_n5xae"]
+[ext_resource type="PackedScene" uid="uid://d0urxv8srbdfw" path="res://scenes/Kitchen/Scenes/stove_area.tscn" id="5_oqsq8"]
+>>>>>>> Stashed changes
 [ext_resource type="Texture2D" uid="uid://w6ytnkw58ibq" path="res://assets/Kitchen/temp assets/victory.jpg" id="7_5ijum"]
+[ext_resource type="PackedScene" uid="uid://tnnvhqjgdnvn" path="res://scenes/Kitchen/Items/cup.tscn" id="7_kmtg3"]
+[ext_resource type="PackedScene" uid="uid://cvwsvvawo2ncf" path="res://scenes/Kitchen/Scenes/kitchen.tscn" id="8_ooc8u"]
 [ext_resource type="Script" uid="uid://ho8u6q86jxkf" path="res://scripts/UI/win_screen.gd" id="8_rr32w"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_l20p6"]
-shader = ExtResource("1_qdq5b")
-shader_parameter/tex = ExtResource("2_wwqch")
-shader_parameter/horizon = 6.515
+[node name="Main" type="Node2D" unique_id=554834825]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_e1qvk"]
-size = Vector2(1221.5, 191)
+[node name="UI" type="CanvasLayer" parent="." unique_id=1117616058]
 
-[node name="kitchen area" type="Node2D" unique_id=1738999152]
+[node name="background" type="TextureRect" parent="." unique_id=606233276]
+z_index = -2
+offset_left = 8.0
+offset_top = -480.0
+offset_right = 1608.0
+offset_bottom = 420.0
+texture = ExtResource("7_5ijum")
 
-[node name="table" type="Sprite2D" parent="." unique_id=1138692711]
-modulate = Color(0.64705884, 0.16470589, 0.16470589, 1)
-self_modulate = Color(0.64705884, 0.16470589, 0.16470589, 1)
-z_index = -1
-material = SubResource("ShaderMaterial_l20p6")
-position = Vector2(583, 626.5)
-scale = Vector2(8.859375, 4.273437)
-texture = ExtResource("2_wwqch")
+[node name="Camera" parent="." unique_id=1961589255 instance=ExtResource("2_rr32w")]
+position = Vector2(248, -24)
+bound_size = 7676.0
 
+<<<<<<< Updated upstream
 [node name="Ingredient" parent="." unique_id=92610464 instance=ExtResource("5_1v3mt")]
 position = Vector2(280, 396)
+=======
+[node name="Areas" type="Node" parent="." unique_id=139692590]
 
-[node name="Ingredient3" parent="." unique_id=993039001 instance=ExtResource("5_1v3mt")]
-position = Vector2(408, 134)
-type = 1
+[node name="kitchen area" parent="Areas" unique_id=1738999152 instance=ExtResource("8_ooc8u")]
+position = Vector2(-504, -416)
 
-[node name="Ingredient2" parent="." unique_id=211718468 instance=ExtResource("5_1v3mt")]
-position = Vector2(861, 205)
-type = 1
+[node name="Storage" parent="Areas" unique_id=400335328 instance=ExtResource("3_eapj1")]
+position = Vector2(-2872, -440)
+>>>>>>> Stashed changes
 
-[node name="table2" type="StaticBody2D" parent="." unique_id=219589099]
+[node name="sink area" parent="Areas" unique_id=461634995 instance=ExtResource("4_n5xae")]
+position = Vector2(640, -408)
 
-[node name="table collision" type="CollisionShape2D" parent="table2" unique_id=976665633]
-position = Vector2(619.25, 723)
-shape = SubResource("RectangleShape2D_e1qvk")
+[node name="stove area" parent="Areas" unique_id=1647881908 instance=ExtResource("5_oqsq8")]
+position = Vector2(-1728, -416)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1385407085]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1041201407]
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1855343521]
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1126445564]
 visible = false
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("7_5ijum")
 script = ExtResource("8_rr32w")
+
+[node name="cup" parent="." unique_id=499591205 instance=ExtResource("7_kmtg3")]
+z_index = 1
+position = Vector2(-632, 88)
+
+[connection signal="cup_filled" from="cup" to="CanvasLayer/TextureRect" method="_on_cup_cup_filled"]
