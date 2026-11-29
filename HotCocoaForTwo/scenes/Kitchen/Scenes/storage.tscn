@@ -1,3 +1,11 @@
 [gd_scene format=3 uid="uid://bmwdqam8gh4nh"]
 
+[ext_resource type="Texture2D" uid="uid://dhoaut06l3vdf" path="res://assets/Kitchen/temp assets/fridge.jpg" id="1_2hab0"]
+
 [node name="Storage" type="Node2D" unique_id=400335328]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2037278696]
+z_index = -1
+position = Vector2(545.99994, 323)
+scale = Vector2(-0.36893365, 0.30540666)
+texture = ExtResource("1_2hab0")

@@ -1,31 +1,31 @@
 [gd_scene format=3 uid="uid://cvwsvvawo2ncf"]
 
 [ext_resource type="Shader" uid="uid://ihjiyr6nhntm" path="res://shaders/tabletemp.gdshader" id="1_qdq5b"]
-[ext_resource type="Texture2D" uid="uid://cnmdqury3vdt7" path="res://assets/Kitchen/temp assets/stove.jpg" id="2_rr32w"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_wwqch"]
 [ext_resource type="PackedScene" uid="uid://cvacwf6q2s7nr" path="res://scenes/hand.tscn" id="3_81eha"]
 [ext_resource type="PackedScene" uid="uid://oeok82n26im1" path="res://scenes/Kitchen/Items/pot.tscn" id="4_j522p"]
 [ext_resource type="PackedScene" uid="uid://cai0m5xuone5r" path="res://scenes/Kitchen/Ingredients/ingredient.tscn" id="5_1v3mt"]
-[ext_resource type="PackedScene" uid="uid://tnnvhqjgdnvn" path="res://scenes/Kitchen/Items/cup.tscn" id="6_npq5f"]
 [ext_resource type="Texture2D" uid="uid://w6ytnkw58ibq" path="res://assets/Kitchen/temp assets/victory.jpg" id="7_5ijum"]
 [ext_resource type="Script" uid="uid://ho8u6q86jxkf" path="res://scripts/UI/win_screen.gd" id="8_rr32w"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_l20p6"]
 shader = ExtResource("1_qdq5b")
-shader_parameter/tex = ExtResource("2_rr32w")
-shader_parameter/horizon = 1.505
+shader_parameter/tex = ExtResource("2_wwqch")
+shader_parameter/horizon = 6.515
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e1qvk"]
 size = Vector2(1221.5, 191)
 
-[node name="main" type="Node2D" unique_id=1738999152]
+[node name="kitchen area" type="Node2D" unique_id=1738999152]
 
 [node name="table" type="Sprite2D" parent="." unique_id=1138692711]
 modulate = Color(0.64705884, 0.16470589, 0.16470589, 1)
 self_modulate = Color(0.64705884, 0.16470589, 0.16470589, 1)
+z_index = -1
 material = SubResource("ShaderMaterial_l20p6")
-position = Vector2(502, 452)
-scale = Vector2(2.388144, 1.2897274)
-texture = ExtResource("2_rr32w")
+position = Vector2(583, 626.5)
+scale = Vector2(8.859375, 4.273437)
+texture = ExtResource("2_wwqch")
 
 [node name="Hand" parent="." unique_id=872173790 instance=ExtResource("3_81eha")]
 position = Vector2(769, 384)
@@ -50,9 +50,6 @@ type = 1
 position = Vector2(619.25, 723)
 shape = SubResource("RectangleShape2D_e1qvk")
 
-[node name="cup" parent="." unique_id=499591205 instance=ExtResource("6_npq5f")]
-position = Vector2(1069, 468)
-
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1385407085]
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1855343521]
@@ -61,5 +58,3 @@ offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("7_5ijum")
 script = ExtResource("8_rr32w")
-
-[connection signal="cup_filled" from="cup" to="CanvasLayer/TextureRect" method="_on_cup_cup_filled"]

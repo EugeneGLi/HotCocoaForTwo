@@ -1,3 +1,30 @@
 [gd_scene format=3 uid="uid://01vnhrvylufu"]
 
-[node name="Sink" type="Node2D" unique_id=888673762]
+[ext_resource type="Shader" uid="uid://ihjiyr6nhntm" path="res://shaders/tabletemp.gdshader" id="1_2fsxe"]
+[ext_resource type="Texture2D" uid="uid://c42ls5s5bgvf" path="res://assets/Kitchen/temp assets/sink area.jpg" id="2_n0miv"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="3_j5cjp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pc8ei"]
+shader = ExtResource("1_2fsxe")
+shader_parameter/tex = ExtResource("2_n0miv")
+shader_parameter/horizon = 1.77
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e1qvk"]
+size = Vector2(1221.5, 191)
+
+[node name="sink area" type="Node2D" unique_id=1738999152]
+
+[node name="table" type="Sprite2D" parent="." unique_id=1138692711]
+modulate = Color(0.64705884, 0.16470589, 0.16470589, 1)
+self_modulate = Color(0.64705884, 0.16470589, 0.16470589, 1)
+z_index = -1
+material = SubResource("ShaderMaterial_pc8ei")
+position = Vector2(608, 600)
+scale = Vector2(9.312567, 4.6155863)
+texture = ExtResource("3_j5cjp")
+
+[node name="table2" type="StaticBody2D" parent="." unique_id=219589099]
+
+[node name="table collision" type="CollisionShape2D" parent="table2" unique_id=976665633]
+position = Vector2(619.25, 723)
+shape = SubResource("RectangleShape2D_e1qvk")
