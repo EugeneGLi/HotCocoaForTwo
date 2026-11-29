@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://tnnvhqjgdnvn" path="res://scenes/Kitchen/Items/cup.tscn" id="6_npq5f"]
 [ext_resource type="Texture2D" uid="uid://w6ytnkw58ibq" path="res://assets/Kitchen/temp assets/victory.jpg" id="7_5ijum"]
 [ext_resource type="Script" uid="uid://ho8u6q86jxkf" path="res://scripts/UI/win_screen.gd" id="8_rr32w"]
+[ext_resource type="PackedScene" uid="uid://dc67gkvy6j36c" path="res://scenes/Kitchen/Ingredients/milk.tscn" id="9_eapj1"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_l20p6"]
 shader = ExtResource("1_qdq5b")
@@ -36,11 +37,6 @@ position = Vector2(532, 408)
 [node name="Ingredient" parent="." unique_id=92610464 instance=ExtResource("5_1v3mt")]
 position = Vector2(280, 396)
 
-[node name="Ingredient3" parent="." unique_id=993039001 instance=ExtResource("5_1v3mt")]
-position = Vector2(149, 214)
-type = 2
-main_color = Color(1, 1, 1, 1)
-
 [node name="Ingredient2" parent="." unique_id=211718468 instance=ExtResource("5_1v3mt")]
 position = Vector2(861, 205)
 type = 1
@@ -62,5 +58,8 @@ offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("7_5ijum")
 script = ExtResource("8_rr32w")
+
+[node name="Milk" parent="." unique_id=993039001 instance=ExtResource("9_eapj1")]
+position = Vector2(1284, 358)
 
 [connection signal="cup_filled" from="cup" to="CanvasLayer/TextureRect" method="_on_cup_cup_filled"]

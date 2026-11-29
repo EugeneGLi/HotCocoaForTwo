@@ -34,3 +34,6 @@ var is_used: bool = false
 func use_up() -> void:
 	is_used = true
 	queue_free() # delete this node 
+
+func _to_string() -> String:
+	return str(type)
