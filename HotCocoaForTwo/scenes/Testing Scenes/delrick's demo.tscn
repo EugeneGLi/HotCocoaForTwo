@@ -4,9 +4,9 @@
 [ext_resource type="Shader" uid="uid://ihjiyr6nhntm" path="res://shaders/tabletemp.gdshader" id="2_pb3k6"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="3_urs2a"]
 [ext_resource type="PackedScene" uid="uid://cvacwf6q2s7nr" path="res://scenes/hand.tscn" id="4_m1bvj"]
-[ext_resource type="PackedScene" uid="uid://cai0m5xuone5r" path="res://scenes/KitchenIngredients/ingredient.tscn" id="6_god2a"]
+[ext_resource type="PackedScene" uid="uid://cai0m5xuone5r" path="res://scenes/Kitchen/Ingredients/ingredient.tscn" id="6_god2a"]
 [ext_resource type="Script" uid="uid://crm58d3x34hwd" path="res://scripts/chopping_zone.gd" id="7_np76i"]
-[ext_resource type="PackedScene" uid="uid://bjhawf5rwu08h" path="res://scenes/KitchenItems/knife.tscn" id="8_0to0x"]
+[ext_resource type="PackedScene" uid="uid://bjhawf5rwu08h" path="res://scenes/Kitchen/Items/knife.tscn" id="8_0to0x"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_l20p6"]
 shader = ExtResource("2_pb3k6")

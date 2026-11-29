@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bjhawf5rwu08h"]
 
 [ext_resource type="Script" uid="uid://btopjgcucexby" path="res://scripts/kitchen/movable objects/knife.gd" id="1_5o4cd"]
-[ext_resource type="PackedScene" uid="uid://clgm0opwuomqn" path="res://scenes/KitchenIngredients/grabbable.tscn" id="1_ufhdc"]
+[ext_resource type="PackedScene" uid="uid://clgm0opwuomqn" path="res://scenes/Kitchen/grabbable.tscn" id="1_ufhdc"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_lglgo"]
 [ext_resource type="Texture2D" uid="uid://cx5iaq2mjorde" path="res://assets/Kitchen/temp assets/knife_PNG1512-495464114.png" id="2_syuqf"]
 
