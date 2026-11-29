@@ -2,8 +2,6 @@
 
 [ext_resource type="Shader" uid="uid://ihjiyr6nhntm" path="res://shaders/tabletemp.gdshader" id="1_qdq5b"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_wwqch"]
-[ext_resource type="PackedScene" uid="uid://cvacwf6q2s7nr" path="res://scenes/hand.tscn" id="3_81eha"]
-[ext_resource type="PackedScene" uid="uid://oeok82n26im1" path="res://scenes/Kitchen/Items/pot.tscn" id="4_j522p"]
 [ext_resource type="PackedScene" uid="uid://cai0m5xuone5r" path="res://scenes/Kitchen/Ingredients/ingredient.tscn" id="5_1v3mt"]
 [ext_resource type="Texture2D" uid="uid://w6ytnkw58ibq" path="res://assets/Kitchen/temp assets/victory.jpg" id="7_5ijum"]
 [ext_resource type="Script" uid="uid://ho8u6q86jxkf" path="res://scripts/UI/win_screen.gd" id="8_rr32w"]
@@ -26,12 +24,6 @@ material = SubResource("ShaderMaterial_l20p6")
 position = Vector2(583, 626.5)
 scale = Vector2(8.859375, 4.273437)
 texture = ExtResource("2_wwqch")
-
-[node name="Hand" parent="." unique_id=872173790 instance=ExtResource("3_81eha")]
-position = Vector2(769, 384)
-
-[node name="Bowl2" parent="." unique_id=1134803651 instance=ExtResource("4_j522p")]
-position = Vector2(532, 408)
 
 [node name="Ingredient" parent="." unique_id=92610464 instance=ExtResource("5_1v3mt")]
 position = Vector2(280, 396)

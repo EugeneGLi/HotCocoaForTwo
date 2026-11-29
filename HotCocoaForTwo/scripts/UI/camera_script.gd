@@ -8,12 +8,14 @@ extends Node2D
 @export var bound_size: float = 1919.0
 enum state {MOVING,STOP_LEFT, STOP_RIGHT}
 
-
+var offset: float
+var originY: float
 func _ready() -> void:
+	originY = rb.position.y
 	%bounds.shape.size.x = bound_size
 	rb.physics_material_override.friction = damping
 	var bounds : RectangleShape2D = %bounds.shape
-	var offset := bounds.size.x / 2
+	offset = bounds.size.x / 2
 	%right_bound.position.x = %bounds.position.x + offset
 	%left_bound.position.x = %bounds.position.x - offset
 var move_cam: bool = false
@@ -33,3 +35,5 @@ func _physics_process(delta: float) -> void:
 		velocity = move_toward(velocity, 0, delta * 0.1)
 
 	rb.linear_velocity.x -= velocity
+	if(!is_equal_approx(roundf(rb.position.y),roundf(originY))):
+		rb.position = Vector2(clampf(rb.position.x, -offset, offset), originY)
