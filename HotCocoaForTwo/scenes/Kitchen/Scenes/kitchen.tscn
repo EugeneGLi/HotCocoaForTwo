@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cvwsvvawo2ncf"]
 
 [ext_resource type="Shader" uid="uid://ihjiyr6nhntm" path="res://shaders/tabletemp.gdshader" id="1_qdq5b"]
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_wwqch"]
+[ext_resource type="Texture2D" uid="uid://cnmdqury3vdt7" path="res://assets/Kitchen/temp assets/stove.jpg" id="2_rr32w"]
 [ext_resource type="PackedScene" uid="uid://cvacwf6q2s7nr" path="res://scenes/hand.tscn" id="3_81eha"]
 [ext_resource type="PackedScene" uid="uid://oeok82n26im1" path="res://scenes/Kitchen/Items/pot.tscn" id="4_j522p"]
 [ext_resource type="PackedScene" uid="uid://cai0m5xuone5r" path="res://scenes/Kitchen/Ingredients/ingredient.tscn" id="5_1v3mt"]
@@ -11,8 +11,8 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_l20p6"]
 shader = ExtResource("1_qdq5b")
-shader_parameter/tex = ExtResource("2_wwqch")
-shader_parameter/horizon = 6.515
+shader_parameter/tex = ExtResource("2_rr32w")
+shader_parameter/horizon = 1.505
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e1qvk"]
 size = Vector2(1221.5, 191)
@@ -23,9 +23,9 @@ size = Vector2(1221.5, 191)
 modulate = Color(0.64705884, 0.16470589, 0.16470589, 1)
 self_modulate = Color(0.64705884, 0.16470589, 0.16470589, 1)
 material = SubResource("ShaderMaterial_l20p6")
-position = Vector2(583, 626.5)
-scale = Vector2(8.859375, 4.273437)
-texture = ExtResource("2_wwqch")
+position = Vector2(502, 452)
+scale = Vector2(2.388144, 1.2897274)
+texture = ExtResource("2_rr32w")
 
 [node name="Hand" parent="." unique_id=872173790 instance=ExtResource("3_81eha")]
 position = Vector2(769, 384)

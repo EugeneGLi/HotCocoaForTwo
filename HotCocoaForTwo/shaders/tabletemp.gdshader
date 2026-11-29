@@ -14,5 +14,5 @@ void fragment() {
 	uv = warped;
 	
 	vec4 tex_to_vec = texture(tex, uv);
-	COLOR = tex_to_vec + vec4(.4,0.02,0.02,0);
+	COLOR = tex_to_vec;
 }
