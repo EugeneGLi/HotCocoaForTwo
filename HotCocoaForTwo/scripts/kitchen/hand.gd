@@ -56,8 +56,19 @@ func _input(event: InputEvent) -> void:
 ##ALSO ALSO, the node with that script should be the grandparent of the grabbable area
 func setup_grabbables() -> void:
 	for node in get_tree().get_nodes_in_group("Grabbable"):
-		node = node.get_parent().get_parent()
-		if(node.get_script() == null):
-			print(error_string(ERR_CANT_ACQUIRE_RESOURCE) + ": given node " +  str(node) + "does not have a script to handle grabbing")
+		var parent = _find_grab_handler(node)
+		if(parent == null):
+			print(error_string(ERR_CANT_ACQUIRE_RESOURCE) + ": given node " + \
+			 str(node) + " does not have the method \
+			(_on_main_thingy_grab_item()) to handle grabbing")
 			continue
-		grab_item.connect(node._on_main_thingy_grab_item)
+		grab_item.connect(parent._on_main_thingy_grab_item)
+		
+		
+func _find_grab_handler(start: Node) -> Node:
+	var current := start
+	while current != null:
+		if current.has_method("_on_main_thingy_grab_item"):
+			return current
+		current = current.get_parent()
+	return null

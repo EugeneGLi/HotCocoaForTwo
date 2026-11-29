@@ -5,6 +5,10 @@ class_name Ingredient
 extends MovableObject
 
 enum Type { CHOCOLATE, MILK, MARSHMALLOW }
+var mass: float
+func _ready() -> void:
+	super._ready()
+	mass = rigidBody.mass
 @export var type: Type = Type.CHOCOLATE
 @export var main_color: Color
 func handle_grabbed(_delta: float) -> void:

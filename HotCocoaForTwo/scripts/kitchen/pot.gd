@@ -9,9 +9,15 @@ signal pot_full
 
 ##The most ingredients the pot will accept
 @export var max_ingredients: int = 3
+
+##the grabbable template we'll add to the pot once its full
 ##Add pot sprites here
 ##Slot 0 = empty pot, slot 1 = one ingredient, slot 2 = two ingredients...
 @export var fill_textures: Array[Texture2D] = []
+@export var max_speed: float = 1250
+
+var original_gravity : float
+
 ##This section is used for testing purposes since I don't have sprites
 ##Which color each ingredient gives the pot
 const INGREDIENT_COLORS: Dictionary = {
@@ -27,20 +33,26 @@ var contents: Array[Ingredient.Type] = []
 ##Runs once, when the pot first appears in the game
 func _ready() -> void:
 	update_look() ##make sure the pot starts out looking empty
-
+	original_gravity = gravity_scale
 func _physics_process(_delta: float) -> void:
-	for area in drop_area.get_overlapping_areas():
-		##Figure out which Ingredient (if any) this area belongs to
-		var ingredient: Ingredient = find_ingredient(area)
-		if ingredient == null:
-			continue
-		##Ignore ingredients the player is still holding and the one just dropped
-		if ingredient.isGrabbed or ingredient.is_used:
-			continue
-		##Try to add the ingredient to the pot
-		if add_ingredient(ingredient):
-			ingredient.use_up() ##the ingredient disappears from the game
-
+	if not is_full():
+		for area in drop_area.get_overlapping_areas():
+			##Figure out which Ingredient (if any) this area belongs to
+			var ingredient: Ingredient = find_ingredient(area)
+			if ingredient == null:
+				continue
+			##Ignore ingredients the player is still holding and the one just dropped
+			if ingredient.isGrabbed or ingredient.is_used:
+				continue
+			##Try to add the ingredient to the pot
+			if add_ingredient(ingredient):
+				ingredient.use_up() ##the ingredient disappears from the game
+	elif isGrabbed:
+			var destination := get_global_mouse_position()
+			var current := position
+			var distance := to_local(current.lerp(destination, _delta * 1/mass))
+			linear_velocity = (distance / _delta).limit_length(max_speed)
+			angular_velocity = 0
 ##Find the node that has the Ingredient script on it. Returns null if there isn't one
 func find_ingredient(area: Area2D) -> Ingredient:
 	var node: Node = area.get_parent()
@@ -57,9 +69,13 @@ func add_ingredient(ingredient: Ingredient) -> bool:
 	contents.append(ingredient.type)
 	update_look()
 	ingredient_added.emit(ingredient.type, contents.size())
+	mass += ingredient.mass
 	##Debug line for testing (since we don't have recipes yet)
 	print("Pot now contains: ", get_contents_as_text())
 	if is_full():
+		%WhenGrabbable.add_to_group("Grabbable")
+		%grabbable_collision.disabled = false
+		print("this pot is full now!")
 		pot_full.emit()
 	return true
 
@@ -112,3 +128,16 @@ func update_look() -> void:
 	##The fuller the pot, the stronger the color
 	var fullness: float = float(contents.size()) / float(max_ingredients)
 	sprite.modulate = Color.WHITE.lerp(average_color, fullness)
+
+##this variable determines if its grabbed!
+var isGrabbed := false
+## this function handles grabbin!
+func _on_main_thingy_grab_item(info: bool, node: Area2D) -> void:
+	if node != %WhenGrabbable:
+		return
+	if(info):
+		freeze = false
+		gravity_scale = 0
+	else:
+		gravity_scale = original_gravity
+	isGrabbed = info
