@@ -4,6 +4,8 @@
 
 [node name="Chocolate" unique_id=993039001 instance=ExtResource("1_677wg")]
 
-[node name="CollisionBox" parent="GrabbableTemplate" parent_id_path=PackedInt32Array(1450439087) index="1" unique_id=1875963700 groups=["Choppable"]]
+[node name="GrabbableTemplate" parent="." index="0" unique_id=1450439087 groups=["Choppable"]]
+
+[node name="CollisionBox" parent="GrabbableTemplate" index="1" unique_id=1875963700 groups=["Choppable"]]
 
 [editable path="GrabbableTemplate"]

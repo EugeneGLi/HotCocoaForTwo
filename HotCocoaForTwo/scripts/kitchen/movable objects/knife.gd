@@ -1,7 +1,7 @@
 class_name Knife
 extends Ingredient
 
-@export var sharp_part : Area2D
+@export var sharp_part : Node2D
 signal chop(to_cut: Ingredient)
 func _ready() -> void:
 	super._ready()
@@ -13,3 +13,4 @@ func chop_item(body : Node2D) -> void:
 	#print(body)
 	if(body.is_in_group("Choppable")):
 		print("chop!")
+		chop.emit(body)

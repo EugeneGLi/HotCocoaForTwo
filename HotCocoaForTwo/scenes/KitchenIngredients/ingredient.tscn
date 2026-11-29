@@ -10,7 +10,7 @@ size = Vector2(121.3591, 176.7355)
 [sub_resource type="CircleShape2D" id="CircleShape2D_8iyfc"]
 radius = 59.486755
 
-[node name="Ingredient" type="Node2D" unique_id=993039001 node_paths=PackedStringArray("rigidBody", "area2d")]
+[node name="Ingredient - base form" type="Node2D" unique_id=993039001 node_paths=PackedStringArray("rigidBody", "area2d")]
 script = ExtResource("1_ssx0k")
 rigidBody = NodePath("GrabbableTemplate")
 area2d = NodePath("GrabbableTemplate/GrabbableArea")
