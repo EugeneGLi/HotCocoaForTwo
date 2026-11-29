@@ -17,6 +17,7 @@ area2d = NodePath("GrabbableTemplate/GrabbableArea")
 
 [node name="GrabbableTemplate" parent="." unique_id=1450439087 instance=ExtResource("2_de0p5")]
 unique_name_in_owner = true
+collision_layer = 7
 mass = 0.5
 
 [node name="Sprite" parent="GrabbableTemplate" index="0" unique_id=2049580082]

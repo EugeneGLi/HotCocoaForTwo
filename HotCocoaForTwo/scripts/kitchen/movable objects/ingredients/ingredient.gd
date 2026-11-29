@@ -1,6 +1,6 @@
 ##ingredients that are added to the pot
 ##this class describes the general ingredient, and is
-##abstract.
+##non-specific.
 class_name Ingredient
 extends MovableObject
 
@@ -8,7 +8,7 @@ enum Type { CHOCOLATE, MILK, MARSHMALLOW }
 @export var type: Type = Type.CHOCOLATE
 @export var main_color: Color
 func handle_grabbed(_delta: float) -> void:
-	if isGrabbed and toFollow != null:
+	if isGrabbed:
 			var destination := get_local_mouse_position()
 			var current := rigidBody.position
 			var distance := destination - current
@@ -19,7 +19,6 @@ func _on_main_thingy_grab_item(info: bool, hand: Area2D) -> void:
 	if hand != area2d:
 		return
 	isGrabbed = info
-	toFollow = hand;
 	if info:
 		rigidBody.angular_velocity = 0
 	rigidBody.gravity_scale = 0 if info else current_grav

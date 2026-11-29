@@ -3,6 +3,7 @@
 ##this includes foodstuffs and any other objects that would behave similarly when picked up
 @abstract class_name MovableObject
 extends Node2D
+##The main variable that determines whether or not is in the grabbed state.
 @export var isGrabbed = false;
 var toFollow: Node2D
 @export var rigidBody : RigidBody2D

@@ -9,5 +9,6 @@ scale = Vector2(0.42935917, 0.528216)
 [node name="CollisionBox" type="CollisionShape2D" parent="." unique_id=1875963700]
 
 [node name="GrabbableArea" type="Area2D" parent="." unique_id=66990672 groups=["Grabbable"]]
+unique_name_in_owner = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GrabbableArea" unique_id=921676458]
