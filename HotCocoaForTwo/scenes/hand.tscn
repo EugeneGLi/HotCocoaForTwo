@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://cvacwf6q2s7nr"]
 
 [ext_resource type="Script" uid="uid://d4dbrldky3nna" path="res://scripts/kitchen/hand.gd" id="1_k7pjy"]
-[ext_resource type="Texture2D" uid="uid://i0oa0wh1g2un" path="res://assets/Kitchen/temp assets/openHand.png" id="1_sor51"]
-[ext_resource type="Texture2D" uid="uid://chffshm14nqhw" path="res://assets/Kitchen/temp assets/arm.png" id="2_di2uo"]
-[ext_resource type="Texture2D" uid="uid://7tglhejhnmej" path="res://assets/Kitchen/temp assets/closedHand.png" id="3_m1v21"]
+[ext_resource type="Texture2D" uid="uid://b8x8xysieh5fy" path="res://assets/Hand/HandClose.PNG" id="2_k7pjy"]
+[ext_resource type="Texture2D" uid="uid://brt3orv05ff2k" path="res://assets/Hand/HandOpen.PNG" id="4_m1v21"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_e1qvk"]
 radius = 64.327286
@@ -14,21 +13,18 @@ script = ExtResource("1_k7pjy")
 hand = NodePath("hand")
 handHitBox = NodePath("hand/HandHitBox")
 handSprites = Dictionary[String, Texture2D]({
-"ClosedHand": ExtResource("3_m1v21"),
-"OpenHand": ExtResource("1_sor51")
+"ClosedHand": ExtResource("2_k7pjy"),
+"OpenHand": ExtResource("4_m1v21")
 })
 
 [node name="hand" type="Sprite2D" parent="." unique_id=1749627339]
 unique_name_in_owner = true
-texture = ExtResource("1_sor51")
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("4_m1v21")
 
 [node name="HandHitBox" type="Area2D" parent="hand" unique_id=429137080]
 unique_name_in_owner = true
+scale = Vector2(7.142857, 7.142857)
 
 [node name="HandHitBox" type="CollisionShape2D" parent="hand/HandHitBox" unique_id=1575015373]
 shape = SubResource("CircleShape2D_e1qvk")
-
-[node name="arm" type="Sprite2D" parent="." unique_id=1196058983]
-visible = false
-position = Vector2(129, 152)
-texture = ExtResource("2_di2uo")

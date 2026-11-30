@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://b0883r3m74dsi" path="res://scenes/Kitchen/Ingredients/chocolate.tscn" id="10_ya4ey"]
 [ext_resource type="PackedScene" uid="uid://dc67gkvy6j36c" path="res://scenes/Kitchen/Ingredients/milk.tscn" id="11_eb6dy"]
 [ext_resource type="PackedScene" uid="uid://ce1mtsmh45aug" path="res://scenes/Kitchen/Ingredients/marshmallow.tscn" id="12_eb6dy"]
+[ext_resource type="PackedScene" uid="uid://bjhawf5rwu08h" path="res://scenes/Kitchen/Items/knife.tscn" id="13_trceg"]
 
 [node name="Main" type="Node2D" unique_id=554834825]
 
@@ -77,5 +78,10 @@ position = Vector2(-1520, 16)
 
 [node name="Marshmallow3" parent="Ingredients" unique_id=124997103 instance=ExtResource("12_eb6dy")]
 position = Vector2(-1480, 88)
+
+[node name="Tools" type="Node2D" parent="." unique_id=1773024003]
+
+[node name="Knife" parent="Tools" unique_id=34372068 instance=ExtResource("13_trceg")]
+position = Vector2(680, 48)
 
 [connection signal="cup_filled" from="cup" to="CanvasLayer/TextureRect" method="_on_cup_cup_filled"]

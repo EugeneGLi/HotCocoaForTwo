@@ -5,16 +5,6 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ob418"]
 shader = ExtResource("2_dtcmn")
-shader_parameter/backFillColour = Color(0.62, 1, 1, 1)
-shader_parameter/frontFillInnerColour = Color(0.35, 1, 1, 1)
-shader_parameter/frontFillOuterColour = Color(0, 0.35, 1, 1)
-shader_parameter/ringColour = Color(0, 0.16, 0.13, 1)
-shader_parameter/fresnelColour = Color(0, 0.88, 1, 1)
-shader_parameter/innerRingGlowColour = Color(0, 1, 1, 1)
-shader_parameter/fillcolour = Color(1, 1, 1, 1)
-shader_parameter/ringWidth = 0.15
-shader_parameter/innerCircleRadiusOffset = 0.0
-shader_parameter/fill_value = 0.25
 
 [node name="Node2D" type="Node2D" unique_id=451735406]
 position = Vector2(336, 184)
