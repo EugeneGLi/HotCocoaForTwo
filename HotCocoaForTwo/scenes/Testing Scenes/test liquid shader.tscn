@@ -5,9 +5,11 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ob418"]
 shader = ExtResource("2_dtcmn")
+shader_parameter/water_line = Vector2(0, 1)
+shader_parameter/percent_filled = 1.0
 
-[node name="Node2D" type="Node2D" unique_id=451735406]
-position = Vector2(336, 184)
+[node name="liquid testing" type="Node2D" unique_id=451735406]
+position = Vector2(528, 320)
 
 [node name="container" type="Sprite2D" parent="." unique_id=1394835007]
 self_modulate = Color(1, 1, 1, 0.49803922)

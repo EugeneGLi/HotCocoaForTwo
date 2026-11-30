@@ -8,5 +8,7 @@ func _ready() -> void:
 signal cup_filled()
 func _on_body_entered(body: Node) -> void:
 	if(body is Pot):
-		print("Drink Up!")
-		cup_filled.emit()
+		body = body as Pot
+		if(body.is_full()):
+			print("Drink Up!")
+			cup_filled.emit()

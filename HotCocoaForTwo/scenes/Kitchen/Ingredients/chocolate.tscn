@@ -2,11 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://cai0m5xuone5r" path="res://scenes/Kitchen/Ingredients/ingredient.tscn" id="1_hy7xg"]
 [ext_resource type="Texture2D" uid="uid://dmd08ot5teyxj" path="res://assets/Kitchen/Ingredients/chocolate.png" id="2_ds5d5"]
+[ext_resource type="Script" uid="uid://chd2p7up6h0j7" path="res://scripts/kitchen/movable objects/ingredients/chocolate_bar.gd" id="2_tkqv0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tkqv0"]
 size = Vector2(85.30734, 212.29407)
 
 [node name="Chocolate" unique_id=993039001 instance=ExtResource("1_hy7xg")]
+script = ExtResource("2_tkqv0")
 
 [node name="GrabbableTemplate" parent="." index="0" unique_id=1450439087 groups=["Choppable"]]
 
@@ -14,12 +16,14 @@ size = Vector2(85.30734, 212.29407)
 texture = ExtResource("2_ds5d5")
 
 [node name="CollisionBox" parent="GrabbableTemplate" index="1" unique_id=1875963700]
+visible = false
 position = Vector2(-3.8319361, 1.3134135)
 rotation = 0.8176156
 scale = Vector2(0.99999964, 0.99999964)
 shape = SubResource("RectangleShape2D_tkqv0")
 
 [node name="GrabbableArea" parent="GrabbableTemplate" index="2" unique_id=66990672]
+visible = false
 rotation = -0.7853982
 scale = Vector2(2.1305375, 1)
 

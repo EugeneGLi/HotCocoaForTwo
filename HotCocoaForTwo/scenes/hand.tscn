@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://brt3orv05ff2k" path="res://assets/Hand/HandOpen.PNG" id="4_m1v21"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_e1qvk"]
-radius = 64.327286
+radius = 40.0
 
 [node name="Hand" type="Node2D" unique_id=872173790 node_paths=PackedStringArray("hand", "handHitBox")]
 z_index = 1

@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://01vnhrvylufu" path="res://scenes/Kitchen/Scenes/sink_area.tscn" id="5_85g3d"]
 [ext_resource type="PackedScene" uid="uid://tnnvhqjgdnvn" path="res://scenes/Kitchen/Items/cup.tscn" id="5_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://d0urxv8srbdfw" path="res://scenes/Kitchen/Scenes/stove_area.tscn" id="6_choun"]
+[ext_resource type="Script" uid="uid://b61w3qv565p1p" path="res://scripts/UI/pop_up.gd" id="8_a8y0u"]
 [ext_resource type="PackedScene" uid="uid://cvacwf6q2s7nr" path="res://scenes/hand.tscn" id="9_85g3d"]
 [ext_resource type="PackedScene" uid="uid://b0883r3m74dsi" path="res://scenes/Kitchen/Ingredients/chocolate.tscn" id="10_ya4ey"]
 [ext_resource type="PackedScene" uid="uid://dc67gkvy6j36c" path="res://scenes/Kitchen/Ingredients/milk.tscn" id="11_eb6dy"]
@@ -55,6 +56,27 @@ offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("1_0wfyh")
 script = ExtResource("4_jyhfs")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1302384555]
+self_modulate = Color(1, 1, 1, 0.54901963)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("8_a8y0u")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/ColorRect" unique_id=1363195230]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 52
+text = "Hello!
+Left Click and Drag Items to create ingredients
+Right Click and Drag to Navigate around the Kitchen!
+
+Press/Click Anywhere to Continue"
 
 [node name="cup" parent="." unique_id=499591205 instance=ExtResource("5_tbgi4")]
 z_index = 1
