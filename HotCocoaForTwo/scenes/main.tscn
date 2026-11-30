@@ -9,6 +9,10 @@
 [ext_resource type="PackedScene" uid="uid://tnnvhqjgdnvn" path="res://scenes/Kitchen/Items/cup.tscn" id="5_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://d0urxv8srbdfw" path="res://scenes/Kitchen/Scenes/stove_area.tscn" id="6_choun"]
 [ext_resource type="PackedScene" uid="uid://cvacwf6q2s7nr" path="res://scenes/hand.tscn" id="9_85g3d"]
+[ext_resource type="PackedScene" uid="uid://b0883r3m74dsi" path="res://scenes/Kitchen/Ingredients/chocolate.tscn" id="10_ya4ey"]
+[ext_resource type="PackedScene" uid="uid://dc67gkvy6j36c" path="res://scenes/Kitchen/Ingredients/milk.tscn" id="11_eb6dy"]
+[ext_resource type="PackedScene" uid="uid://ce1mtsmh45aug" path="res://scenes/Kitchen/Ingredients/marshmallow.tscn" id="12_eb6dy"]
+[ext_resource type="PackedScene" uid="uid://bjhawf5rwu08h" path="res://scenes/Kitchen/Items/knife.tscn" id="13_trceg"]
 
 [node name="Main" type="Node2D" unique_id=554834825]
 
@@ -23,9 +27,11 @@ offset_bottom = 420.0
 texture = ExtResource("1_0wfyh")
 
 [node name="Camera" parent="." unique_id=1961589255 instance=ExtResource("2_0wfyh")]
+unique_name_in_owner = true
 position = Vector2(248, -24)
 sensitivity = 2.0
 bound_size = 7676.0
+metadata/_edit_lock_ = true
 
 [node name="Areas" type="Node" parent="." unique_id=139692590]
 
@@ -56,5 +62,26 @@ position = Vector2(-632, 88)
 
 [node name="Hand" parent="." unique_id=872173790 instance=ExtResource("9_85g3d")]
 position = Vector2(8, -480)
+
+[node name="Ingredients" type="Node2D" parent="." unique_id=1176257894]
+
+[node name="Chocolate" parent="Ingredients" unique_id=993039001 instance=ExtResource("10_ya4ey")]
+
+[node name="Milk" parent="Ingredients" unique_id=4539888 instance=ExtResource("11_eb6dy")]
+position = Vector2(1336, 40)
+
+[node name="Marshmallow" parent="Ingredients" unique_id=204611259 instance=ExtResource("12_eb6dy")]
+position = Vector2(-1552, 88.00003)
+
+[node name="Marshmallow2" parent="Ingredients" unique_id=352694262 instance=ExtResource("12_eb6dy")]
+position = Vector2(-1520, 16)
+
+[node name="Marshmallow3" parent="Ingredients" unique_id=124997103 instance=ExtResource("12_eb6dy")]
+position = Vector2(-1480, 88)
+
+[node name="Tools" type="Node2D" parent="." unique_id=1773024003]
+
+[node name="Knife" parent="Tools" unique_id=34372068 instance=ExtResource("13_trceg")]
+position = Vector2(680, 48)
 
 [connection signal="cup_filled" from="cup" to="CanvasLayer/TextureRect" method="_on_cup_cup_filled"]

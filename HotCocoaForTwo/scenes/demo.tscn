@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_tqfh0"]
 [ext_resource type="PackedScene" uid="uid://cvacwf6q2s7nr" path="res://scenes/hand.tscn" id="3_l20p6"]
 [ext_resource type="Texture2D" uid="uid://cjeubcy04atf0" path="res://assets/Kitchen/temp assets/Pot_Empty.png" id="4_b0nem"]
-[ext_resource type="Script" uid="uid://crm58d3x34hwd" path="res://scripts/chopping_zone.gd" id="7_7qr1p"]
+[ext_resource type="Script" uid="uid://crm58d3x34hwd" path="res://scripts/kitchen/chopping_zone.gd" id="7_7qr1p"]
 [ext_resource type="PackedScene" uid="uid://clgm0opwuomqn" path="res://scenes/Kitchen/grabbable.tscn" id="8_5fme1"]
 [ext_resource type="Texture2D" uid="uid://cx5iaq2mjorde" path="res://assets/Kitchen/temp assets/knife_PNG1512-495464114.png" id="8_e66cg"]
 

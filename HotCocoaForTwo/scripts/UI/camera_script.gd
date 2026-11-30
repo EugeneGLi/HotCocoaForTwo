@@ -1,3 +1,4 @@
+class_name KitchenCamera
 extends Node2D
 @export var rb : RigidBody2D
 @export_group("Camera")
@@ -26,14 +27,15 @@ func _input(event: InputEvent) -> void:
 		move_cam = false
 
 func _physics_process(delta: float) -> void:
-	var velocity : float
+	right_click_drag(delta)
+	if(!is_equal_approx(roundf(rb.position.y),roundf(originY))):
+		rb.position = Vector2(clampf(rb.position.x, -offset, offset), originY)
 
+func right_click_drag(delta: float) -> void:
+	var velocity : float
 	var mouse_velocity: float = Input.get_last_mouse_screen_velocity().x
 	if move_cam and abs(mouse_velocity) > ignore_velocity:
 		velocity =  (mouse_velocity * delta * sensitivity)
 	else:
 		velocity = move_toward(velocity, 0, delta * 0.1)
-
 	rb.linear_velocity.x -= velocity
-	if(!is_equal_approx(roundf(rb.position.y),roundf(originY))):
-		rb.position = Vector2(clampf(rb.position.x, -offset, offset), originY)

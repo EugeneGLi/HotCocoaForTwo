@@ -1,33 +1,29 @@
 [gd_scene format=3 uid="uid://dc67gkvy6j36c"]
 
 [ext_resource type="PackedScene" uid="uid://cai0m5xuone5r" path="res://scenes/Kitchen/Ingredients/ingredient.tscn" id="1_4jyae"]
-[ext_resource type="Texture2D" uid="uid://c3u6bl2ljbd2b" path="res://assets/Kitchen/temp assets/milk.png" id="2_eny8q"]
+[ext_resource type="Texture2D" uid="uid://bhfcebgw4pfg7" path="res://assets/Kitchen/Ingredients/Milk.png" id="2_ypoyg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ypoyg"]
-size = Vector2(32.738304, 45.92291)
+size = Vector2(42.152817, 45.92291)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n5xae"]
+radius = 13.630498
 
 [node name="Milk" unique_id=993039001 instance=ExtResource("1_4jyae")]
 scale = Vector2(1.368, 1)
 type = 1
 
 [node name="Sprite" parent="GrabbableTemplate" parent_id_path=PackedInt32Array(1450439087) index="0" unique_id=2049580082]
-position = Vector2(-543.8596, -200)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_eny8q")
+scale = Vector2(1, 1)
+texture = ExtResource("2_ypoyg")
 
 [node name="CollisionBox" parent="GrabbableTemplate" parent_id_path=PackedInt32Array(1450439087) index="1" unique_id=1875963700 groups=["Choppable"]]
-position = Vector2(-727.8974, -255.79547)
+position = Vector2(-5.7754397, -4.7050223)
 rotation = 0.015410663
 scale = Vector2(5.5486293, 6.2813873)
 shape = SubResource("RectangleShape2D_ypoyg")
 
-[node name="GrabbableArea" parent="GrabbableTemplate" parent_id_path=PackedInt32Array(1450439087) index="2" unique_id=66990672]
-position = Vector2(-2, 0)
-
-[node name="CollisionShape2D" parent="GrabbableTemplate/GrabbableArea" index="0" unique_id=921676458]
-position = Vector2(-728.99414, -256)
+[node name="CollisionShape2D" parent="GrabbableTemplate/GrabbableArea" parent_id_path=PackedInt32Array(1450439087, 66990672) index="0" unique_id=921676458]
 scale = Vector2(9.009723, 10.324184)
 shape = SubResource("CapsuleShape2D_n5xae")
 

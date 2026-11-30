@@ -2,7 +2,6 @@
 
 [ext_resource type="Shader" uid="uid://ihjiyr6nhntm" path="res://shaders/tabletemp.gdshader" id="1_qdq5b"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_wwqch"]
-[ext_resource type="PackedScene" uid="uid://cai0m5xuone5r" path="res://scenes/Kitchen/Ingredients/ingredient.tscn" id="5_1v3mt"]
 [ext_resource type="Texture2D" uid="uid://w6ytnkw58ibq" path="res://assets/Kitchen/temp assets/victory.jpg" id="7_5ijum"]
 [ext_resource type="Script" uid="uid://ho8u6q86jxkf" path="res://scripts/UI/win_screen.gd" id="8_rr32w"]
 
@@ -25,17 +24,6 @@ position = Vector2(583, 626.5)
 scale = Vector2(8.859375, 4.273437)
 texture = ExtResource("2_wwqch")
 
-[node name="Ingredient" parent="." unique_id=92610464 instance=ExtResource("5_1v3mt")]
-position = Vector2(280, 396)
-
-[node name="Ingredient3" parent="." unique_id=993039001 instance=ExtResource("5_1v3mt")]
-position = Vector2(408, 134)
-type = 1
-
-[node name="Ingredient2" parent="." unique_id=211718468 instance=ExtResource("5_1v3mt")]
-position = Vector2(861, 205)
-type = 1
-
 [node name="table2" type="StaticBody2D" parent="." unique_id=219589099]
 
 [node name="table collision" type="CollisionShape2D" parent="table2" unique_id=976665633]
@@ -50,3 +38,11 @@ offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("7_5ijum")
 script = ExtResource("8_rr32w")
+
+[node name="TextEdit" type="TextEdit" parent="CanvasLayer/TextureRect" unique_id=2096205627]
+layout_mode = 0
+offset_left = 205.0
+offset_top = 131.0
+offset_right = 1016.0
+offset_bottom = 201.0
+text = "YOU WIN"

@@ -1,3 +1,37 @@
 [gd_scene format=3 uid="uid://b2dyecfx310u1"]
 
+[ext_resource type="Script" uid="uid://wu8wlp6pqq5r" path="res://scripts/UI/start_screen.gd" id="1_o7i0r"]
+[ext_resource type="Texture2D" uid="uid://ycl0ty7u1glo" path="res://assets/Backgrounds/Title Screen.png" id="1_tx5wa"]
+
 [node name="StartScreen" type="Node2D" unique_id=1786329822]
+script = ExtResource("1_o7i0r")
+start = "res://scenes/main.tscn"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=608308015]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1711675529]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_tx5wa")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="Start" type="Button" parent="CanvasLayer" unique_id=1602449408]
+offset_left = 640.0
+offset_top = 240.0
+offset_right = 736.0
+offset_bottom = 271.0
+text = "Start Game"
+
+[node name="Quit" type="Button" parent="CanvasLayer" unique_id=191274304]
+offset_left = 640.0
+offset_top = 360.0
+offset_right = 732.0
+offset_bottom = 391.0
+text = "Quit Game"
+
+[connection signal="pressed" from="CanvasLayer/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="CanvasLayer/Quit" to="." method="_on_quit_pressed"]

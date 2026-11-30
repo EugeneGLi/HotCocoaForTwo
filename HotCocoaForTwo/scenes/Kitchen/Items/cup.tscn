@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://tnnvhqjgdnvn"]
 
 [ext_resource type="Script" uid="uid://bglfqgypxu2dw" path="res://scripts/kitchen/movable objects/items/cup.gd" id="1_c274o"]
-[ext_resource type="Texture2D" uid="uid://b7u8pgnvcg0g0" path="res://assets/Kitchen/temp assets/cup.png" id="1_poq22"]
+[ext_resource type="Texture2D" uid="uid://cwg1ommox7t2u" path="res://assets/Kitchen/Cup/CupEmpty.png" id="2_c274o"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c274o"]
-size = Vector2(111, 189)
+size = Vector2(130, 136)
 
 [node name="cup" type="RigidBody2D" unique_id=499591205]
 can_sleep = false
@@ -14,10 +14,10 @@ script = ExtResource("1_c274o")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1650859451]
 scale = Vector2(0.694, 0.774)
-texture = ExtResource("1_poq22")
+texture = ExtResource("2_c274o")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1527879151]
-position = Vector2(2.5, 12.5)
+position = Vector2(-7, 12.000001)
 shape = SubResource("RectangleShape2D_c274o")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
