@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c8336kpntf728"]
+
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_35rbb"]
+[ext_resource type="Shader" uid="uid://dq8lnfceveo8v" path="res://shaders/liquid.gdshader" id="2_dtcmn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ob418"]
+shader = ExtResource("2_dtcmn")
+shader_parameter/backFillColour = Color(0.62, 1, 1, 1)
+shader_parameter/frontFillInnerColour = Color(0.35, 1, 1, 1)
+shader_parameter/frontFillOuterColour = Color(0, 0.35, 1, 1)
+shader_parameter/ringColour = Color(0, 0.16, 0.13, 1)
+shader_parameter/fresnelColour = Color(0, 0.88, 1, 1)
+shader_parameter/innerRingGlowColour = Color(0, 1, 1, 1)
+shader_parameter/fillcolour = Color(1, 1, 1, 1)
+shader_parameter/ringWidth = 0.15
+shader_parameter/innerCircleRadiusOffset = 0.0
+shader_parameter/fill_value = 0.25
+
+[node name="Node2D" type="Node2D" unique_id=451735406]
+position = Vector2(336, 184)
+
+[node name="container" type="Sprite2D" parent="." unique_id=1394835007]
+self_modulate = Color(1, 1, 1, 0.49803922)
+texture = ExtResource("1_35rbb")
+
+[node name="liquid" type="Sprite2D" parent="container" unique_id=700296833]
+material = SubResource("ShaderMaterial_ob418")
+scale = Vector2(0.785, 0.785)
+texture = ExtResource("1_35rbb")
