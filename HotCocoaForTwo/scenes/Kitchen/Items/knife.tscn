@@ -2,21 +2,20 @@
 
 [ext_resource type="Script" uid="uid://btopjgcucexby" path="res://scripts/kitchen/movable objects/knife.gd" id="1_5o4cd"]
 [ext_resource type="PackedScene" uid="uid://clgm0opwuomqn" path="res://scenes/Kitchen/grabbable.tscn" id="1_ufhdc"]
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_lglgo"]
-[ext_resource type="Texture2D" uid="uid://cx5iaq2mjorde" path="res://assets/Kitchen/temp assets/knife_PNG1512-495464114.png" id="2_syuqf"]
+[ext_resource type="Texture2D" uid="uid://elje3tqt57e5" path="res://assets/Kitchen/Knife.PNG" id="4_5maw2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5o4cd"]
-size = Vector2(20, 64)
+size = Vector2(20, 50)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7qr1p"]
-size = Vector2(535.038, 59)
+size = Vector2(295.99997, 55.999992)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h5dly"]
-size = Vector2(175, 75)
+size = Vector2(63.67914, 37.570095)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e1qvk"]
 radius = 16.0
-height = 304.0
+height = 240.0
 
 [node name="Knife" type="Node2D" unique_id=34372068 node_paths=PackedStringArray("sharp_part", "rigidBody", "area2d")]
 script = ExtResource("1_5o4cd")
@@ -27,27 +26,21 @@ max_speed = 1500.0
 angular_damping = 50.0
 
 [node name="KnifeHoldPoint" type="RigidBody2D" parent="." unique_id=931655491]
-position = Vector2(137, -8)
+position = Vector2(120, -24)
 collision_layer = 0
 collision_mask = 0
 mass = 3.0
 angular_damp = -1.0
-metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="KnifeHoldPoint" unique_id=746926418]
-position = Vector2(7, 14)
+position = Vector2(0, 8)
 shape = SubResource("RectangleShape2D_5o4cd")
-
-[node name="placeholder" type="Sprite2D" parent="KnifeHoldPoint" unique_id=339419597]
-visible = false
-texture = ExtResource("2_lglgo")
 
 [node name="PinJoint2D" type="PinJoint2D" parent="." unique_id=2145844808]
 unique_name_in_owner = true
-position = Vector2(136, 6)
+position = Vector2(112, -16)
 node_a = NodePath("../KnifeHoldPoint")
 node_b = NodePath("../Knife_RigidBody")
-metadata/_edit_lock_ = true
 
 [node name="Knife_RigidBody" parent="." unique_id=1450439087 instance=ExtResource("1_ufhdc")]
 mass = 2.0
@@ -55,34 +48,35 @@ center_of_mass_mode = 1
 
 [node name="Sprite" parent="Knife_RigidBody" index="0" unique_id=2049580082]
 position = Vector2(0, 0)
-rotation = 0.9424778
-scale = Vector2(0.104, 0.134)
-texture = ExtResource("2_syuqf")
+rotation = -1.5707964
+scale = Vector2(1, 1)
+texture = ExtResource("4_5maw2")
 
 [node name="CollisionBox" parent="Knife_RigidBody" index="1" unique_id=1875963700]
-position = Vector2(-11.519241, 7.686493)
+position = Vector2(0, -4.0000014)
 scale = Vector2(1.0000001, 1.0000001)
 shape = SubResource("RectangleShape2D_7qr1p")
-metadata/_edit_lock_ = true
 
 [node name="GrabbableArea" parent="Knife_RigidBody" index="2" unique_id=66990672]
 visible = false
-position = Vector2(145, 0)
+position = Vector2(128, 8)
 
 [node name="CollisionShape2D" parent="Knife_RigidBody/GrabbableArea" index="0" unique_id=921676458]
+position = Vector2(-15.745689, -18.853638)
 rotation = 0.008761965
 shape = SubResource("RectangleShape2D_h5dly")
 
 [node name="Center of Mass" type="Node2D" parent="Knife_RigidBody" unique_id=858085342]
 unique_name_in_owner = true
-position = Vector2(55, 0)
+position = Vector2(32, -8)
 
 [node name="Sharp" type="Area2D" parent="Knife_RigidBody" unique_id=199561792]
+visible = false
 collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Knife_RigidBody/Sharp" unique_id=1020137714]
-position = Vector2(-128, 32)
+position = Vector2(-32, 16)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_e1qvk")
 
