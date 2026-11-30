@@ -38,3 +38,11 @@ offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("7_5ijum")
 script = ExtResource("8_rr32w")
+
+[node name="TextEdit" type="TextEdit" parent="CanvasLayer/TextureRect" unique_id=2096205627]
+layout_mode = 0
+offset_left = 205.0
+offset_top = 131.0
+offset_right = 1016.0
+offset_bottom = 201.0
+text = "YOU WIN"
