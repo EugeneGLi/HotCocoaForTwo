@@ -86,9 +86,6 @@ size = Vector2(219.99997, 55.999992)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h5dly"]
 size = Vector2(63.67914, 37.570095)
 
-[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_nvicj"]
-points = PackedVector2Array(-11, 24, -35, -8, 37, -8, 37, 48)
-
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e1qvk"]
 radius = 16.0
 height = 240.0
@@ -107,7 +104,8 @@ position = Vector2(120, -24)
 collision_layer = 0
 collision_mask = 0
 mass = 3.0
-angular_damp = -1.0
+angular_damp_mode = 1
+angular_damp = 100.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="KnifeHoldPoint" unique_id=746926418]
 position = Vector2(0, 8)
@@ -137,17 +135,17 @@ scale = Vector2(1.0000001, 1.0000001)
 shape = SubResource("RectangleShape2D_7qr1p")
 metadata/_edit_lock_ = true
 
-[node name="GrabbableArea" parent="Knife_RigidBody" index="2" unique_id=66990672]
+[node name="CollisionBox2" type="CollisionPolygon2D" parent="Knife_RigidBody" unique_id=1683298677]
+position = Vector2(-109, -24)
+polygon = PackedVector2Array(-11, 24, -35, -8, 37, -8, 37, 48)
+
+[node name="GrabbableArea" parent="Knife_RigidBody" index="3" unique_id=66990672]
 position = Vector2(128, 8)
 
 [node name="CollisionShape2D" parent="Knife_RigidBody/GrabbableArea" index="0" unique_id=921676458]
 position = Vector2(-15.745689, -18.853638)
 rotation = 0.008761965
 shape = SubResource("RectangleShape2D_h5dly")
-
-[node name="CollisionBox2" type="CollisionShape2D" parent="Knife_RigidBody" unique_id=826279704]
-position = Vector2(-109, -24)
-shape = SubResource("ConvexPolygonShape2D_nvicj")
 
 [node name="Center of Mass" type="Node2D" parent="Knife_RigidBody" unique_id=858085342]
 unique_name_in_owner = true
