@@ -13,6 +13,7 @@ max_contacts_reported = 4
 script = ExtResource("1_c274o")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1650859451]
+texture_filter = 3
 scale = Vector2(0.694, 0.774)
 texture = ExtResource("2_c274o")
 

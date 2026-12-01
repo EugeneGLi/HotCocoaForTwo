@@ -19,6 +19,7 @@ handSprites = Dictionary[String, Texture2D]({
 
 [node name="hand" type="Sprite2D" parent="." unique_id=1749627339]
 unique_name_in_owner = true
+texture_filter = 3
 scale = Vector2(0.14, 0.14)
 texture = ExtResource("4_m1v21")
 
@@ -28,3 +29,6 @@ scale = Vector2(7.142857, 7.142857)
 
 [node name="HandHitBox" type="CollisionShape2D" parent="hand/HandHitBox" unique_id=1575015373]
 shape = SubResource("CircleShape2D_e1qvk")
+
+[connection signal="area_entered" from="hand/HandHitBox" to="." method="_on_hand_area_entered"]
+[connection signal="area_exited" from="hand/HandHitBox" to="." method="_on_hand_area_exited"]

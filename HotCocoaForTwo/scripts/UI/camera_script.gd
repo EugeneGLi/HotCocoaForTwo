@@ -59,5 +59,5 @@ func handle_movement_input() -> float:
 	if(Input.is_action_pressed("ui_left")):
 		input_velocity -= (movement_amount * sensitivity);
 	if(Input.is_action_pressed("ui_right")):
-		input_velocity += movement_amount * sensitivity;
+		input_velocity += (movement_amount * sensitivity);
 	return input_velocity;

@@ -17,6 +17,8 @@ var grabbedItem: Node = null
 
 ##called when the hand interacts with a grabbable item
 signal grab_item(info: bool, hand: Area2D)
+
+var grabbable_dictionary : Dictionary[Area2D, Node]
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	setup_grabbables()
@@ -47,8 +49,10 @@ func _input(event: InputEvent) -> void:
 				break;
 	if Input.is_action_just_released("Grab"):
 		hand.texture = handSprites["OpenHand"]
-		grab_item.emit(false, grabbedItem)
-		grabbedItem = null
+		if(grabbedItem != null):
+			grab_item.emit(false, grabbedItem)
+			set_outline(false, grabbedItem)
+			grabbedItem = null
 
 ##connects all grabbable objects in the scene to
 ##the grab signal the hand emits when interacting with a grabbable area
@@ -62,8 +66,8 @@ func setup_grabbables() -> void:
 			 str(node) + " does not have the method \
 			(_on_main_thingy_grab_item()) to handle grabbing")
 			continue
+		grabbable_dictionary.set(node,parent)
 		grab_item.connect(parent._on_main_thingy_grab_item)
-		
 		
 func _find_grab_handler(start: Node) -> Node:
 	var current := start
@@ -72,3 +76,18 @@ func _find_grab_handler(start: Node) -> Node:
 			return current
 		current = current.get_parent()
 	return null
+
+func set_outline(state: bool, area: Area2D) -> void:
+	if area.is_in_group("Grabbable"):
+		var script = grabbable_dictionary.get(area, null)
+		if(script == null):
+			print("this grabbable object does not have a grab handler node")
+			return
+		script._set_outline(state)
+func _on_hand_area_entered(area: Area2D) -> void:
+	set_outline(true, area)
+
+
+func _on_hand_area_exited(area: Area2D) -> void:
+	if(grabbedItem == null):
+		set_outline(false, area)

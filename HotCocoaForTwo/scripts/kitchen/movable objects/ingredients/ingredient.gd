@@ -25,6 +25,7 @@ func _on_main_thingy_grab_item(info: bool, hand: Area2D) -> void:
 	isGrabbed = info
 	if info:
 		rigidBody.angular_velocity = 0
+		rigidBody.position = get_local_mouse_position()
 	rigidBody.gravity_scale = 0 if info else current_grav
 
 # Used to stop the pot from counting the ingredient that was just dropped, twice
