@@ -25,17 +25,39 @@ func _input(event: InputEvent) -> void:
 		move_cam = true
 	elif event.is_action_released("Move_Camera"):
 		move_cam = false
+	
 
 func _physics_process(delta: float) -> void:
-	right_click_drag(delta)
-	if(!is_equal_approx(roundf(rb.position.y),roundf(originY))):
-		rb.position = Vector2(clampf(rb.position.x, -offset, offset), originY)
+	rb.rotation = 0;
+	var hand_velocity := right_click_drag(delta)
+	var input_velocity := handle_movement_input();
 
-func right_click_drag(delta: float) -> void:
+	
+	
+	rb.linear_velocity.x += input_velocity;
+	rb.linear_velocity.x -= hand_velocity
+	
+	if(is_out_of_bounds()):
+		print("camera out of bounds, resetting position")
+		rb.linear_velocity = Vector2()
+		rb.position = Vector2(clampf(rb.position.x, -offset + 50, offset - 50), originY)
+func is_out_of_bounds() -> bool:
+	return !is_equal_approx(roundf(rb.position.y),roundf(originY))
+func right_click_drag(delta: float) -> float:
 	var velocity : float
 	var mouse_velocity: float = Input.get_last_mouse_screen_velocity().x
 	if move_cam and abs(mouse_velocity) > ignore_velocity:
 		velocity =  (mouse_velocity * delta * sensitivity)
 	else:
 		velocity = move_toward(velocity, 0, delta * 0.1)
-	rb.linear_velocity.x -= velocity
+	
+	return velocity
+
+func handle_movement_input() -> float:
+	var movement_amount = 15;
+	var input_velocity = 0.0;
+	if(Input.is_action_pressed("ui_left")):
+		input_velocity -= (movement_amount * sensitivity);
+	if(Input.is_action_pressed("ui_right")):
+		input_velocity += movement_amount * sensitivity;
+	return input_velocity;
