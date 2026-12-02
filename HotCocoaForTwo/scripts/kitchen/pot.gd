@@ -14,7 +14,7 @@ signal pot_full
 ##Liquid pictures: slot 0 = Cocoa1, slot 1 = Cocoa2, slot 2 = Cocoa3
 @export var liquid_textures: Array[Texture2D] = []
 @export var max_speed: float = 1250
-
+@export var pot_sprites : Array[Sprite2D] = []
 var original_gravity : float
 var original_mass: float
 
@@ -168,7 +168,10 @@ func _on_main_thingy_grab_item(info: bool, node: Area2D) -> void:
 	isGrabbed = info
 
 func _set_outline(state: bool):
-	if(sprite == null or sprite.material == null):
+	if(pot_sprites.is_empty()):
 		return
-	var mat: ShaderMaterial = sprite.material as ShaderMaterial
-	mat.set_shader_parameter("active", state)
+	for sprite : Sprite2D in pot_sprites:
+		if(sprite.material == null):
+			continue;
+		var mat: ShaderMaterial = sprite.material as ShaderMaterial
+		mat.set_shader_parameter("active", state)

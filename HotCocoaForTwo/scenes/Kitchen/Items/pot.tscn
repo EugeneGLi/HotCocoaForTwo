@@ -5,13 +5,32 @@
 [ext_resource type="Texture2D" uid="uid://b0gxocggghjud" path="res://assets/Kitchen/Pot/Cocoa2.PNG" id="3_temtp"]
 [ext_resource type="Texture2D" uid="uid://diepvgcmb3ml0" path="res://assets/Kitchen/Pot/Cocoa3.PNG" id="4_hutdg"]
 [ext_resource type="Texture2D" uid="uid://drxvqvfuo8dai" path="res://assets/Kitchen/Pot/PotBack.PNG" id="5_r7vfw"]
+[ext_resource type="Shader" uid="uid://2mphbtjpnii1" path="res://shaders/outline.gdshader" id="5_temtp"]
 [ext_resource type="Shader" uid="uid://c8cgirnp44i5h" path="res://shaders/liquid_tint.gdshader" id="6_8m7u4"]
 [ext_resource type="Texture2D" uid="uid://dvk0apgt2os8c" path="res://assets/Kitchen/Pot/PotFront.PNG" id="7_7j7bk"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hutdg"]
+shader = ExtResource("5_temtp")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 3.0000001425
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/active = false
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qjenl"]
 resource_local_to_scene = true
 shader = ExtResource("6_8m7u4")
 shader_parameter/liquid_color = Vector4(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r7vfw"]
+shader = ExtResource("5_temtp")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 3.0000001425
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/active = false
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e1qvk"]
 radius = 63.00003
@@ -23,13 +42,16 @@ size = Vector2(250, 80)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e1qvk"]
 size = Vector2(263, 223)
 
-[node name="Bowl2" type="RigidBody2D" unique_id=1134803651]
+[node name="Bowl2" type="RigidBody2D" unique_id=1134803651 node_paths=PackedStringArray("pot_sprites")]
 collision_layer = 3
 freeze = true
 script = ExtResource("1_5lbjc")
 liquid_textures = Array[Texture2D]([ExtResource("2_0w4gp"), ExtResource("3_temtp"), ExtResource("4_hutdg")])
+pot_sprites = [NodePath("PotBack"), NodePath("PotFront")]
 
 [node name="PotBack" type="Sprite2D" parent="." unique_id=1512527938]
+texture_filter = 3
+material = SubResource("ShaderMaterial_hutdg")
 position = Vector2(3, 20)
 scale = Vector2(1.15, 1.15)
 texture = ExtResource("5_r7vfw")
@@ -42,6 +64,7 @@ scale = Vector2(1.15, 1.15)
 texture = ExtResource("2_0w4gp")
 
 [node name="PotFront" type="Sprite2D" parent="." unique_id=898949602]
+material = SubResource("ShaderMaterial_r7vfw")
 position = Vector2(3, 20)
 scale = Vector2(1.15, 1.15)
 texture = ExtResource("7_7j7bk")
