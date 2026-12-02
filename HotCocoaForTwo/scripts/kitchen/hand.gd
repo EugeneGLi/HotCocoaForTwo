@@ -44,14 +44,21 @@ func _input(event: InputEvent) -> void:
 			if area.is_in_group("Grabbable"):
 				#grab
 				grabbedItem = area
+				grabbable_dictionary.get(area)._on_main_thingy_grab_item(true, area)
 				grab_item.emit(true, area)
 				#currently only grab one
 				break;
 	if Input.is_action_just_released("Grab"):
 		hand.texture = handSprites["OpenHand"]
 		if(grabbedItem != null):
+			grabbable_dictionary.get(grabbedItem)._on_main_thingy_grab_item(false, grabbedItem)
 			grab_item.emit(false, grabbedItem)
-			set_outline(false, grabbedItem)
+			var item_in_contact := false
+			for area: Area2D in handHitBox.get_overlapping_areas():
+				if(area.is_in_group("Grabbable") and area == grabbedItem):
+					item_in_contact = true
+			if(!item_in_contact):
+				set_outline(false, grabbedItem)
 			grabbedItem = null
 
 ##connects all grabbable objects in the scene to
@@ -67,7 +74,7 @@ func setup_grabbables() -> void:
 			(_on_main_thingy_grab_item()) to handle grabbing")
 			continue
 		grabbable_dictionary.set(node,parent)
-		grab_item.connect(parent._on_main_thingy_grab_item)
+		#grab_item.connect(parent._on_main_thingy_grab_item)
 		
 func _find_grab_handler(start: Node) -> Node:
 	var current := start
@@ -80,8 +87,7 @@ func _find_grab_handler(start: Node) -> Node:
 func set_outline(state: bool, area: Area2D) -> void:
 	if area.is_in_group("Grabbable"):
 		var script = grabbable_dictionary.get(area, null)
-		if(script == null):
-			print("this grabbable object does not have a grab handler node")
+		if(script == null || !script.has_method("_set_outline")):
 			return
 		script._set_outline(state)
 func _on_hand_area_entered(area: Area2D) -> void:

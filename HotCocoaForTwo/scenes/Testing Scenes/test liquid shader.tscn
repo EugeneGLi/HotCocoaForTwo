@@ -1,21 +1,293 @@
 [gd_scene format=3 uid="uid://c8336kpntf728"]
 
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_35rbb"]
-[ext_resource type="Shader" uid="uid://dq8lnfceveo8v" path="res://shaders/liquid.gdshader" id="2_dtcmn"]
+[ext_resource type="Texture2D" uid="uid://crb2s6myv6pm0" path="res://assets/noise/noise_cells_s8_seed81123_256.png" id="2_5l7mc"]
+[ext_resource type="Script" uid="uid://bgoskeyxbodfg" path="res://scenes/Testing Scenes/container.gd" id="2_81bj1"]
+[ext_resource type="Texture2D" uid="uid://c6vbyrp70dtf8" path="res://assets/Kitchen/Pot/grainy 3 - 128x128.png" id="2_ns6s2"]
+[ext_resource type="Shader" uid="uid://dq8lnfceveo8v" path="res://shaders/liquid.gdshader" id="2_rhp58"]
+[ext_resource type="Shader" uid="uid://bclkvwdlpxrk5" path="res://shaders/dissolve_transition.gdshader" id="2_wtv20"]
+[ext_resource type="Texture2D" uid="uid://cywmcevxx63qb" path="res://assets/Kitchen/Pot/noise texture - 256 x 256.png" id="3_0cxr6"]
+[ext_resource type="Texture2D" uid="uid://drxvqvfuo8dai" path="res://assets/Kitchen/Pot/PotBack.PNG" id="3_7hvoe"]
+[ext_resource type="Texture2D" uid="uid://diepvgcmb3ml0" path="res://assets/Kitchen/Pot/Cocoa3.PNG" id="4_xsv2k"]
+[ext_resource type="Texture2D" uid="uid://dvk0apgt2os8c" path="res://assets/Kitchen/Pot/PotFront.PNG" id="5_gt5x2"]
+[ext_resource type="Texture2D" uid="uid://b0gxocggghjud" path="res://assets/Kitchen/Pot/Cocoa2.PNG" id="5_ns6s2"]
+[ext_resource type="Texture2D" uid="uid://c1aqc1nrf8vwl" path="res://assets/noise/noise_perlin_s6_seed81123_256.png" id="7_m2p78"]
+[ext_resource type="Texture2D" uid="uid://blhrv5nxyikiu" path="res://assets/Kitchen/Pot/noise_warp_s2_seed20186_256.png" id="7_v16lr"]
+[ext_resource type="Script" uid="uid://cg77fgjwy2au2" path="res://scenes/Testing Scenes/liquid.gd" id="8_0cxr6"]
+[ext_resource type="Texture2D" uid="uid://b8xi4vlydxa13" path="res://assets/noise/noise_turbulence_s3_seed8621_256.png" id="9_rhp58"]
+[ext_resource type="Shader" uid="uid://c0rfps3tjafi4" path="res://scenes/Testing Scenes/swirl.gdshader" id="15_d7clx"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ob418"]
-shader = ExtResource("2_dtcmn")
-shader_parameter/water_line = Vector2(0, 1)
-shader_parameter/percent_filled = 1.0
+shader = ExtResource("2_rhp58")
+shader_parameter/percent_filled = 0.5000000074506
+shader_parameter/color = Color(0.3254902, 0.2, 0.2, 1)
+
+[sub_resource type="Shader" id="Shader_5l7mc"]
+code = "shader_type canvas_item;
+
+uniform sampler2D texture1: filter_nearest;
+uniform sampler2D texture2: filter_nearest;
+uniform float factor: hint_range(0.0, 1.0);
+uniform sampler2D dissolve_map: filter_nearest;
+
+void fragment() {
+	vec4 colorA = texture(texture1, UV);
+	vec4 colorB = texture(texture2, UV);
+	vec4 map = texture(dissolve_map, UV);
+	// adding 0.1 * (1. - factor) to compensate for pure black on dissolve map
+	// not disappearing when factor is 0
+	COLOR = mix(colorA, colorB, step(map.r + 0.1 * (1. - factor), factor));
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m2p78"]
+shader = SubResource("Shader_5l7mc")
+shader_parameter/texture1 = ExtResource("4_xsv2k")
+shader_parameter/texture2 = ExtResource("5_ns6s2")
+shader_parameter/factor = 0.0
+shader_parameter/dissolve_map = ExtResource("2_ns6s2")
+
+[sub_resource type="Shader" id="Shader_rhp58"]
+code = "shader_type canvas_item;
+
+uniform sampler2D texture1: filter_nearest;
+uniform sampler2D texture2: filter_nearest;
+uniform float factor: hint_range(0.0, 1.0);
+uniform sampler2D dissolve_map: filter_nearest;
+
+void fragment() {
+	vec4 colorA = texture(texture1, UV);
+	vec4 colorB = texture(texture2, UV);
+	vec4 map = texture(dissolve_map, UV);
+	// adding 0.1 * (1. - factor) to compensate for pure black on dissolve map
+	// not disappearing when factor is 0
+	COLOR = mix(colorA, colorB, step(map.r + 0.1 * (1. - factor), factor));
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d7clx"]
+shader = SubResource("Shader_rhp58")
+shader_parameter/texture1 = ExtResource("4_xsv2k")
+shader_parameter/texture2 = ExtResource("5_ns6s2")
+shader_parameter/factor = 0.0
+shader_parameter/dissolve_map = ExtResource("7_v16lr")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0cxr6"]
+shader = ExtResource("2_wtv20")
+shader_parameter/texture1 = ExtResource("4_xsv2k")
+shader_parameter/texture2 = ExtResource("5_ns6s2")
+shader_parameter/factor = 0.0
+shader_parameter/dissolve_map = ExtResource("3_0cxr6")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rhp58"]
+shader = SubResource("Shader_5l7mc")
+shader_parameter/texture1 = ExtResource("4_xsv2k")
+shader_parameter/texture2 = ExtResource("5_ns6s2")
+shader_parameter/factor = 0.0
+shader_parameter/dissolve_map = ExtResource("2_5l7mc")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_81bj1"]
+shader = SubResource("Shader_rhp58")
+shader_parameter/texture1 = ExtResource("4_xsv2k")
+shader_parameter/texture2 = ExtResource("5_ns6s2")
+shader_parameter/factor = 0.0
+shader_parameter/dissolve_map = ExtResource("7_m2p78")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5l7mc"]
+shader = ExtResource("2_wtv20")
+shader_parameter/texture1 = ExtResource("4_xsv2k")
+shader_parameter/texture2 = ExtResource("5_ns6s2")
+shader_parameter/factor = 0.0
+shader_parameter/dissolve_map = ExtResource("9_rhp58")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3jxr7"]
+shader = ExtResource("15_d7clx")
+shader_parameter/spin_rotation = 0.0
+shader_parameter/spin_speed = 37.985
+shader_parameter/offset = Vector2(0, 0)
+shader_parameter/colour_1 = Color(0.15294118, 0.08235294, 0.08235294, 1)
+shader_parameter/colour_2 = Color(0.21176471, 0.11764706, 0.11764706, 1)
+shader_parameter/colour_3 = Color(0.3254902, 0.2, 0.2, 1)
+shader_parameter/contrast = 2.0
+shader_parameter/spin_amount = 0.36
+shader_parameter/pixel_filter = 700.0
+shader_parameter/_horizon = 3.0
+shader_parameter/mask = ExtResource("5_ns6s2")
 
 [node name="liquid testing" type="Node2D" unique_id=451735406]
 position = Vector2(528, 320)
 
 [node name="container" type="Sprite2D" parent="." unique_id=1394835007]
 self_modulate = Color(1, 1, 1, 0.49803922)
+position = Vector2(-151, 249)
 texture = ExtResource("1_35rbb")
+script = ExtResource("2_81bj1")
 
 [node name="liquid" type="Sprite2D" parent="container" unique_id=700296833]
 material = SubResource("ShaderMaterial_ob418")
+rotation = -0.0007205567
 scale = Vector2(0.785, 0.785)
 texture = ExtResource("1_35rbb")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1054036303]
+position = Vector2(359, 113)
+script = ExtResource("8_0cxr6")
+amplitude = 40.0
+frequency = 0.1
+yippee = false
+
+[node name="test" type="Node2D" parent="Node2D" unique_id=1324329163]
+position = Vector2(-673, -295)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/test" unique_id=2014731464]
+texture_filter = 3
+texture = ExtResource("3_7hvoe")
+
+[node name="liquid" type="Sprite2D" parent="Node2D/test" unique_id=1787377987]
+z_index = 1
+texture_filter = 3
+material = SubResource("ShaderMaterial_m2p78")
+position = Vector2(0, 2)
+texture = ExtResource("4_xsv2k")
+script = ExtResource("8_0cxr6")
+amplitude = 10.0
+frequency = 0.1
+
+[node name="Sprite2D3" type="Sprite2D" parent="Node2D/test" unique_id=549724146]
+z_index = 2
+texture_filter = 3
+texture = ExtResource("5_gt5x2")
+
+[node name="test2" type="Node2D" parent="Node2D" unique_id=1480143948]
+position = Vector2(-359, -296)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/test2" unique_id=934819413]
+texture_filter = 3
+texture = ExtResource("3_7hvoe")
+
+[node name="liquid" type="Sprite2D" parent="Node2D/test2" unique_id=1256043757]
+z_index = 1
+texture_filter = 3
+material = SubResource("ShaderMaterial_d7clx")
+position = Vector2(0, 2)
+texture = ExtResource("4_xsv2k")
+script = ExtResource("8_0cxr6")
+amplitude = 10.0
+frequency = 0.25
+
+[node name="Sprite2D3" type="Sprite2D" parent="Node2D/test2" unique_id=1169904942]
+z_index = 2
+texture_filter = 3
+texture = ExtResource("5_gt5x2")
+
+[node name="test3" type="Node2D" parent="Node2D" unique_id=71822115]
+position = Vector2(-6, -295)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/test3" unique_id=491323982]
+texture_filter = 3
+texture = ExtResource("3_7hvoe")
+
+[node name="liquid" type="Sprite2D" parent="Node2D/test3" unique_id=1253363436]
+z_index = 1
+texture_filter = 3
+material = SubResource("ShaderMaterial_0cxr6")
+position = Vector2(0, 2)
+texture = ExtResource("4_xsv2k")
+script = ExtResource("8_0cxr6")
+amplitude = 10.0
+frequency = 0.25
+
+[node name="Sprite2D3" type="Sprite2D" parent="Node2D/test3" unique_id=1272875643]
+z_index = 2
+texture_filter = 3
+texture = ExtResource("5_gt5x2")
+
+[node name="test4" type="Node2D" parent="Node2D" unique_id=111150981]
+position = Vector2(-667, -18)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/test4" unique_id=492900326]
+texture_filter = 3
+texture = ExtResource("3_7hvoe")
+
+[node name="liquid" type="Sprite2D" parent="Node2D/test4" unique_id=1765253567]
+z_index = 1
+texture_filter = 3
+material = SubResource("ShaderMaterial_rhp58")
+position = Vector2(0, 2)
+texture = ExtResource("4_xsv2k")
+script = ExtResource("8_0cxr6")
+amplitude = 10.0
+frequency = 0.25
+
+[node name="Sprite2D3" type="Sprite2D" parent="Node2D/test4" unique_id=362718212]
+z_index = 2
+texture_filter = 3
+texture = ExtResource("5_gt5x2")
+
+[node name="test5" type="Node2D" parent="Node2D" unique_id=1350652831]
+position = Vector2(-353, -19)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/test5" unique_id=881897693]
+texture_filter = 3
+texture = ExtResource("3_7hvoe")
+
+[node name="liquid" type="Sprite2D" parent="Node2D/test5" unique_id=122669342]
+z_index = 1
+texture_filter = 3
+material = SubResource("ShaderMaterial_81bj1")
+position = Vector2(0, 2)
+texture = ExtResource("4_xsv2k")
+script = ExtResource("8_0cxr6")
+amplitude = 10.0
+frequency = 0.25
+
+[node name="Sprite2D3" type="Sprite2D" parent="Node2D/test5" unique_id=2126376907]
+z_index = 2
+texture_filter = 3
+texture = ExtResource("5_gt5x2")
+
+[node name="test6" type="Node2D" parent="Node2D" unique_id=1233412115]
+position = Vector2(0, -18)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/test6" unique_id=1530738286]
+texture_filter = 3
+texture = ExtResource("3_7hvoe")
+
+[node name="liquid" type="Sprite2D" parent="Node2D/test6" unique_id=917648270]
+z_index = 1
+texture_filter = 3
+material = SubResource("ShaderMaterial_5l7mc")
+position = Vector2(0, 2)
+texture = ExtResource("4_xsv2k")
+script = ExtResource("8_0cxr6")
+amplitude = 10.0
+frequency = 0.25
+
+[node name="Sprite2D3" type="Sprite2D" parent="Node2D/test6" unique_id=88813809]
+z_index = 2
+texture_filter = 3
+texture = ExtResource("5_gt5x2")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1812257152]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1304555366]
+material = SubResource("ShaderMaterial_3jxr7")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 738.0
+offset_top = 505.0
+offset_right = 738.0
+offset_bottom = 505.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.255, 0.255)
+
+[node name="VSlider" type="VSlider" parent="CanvasLayer" unique_id=46034315]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1049.0
+grow_horizontal = 2
+grow_vertical = 2
+max_value = 1.0
+step = 0.1
