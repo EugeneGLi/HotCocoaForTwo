@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://dysx4q2aphv05"]
+
+[ext_resource type="Texture2D" path="res://assets/choclate.png" id="1_rcex7"]
+[ext_resource type="PackedScene" uid="uid://ckk7ky5dgmbe7" path="res://scenes/grabbable.tscn" id="2_de0p5"]
+
+[sub_resource type="GDScript" id="GDScript_ssx0k"]
+script/source = "extends Node2D
+##ingredient
+class_name Ingredient
+
+var isGrabbed = false;
+var toFollow: Node2D
+@onready var rigidBody : RigidBody2D = %GrabbableTemplate
+@export var max_speed : float = 50
+@export var angular_damping := 8.0
+@export var area2d : Area2D
+var current_grav
+func _ready() -> void:
+	current_grav = rigidBody.gravity_scale
+
+##Document
+@warning_ignore(\"unused_parameter\")
+func _physics_process(_delta: float) -> void:
+	if isGrabbed and toFollow != null:
+		var destination := get_local_mouse_position()
+		var current := rigidBody.position
+		var distance := destination - current
+		#print(str(destination) + \" + \" + str(current) + \" = \" + str(distance))
+		rigidBody.linear_velocity = (distance / _delta).limit_length(max_speed)
+		rigidBody.angular_velocity = move_toward(rigidBody.angular_velocity, 0.0, angular_damping * _delta * 10.0)
+
+##thing
+func _on_main_thingy_grab_item(info: bool, hand: Area2D) -> void:
+	if hand != area2d:
+		return
+	isGrabbed = info
+	toFollow = hand;
+	if info:
+		rigidBody.angular_velocity = 0
+	rigidBody.gravity_scale = 0 if info else current_grav
+
+# To add a new ingredient kind type a new name inside the { } below
+# Make sure to add the name at the end of the list and add a color for it in pot.gd
+enum Type { CHOCOLATE, MILK, MARSHMALLOW }
+@export var type: Type = Type.CHOCOLATE
+# Used to stop the pot from counting the ingredient that was just dropped, twice
+var is_used: bool = false
+
+# Called by the pot when it accepts this ingredient
+func use_up() -> void:
+	is_used = true
+	queue_free() # delete this node safely at the end of the frame
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r8pa7"]
+size = Vector2(121.3591, 176.7355)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8iyfc"]
+radius = 59.486755
+
+[node name="Ingredient" type="Node2D" unique_id=993039001 node_paths=PackedStringArray("area2d")]
+script = SubResource("GDScript_ssx0k")
+max_speed = 1000.0
+area2d = NodePath("GrabbableTemplate/GrabbableArea")
+
+[node name="GrabbableTemplate" parent="." unique_id=1450439087 instance=ExtResource("2_de0p5")]
+unique_name_in_owner = true
+
+[node name="Sprite" parent="GrabbableTemplate" index="0" unique_id=2049580082]
+scale = Vector2(2, 2)
+texture = ExtResource("1_rcex7")
+
+[node name="CollisionBox" parent="GrabbableTemplate" index="1" unique_id=1875963700]
+position = Vector2(0.18999426, -4.613084)
+rotation = 0.6981317
+scale = Vector2(0.9999997, 0.9999997)
+shape = SubResource("RectangleShape2D_r8pa7")
+
+[node name="CollisionShape2D" parent="GrabbableTemplate/GrabbableArea" parent_id_path=PackedInt32Array(1450439087, 66990672) index="0" unique_id=921676458]
+shape = SubResource("CircleShape2D_8iyfc")
+
+[editable path="GrabbableTemplate"]

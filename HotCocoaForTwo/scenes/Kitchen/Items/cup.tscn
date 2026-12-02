@@ -20,4 +20,18 @@ texture = ExtResource("2_c274o")
 position = Vector2(-7, 12.000001)
 shape = SubResource("RectangleShape2D_c274o")
 
+[node name="DrinkFill" type="ColorRect" parent="." unique_id=1377516415]
+visible = false
+offset_left = -42.0
+offset_top = -40.0
+offset_right = 14.0
+offset_bottom = -26.0
+
+[node name="DrinkLabel" type="Label" parent="." unique_id=1002227798]
+offset_left = -110.0
+offset_top = -105.0
+offset_right = 110.0
+offset_bottom = -75.0
+horizontal_alignment = 1
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -2,7 +2,7 @@
 class_name Pot
 extends RigidBody2D
 
-##Use this later for sounds effects, recipe checkers, etc.
+##Used for sounds effects, recipe checkers, etc.
 signal ingredient_added(type: Ingredient.Type, total: int)
 ##Used when the pot reaches its max size
 signal pot_full
@@ -10,49 +10,53 @@ signal pot_full
 ##The most ingredients the pot will accept
 @export var max_ingredients: int = 3
 
-##the grabbable template we'll add to the pot once its full
-##Add pot sprites here
-##Slot 0 = empty pot, slot 1 = one ingredient, slot 2 = two ingredients...
-@export var fill_textures: Array[Texture2D] = []
+##The grabbable template we'll add to the pot once its full
+##Liquid pictures: slot 0 = Cocoa1, slot 1 = Cocoa2, slot 2 = Cocoa3
+@export var liquid_textures: Array[Texture2D] = []
 @export var max_speed: float = 1250
 
 var original_gravity : float
+var original_mass: float
 
-##This section is used for testing purposes since I don't have sprites
 ##Which color each ingredient gives the pot
 const INGREDIENT_COLORS: Dictionary = {
 	Ingredient.Type.CHOCOLATE: Color(0.45, 0.25, 0.10),
 	Ingredient.Type.MILK: Color(1.0, 0.97, 0.85),
 	Ingredient.Type.MARSHMALLOW: Color(1.0, 0.65, 0.80)
 }
-@onready var sprite: Sprite2D = $Sprite2D
+@onready var liquid: Sprite2D = $Liquid
 @onready var drop_area: Area2D = $DropArea
+
 ##Every ingredient that has been added to the pot is stored here
 var content_types: Array[Ingredient.Type] = []
-var contents : Array[Ingredient] = []
+var isGrabbed := false
+
 ##Runs once, when the pot first appears in the game
 func _ready() -> void:
-	update_look() ##make sure the pot starts out looking empty
 	original_gravity = gravity_scale
+	original_mass = mass
+	update_look()
+
 func _physics_process(_delta: float) -> void:
+	# Catch ingredients that fall into the pot
 	if not is_full():
 		for area in drop_area.get_overlapping_areas():
-			##Figure out which Ingredient (if any) this area belongs to
 			var ingredient: Ingredient = find_ingredient(area)
 			if ingredient == null:
 				continue
-			##Ignore ingredients the player is still holding and the one just dropped
+			# Skip ingredients the player is holding or that are already used
 			if ingredient.isGrabbed or ingredient.is_used:
 				continue
-			##Try to add the ingredient to the pot
 			if add_ingredient(ingredient):
-				ingredient.use_up() ##the ingredient disappears from the game
-	elif isGrabbed:
-			var destination := get_global_mouse_position()
-			var current := global_position
-			var distance : Vector2 = to_local(current.lerp(destination, _delta * 1/mass))
-			linear_velocity = (distance / _delta).limit_length(max_speed)
-			angular_velocity = 0
+				ingredient.use_up() # the ingredient disappears
+	# Follow the mouse while the player holds the pot
+	if isGrabbed:
+		var destination := get_global_mouse_position()
+		var current := global_position
+		var distance: Vector2 = to_local(current.lerp(destination, _delta * 1 / mass))
+		linear_velocity = (distance / _delta).limit_length(max_speed)
+		angular_velocity = 0
+
 ##Find the node that has the Ingredient script on it. Returns null if there isn't one
 func find_ingredient(area: Area2D) -> Ingredient:
 	var node: Node = area.get_parent()
@@ -70,7 +74,6 @@ func add_ingredient(ingredient: Ingredient) -> bool:
 	update_look()
 	ingredient_added.emit(ingredient.type, content_types.size())
 	mass += ingredient.mass
-	##Debug line for testing (since we don't have recipes yet)
 	print("Pot now contains: ", get_contents_as_text())
 	if is_full():
 		%WhenGrabbable.add_to_group("Grabbable")
@@ -105,32 +108,54 @@ func get_contents_as_text() -> String:
 ##Used to empty the pot and its content_types
 func empty_pot() -> void:
 	content_types.clear()
+	mass = original_mass
 	update_look()
+	
+##RECIPES
+##The first line that is true takes priority, so put the most specific drinks at the
+##top and the basic ones lower down
+func get_drink() -> String:
+	# Store the amount of each ingredient for easy access
+	var chocolate := count_of(Ingredient.Type.CHOCOLATE)
+	var milk := count_of(Ingredient.Type.MILK)
+	var marshmallow := count_of(Ingredient.Type.MARSHMALLOW)
 
-##Updates the pot's appearance to match what is inside it
-func update_look() -> void:
-	##Use this option only if someone filled in "Fill Textures" with sprites
-	if not fill_textures.is_empty():
-		var index: int = mini(content_types.size(), fill_textures.size() - 1)
-		if fill_textures[index] != null:
-			sprite.texture = fill_textures[index]
-		sprite.modulate = Color.WHITE
-		return
-	##Use this option to test the pot with colors
+	if chocolate >= 1 and milk >= 1 and marshmallow >= 1:
+		return "Traditional Hot Chocolate"
+	elif marshmallow >= 3:
+		return "Marshmallow Soup"
+	elif chocolate >= 2:
+		return "Chocolate Chocolate"
+	elif milk >= 2:
+		return "Hot Milk"
+	elif chocolate >= 1 and milk >= 1:
+		return "Hot Chocolate"
+	else:
+		return "Mystery Brew"
+
+##The color of the liquid inside the pot
+func get_liquid_color() -> Color:
 	if content_types.is_empty():
-		sprite.modulate = Color.WHITE
-		return
-	##Mix the colors of everything inside by averaging them
+		return Color.WHITE
 	var total := Color(0, 0, 0, 0)
 	for type in content_types:
-		total += INGREDIENT_COLORS.get(type, Color.GRAY)
-	var average_color: Color = total / content_types.size()
-	##The fuller the pot, the stronger the color
-	var fullness: float = float(content_types.size()) / float(max_ingredients)
-	sprite.modulate = Color.WHITE.lerp(average_color, fullness)
+		total += INGREDIENT_COLORS.get(type, Color.GRAY) # gray if no color is set
+	return total / content_types.size()
 
-##this variable determines if its grabbed!
-var isGrabbed := false
+##Updates the pot's appearance to match what is inside of it
+func update_look() -> void:
+	# No ingredients in the pot means no liquid displayed
+	if content_types.is_empty() or liquid_textures.is_empty():
+		liquid.visible = false
+		return
+	# 1 ingredient = Cocoa1, 2 = Cocoa2, 3 = Cocoa3
+	var picture_number: int = mini(content_types.size(), liquid_textures.size())
+	liquid.texture = liquid_textures[picture_number - 1]
+	liquid.visible = true
+	# Only the liquid gets the color update, the rest of the pot doesn't
+	var shader_material := liquid.material as ShaderMaterial
+	shader_material.set_shader_parameter("liquid_color", get_liquid_color())
+
 ## this function handles grabbin!
 func _on_main_thingy_grab_item(info: bool, node: Area2D) -> void:
 	if node != %WhenGrabbable:
