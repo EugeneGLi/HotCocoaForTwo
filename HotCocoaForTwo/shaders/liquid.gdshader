@@ -2,7 +2,7 @@ shader_type canvas_item;
 
 varying vec2 water_line;// = vec2(0.0,1.0);
 uniform float percent_filled : hint_range(0,1.0,0.1);
-uniform vec3 color;
+uniform vec3 color : source_color;
 void vertex() {
 	mat2 inv = (mat2(MODEL_MATRIX[0].yx, MODEL_MATRIX[1].yx));
 	water_line = normalize(inv * vec2(1.0, 0.0));
