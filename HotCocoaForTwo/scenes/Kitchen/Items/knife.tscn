@@ -86,9 +86,13 @@ size = Vector2(219.99997, 55.999992)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h5dly"]
 size = Vector2(63.67914, 37.570095)
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5maw2"]
+radius = 16.0
+height = 93.28203
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e1qvk"]
 radius = 16.0
-height = 240.0
+height = 160.0
 
 [node name="Knife" type="Node2D" unique_id=34372068 node_paths=PackedStringArray("sharp_part", "rigidBody", "area2d", "sprite")]
 script = ExtResource("1_5o4cd")
@@ -155,8 +159,13 @@ position = Vector2(32, -8)
 collision_layer = 0
 collision_mask = 2
 
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Knife_RigidBody/Sharp" unique_id=743671265]
+position = Vector2(-104.00001, 0)
+rotation = -1.0471976
+shape = SubResource("CapsuleShape2D_5maw2")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Knife_RigidBody/Sharp" unique_id=1020137714]
-position = Vector2(-32, 16)
+position = Vector2(8, 16)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_e1qvk")
 
