@@ -47,6 +47,13 @@ func _physics_process(_delta: float) -> void:
 			# Skip ingredients the player is holding or that are already used
 			if ingredient.isGrabbed or ingredient.is_used:
 				continue
+			##Check if the player is holding chopped chocolate
+			if ingredient.type == Ingredient.Type.CHOCOLATE:
+				var chocolate := ingredient as chocolate_bar
+				if chocolate == null:
+					continue
+				if not chocolate.is_chopped:
+					continue
 			if add_ingredient(ingredient):
 				ingredient.use_up() # the ingredient disappears
 	# Follow the mouse while the player holds the pot
