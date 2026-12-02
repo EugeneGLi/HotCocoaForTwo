@@ -68,7 +68,7 @@ void fragment() {
 	}
 }"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_p5d8o"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tkqv0"]
 resource_local_to_scene = true
 shader = SubResource("Shader_tylr0")
 shader_parameter/color = Color(1, 1, 1, 1)
@@ -87,7 +87,7 @@ script = ExtResource("2_tkqv0")
 [node name="GrabbableTemplate" parent="." index="0" unique_id=1450439087 groups=["Choppable"]]
 
 [node name="Sprite" parent="GrabbableTemplate" index="0" unique_id=2049580082]
-material = SubResource("ShaderMaterial_p5d8o")
+material = SubResource("ShaderMaterial_tkqv0")
 texture = ExtResource("2_ds5d5")
 
 [node name="CollisionBox" parent="GrabbableTemplate" index="1" unique_id=1875963700]
