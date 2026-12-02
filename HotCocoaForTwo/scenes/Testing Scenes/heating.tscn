@@ -16,10 +16,6 @@ script = ExtResource("1_y8jjr")
 [node name="Sprite2D" type="Sprite2D" parent="knob" unique_id=1193099147]
 texture = ExtResource("1_0su7o")
 
-[node name="line" type="Line2D" parent="knob/Sprite2D" unique_id=421910549]
-unique_name_in_owner = true
-points = PackedVector2Array(0, 0, 200.57971, -136.61914)
-
 [node name="Area2D" type="Area2D" parent="knob" unique_id=472786004 groups=["Grabbable"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="knob/Area2D" unique_id=601511494]
