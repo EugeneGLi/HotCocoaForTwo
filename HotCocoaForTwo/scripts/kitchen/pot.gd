@@ -44,6 +44,13 @@ func _physics_process(_delta: float) -> void:
 			##Ignore ingredients the player is still holding and the one just dropped
 			if ingredient.isGrabbed or ingredient.is_used:
 				continue
+			##Check if the player is holding chopped chocolate
+			if ingredient.type == Ingredient.Type.CHOCOLATE:
+				var chocolate := ingredient as chocolate_bar
+				if chocolate == null:
+					continue
+				if not chocolate.is_chopped:
+					continue
 			##Try to add the ingredient to the pot
 			if add_ingredient(ingredient):
 				ingredient.use_up() ##the ingredient disappears from the game
