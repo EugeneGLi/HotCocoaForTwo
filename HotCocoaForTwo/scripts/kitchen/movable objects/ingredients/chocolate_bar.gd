@@ -11,14 +11,14 @@ var is_chopped: bool = false
 
 ##Chocolate is chopped, allowing it to be placed in pot
 func chop() -> bool:
-    if is_chopped:
-        return false
+	if is_chopped:
+		return false
 
-    chop_count += 1
-    is_chopped = chop_count >= REQUIRED_CHOPS
-    chop_progress_changed.emit(float(chop_count) / REQUIRED_CHOPS)
-    return true
-    
+	chop_count += 1
+	is_chopped = chop_count >= REQUIRED_CHOPS
+	chop_progress_changed.emit(float(chop_count) / REQUIRED_CHOPS)
+	return true
+	
 func _ready() -> void:
-    super._ready()  
-    chop_progress_changed.connect(chop_circle.set_progress)
+	super._ready()  
+	chop_progress_changed.connect(chop_circle.set_progress)
