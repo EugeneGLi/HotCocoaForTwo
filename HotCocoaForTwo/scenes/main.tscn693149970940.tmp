@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://cesftg5th0181"]
+
+[ext_resource type="Texture2D" uid="uid://w6ytnkw58ibq" path="res://assets/Kitchen/temp assets/victory.jpg" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://da5686gjicvl7" path="res://scenes/UI/camera.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://cvwsvvawo2ncf" path="res://scenes/Kitchen/Scenes/kitchen.tscn" id="3_sugp2"]
+[ext_resource type="Script" uid="uid://ho8u6q86jxkf" path="res://scripts/UI/win_screen.gd" id="4_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://bmwdqam8gh4nh" path="res://scenes/Kitchen/Scenes/storage.tscn" id="4_tipki"]
+[ext_resource type="PackedScene" uid="uid://01vnhrvylufu" path="res://scenes/Kitchen/Scenes/sink_area.tscn" id="5_85g3d"]
+[ext_resource type="PackedScene" uid="uid://tnnvhqjgdnvn" path="res://scenes/Kitchen/Items/cup.tscn" id="5_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://d0urxv8srbdfw" path="res://scenes/Kitchen/Scenes/stove_area.tscn" id="6_choun"]
+[ext_resource type="Script" uid="uid://b61w3qv565p1p" path="res://scripts/UI/pop_up.gd" id="8_a8y0u"]
+[ext_resource type="PackedScene" uid="uid://cvacwf6q2s7nr" path="res://scenes/hand.tscn" id="9_85g3d"]
+[ext_resource type="PackedScene" uid="uid://b0883r3m74dsi" path="res://scenes/Kitchen/Ingredients/chocolate.tscn" id="10_ya4ey"]
+[ext_resource type="PackedScene" uid="uid://dc67gkvy6j36c" path="res://scenes/Kitchen/Ingredients/milk.tscn" id="11_eb6dy"]
+[ext_resource type="PackedScene" uid="uid://ce1mtsmh45aug" path="res://scenes/Kitchen/Ingredients/marshmallow.tscn" id="12_eb6dy"]
+[ext_resource type="PackedScene" uid="uid://bjhawf5rwu08h" path="res://scenes/Kitchen/Items/knife.tscn" id="13_trceg"]
+
+[node name="Main" type="Node2D" unique_id=554834825]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1117616058]
+
+[node name="background" type="TextureRect" parent="." unique_id=606233276]
+z_index = -2
+offset_left = 8.0
+offset_top = -480.0
+offset_right = 1608.0
+offset_bottom = 420.0
+texture = ExtResource("1_0wfyh")
+
+[node name="Camera" parent="." unique_id=1961589255 instance=ExtResource("2_0wfyh")]
+unique_name_in_owner = true
+position = Vector2(248, -24)
+sensitivity = 2.0
+bound_size = 7676.0
+metadata/_edit_lock_ = true
+
+[node name="Areas" type="Node" parent="." unique_id=139692590]
+
+[node name="kitchen area" parent="Areas" unique_id=1738999152 instance=ExtResource("3_sugp2")]
+position = Vector2(-504, -416)
+
+[node name="Storage" parent="Areas" unique_id=400335328 instance=ExtResource("4_tipki")]
+position = Vector2(-2872, -440)
+
+[node name="sink area" parent="Areas" unique_id=461634995 instance=ExtResource("5_85g3d")]
+position = Vector2(640, -408)
+
+[node name="stove area" parent="Areas" unique_id=1647881908 instance=ExtResource("6_choun")]
+position = Vector2(-1728, -416)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1041201407]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1126445564]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_0wfyh")
+script = ExtResource("4_jyhfs")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1302384555]
+self_modulate = Color(1, 1, 1, 0.54901963)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("8_a8y0u")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/ColorRect" unique_id=1363195230]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 52
+text = "Hello!
+Left Click and Drag Items to create ingredients
+Right Click and Drag to Navigate around the Kitchen!
+
+Press/Click Anywhere to Continue"
+
+[node name="cup" parent="." unique_id=499591205 instance=ExtResource("5_tbgi4")]
+z_index = 1
+position = Vector2(-632, 88)
+
+[node name="Hand" parent="." unique_id=872173790 instance=ExtResource("9_85g3d")]
+position = Vector2(8, -480)
+
+[node name="Ingredients" type="Node2D" parent="." unique_id=1176257894]
+
+[node name="Chocolate" parent="Ingredients" unique_id=993039001 instance=ExtResource("10_ya4ey")]
+
+[node name="Milk" parent="Ingredients" unique_id=4539888 instance=ExtResource("11_eb6dy")]
+position = Vector2(1336, 40)
+
+[node name="Marshmallow" parent="Ingredients" unique_id=204611259 instance=ExtResource("12_eb6dy")]
+position = Vector2(-1552, 88.00003)
+
+[node name="Marshmallow2" parent="Ingredients" unique_id=352694262 instance=ExtResource("12_eb6dy")]
+position = Vector2(-1520, 16)
+
+[node name="Marshmallow3" parent="Ingredients" unique_id=124997103 instance=ExtResource("12_eb6dy")]
+position = Vector2(-1480, 88)
+
+[node name="Tools" type="Node2D" parent="." unique_id=1773024003]
+
+[node name="Knife" parent="Tools" unique_id=34372068 instance=ExtResource("13_trceg")]
+position = Vector2(680, 48)
+
+[connection signal="cup_filled" from="cup" to="CanvasLayer/TextureRect" method="_on_cup_cup_filled"]
