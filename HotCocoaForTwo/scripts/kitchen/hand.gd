@@ -53,7 +53,12 @@ func _input(event: InputEvent) -> void:
 		if(grabbedItem != null):
 			grabbable_dictionary.get(grabbedItem)._on_main_thingy_grab_item(false, grabbedItem)
 			grab_item.emit(false, grabbedItem)
-			set_outline(false, grabbedItem)
+			var item_in_contact := false
+			for area: Area2D in handHitBox.get_overlapping_areas():
+				if(area.is_in_group("Grabbable") and area == grabbedItem):
+					item_in_contact = true
+			if(!item_in_contact):
+				set_outline(false, grabbedItem)
 			grabbedItem = null
 
 ##connects all grabbable objects in the scene to
