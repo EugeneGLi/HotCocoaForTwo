@@ -141,3 +141,9 @@ func _on_main_thingy_grab_item(info: bool, node: Area2D) -> void:
 	else:
 		gravity_scale = original_gravity
 	isGrabbed = info
+
+func _set_outline(state: bool):
+	if(sprite == null or sprite.material == null):
+		return
+	var mat: ShaderMaterial = sprite.material as ShaderMaterial
+	mat.set_shader_parameter("active", state)

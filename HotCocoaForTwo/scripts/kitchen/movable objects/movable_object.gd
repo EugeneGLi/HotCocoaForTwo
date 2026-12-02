@@ -8,6 +8,7 @@ extends Node2D
 var toFollow: Node2D
 @export var rigidBody : RigidBody2D
 @export var area2d : Area2D
+@export var sprite : Sprite2D
 @export var max_speed : float = 1250
 @export var max_offset : float = 100
 @export var angular_damping := 8.0
@@ -22,3 +23,10 @@ func _ready() -> void:
 # Make sure to add the name at the end of the list and add a color for it in pot.gd
 func _physics_process(delta: float) -> void:
 	handle_grabbed(delta)
+
+
+func _set_outline(state: bool):
+	if(sprite == null or sprite.material == null):
+		return
+	var mat: ShaderMaterial = sprite.material as ShaderMaterial
+	mat.set_shader_parameter("active", state)
