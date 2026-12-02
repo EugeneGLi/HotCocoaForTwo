@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://c6nssdqlgpa66"]
+
+[ext_resource type="Texture2D" uid="uid://b8ybomnd5dfnf" path="res://assets/Kitchen/temp assets/stove knob.jpg" id="1_0su7o"]
+[ext_resource type="Script" uid="uid://dgarf8ggbpas7" path="res://scenes/Testing Scenes/heat.gd" id="1_y8jjr"]
+[ext_resource type="PackedScene" uid="uid://cvacwf6q2s7nr" path="res://scenes/hand.tscn" id="2_e3gw6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e1qvk"]
+radius = 239.05229
+
+[node name="Node2D" type="Node2D" unique_id=1566706972]
+
+[node name="knob" type="Node2D" parent="." unique_id=1182128536]
+position = Vector2(559, 342)
+script = ExtResource("1_y8jjr")
+
+[node name="Sprite2D" type="Sprite2D" parent="knob" unique_id=1193099147]
+texture = ExtResource("1_0su7o")
+
+[node name="line" type="Line2D" parent="knob/Sprite2D" unique_id=421910549]
+unique_name_in_owner = true
+points = PackedVector2Array(0, 0, 200.57971, -136.61914)
+
+[node name="Area2D" type="Area2D" parent="knob" unique_id=472786004 groups=["Grabbable"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="knob/Area2D" unique_id=601511494]
+rotation = 0.009726014
+shape = SubResource("CircleShape2D_e1qvk")
+
+[node name="Hand" parent="." unique_id=872173790 instance=ExtResource("2_e3gw6")]
+position = Vector2(559, 342)
