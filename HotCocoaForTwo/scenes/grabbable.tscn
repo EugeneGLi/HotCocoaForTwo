@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://ckk7ky5dgmbe7"]
+[gd_scene format=3 uid="uid://cvfvo54jce6da"]
 
 [node name="GrabbableTemplate" type="RigidBody2D" unique_id=1450439087]
 
