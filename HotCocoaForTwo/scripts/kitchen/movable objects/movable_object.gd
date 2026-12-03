@@ -4,6 +4,7 @@
 @abstract class_name MovableObject
 extends Node2D
 ##The main variable that determines whether or not is in the grabbed state.
+var original_pos: Vector2
 @export var isGrabbed = false;
 var toFollow: Node2D
 @export var rigidBody : RigidBody2D
@@ -15,7 +16,7 @@ var toFollow: Node2D
 var current_grav
 func _ready() -> void:
 	current_grav = rigidBody.gravity_scale
-
+	original_pos = position
 @abstract func handle_grabbed(_delta: float) -> void
 @abstract func _on_main_thingy_grab_item(info: bool, hand: Area2D) -> void
 
@@ -30,3 +31,7 @@ func _set_outline(state: bool):
 		return
 	var mat: ShaderMaterial = sprite.material as ShaderMaterial
 	mat.set_shader_parameter("active", state)
+
+
+func reset_position():
+	position = original_pos

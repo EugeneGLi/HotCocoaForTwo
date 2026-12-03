@@ -14,6 +14,10 @@
 [ext_resource type="PackedScene" uid="uid://dc67gkvy6j36c" path="res://scenes/Kitchen/Ingredients/milk.tscn" id="11_eb6dy"]
 [ext_resource type="PackedScene" uid="uid://ce1mtsmh45aug" path="res://scenes/Kitchen/Ingredients/marshmallow.tscn" id="12_eb6dy"]
 [ext_resource type="PackedScene" uid="uid://bjhawf5rwu08h" path="res://scenes/Kitchen/Items/knife.tscn" id="13_trceg"]
+[ext_resource type="Script" uid="uid://cmlhx78s7rmdy" path="res://scripts/kitchen/world_border.gd" id="15_jkv2x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e1qvk"]
+size = Vector2(8577, 4160)
 
 [node name="Main" type="Node2D" unique_id=554834825]
 
@@ -106,4 +110,11 @@ position = Vector2(-1480, 88)
 [node name="Knife" parent="Tools" unique_id=34372068 instance=ExtResource("13_trceg")]
 position = Vector2(680, 48)
 
+[node name="Area2D" type="Area2D" parent="." unique_id=1270662016]
+script = ExtResource("15_jkv2x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1226878145]
+shape = SubResource("RectangleShape2D_e1qvk")
+
 [connection signal="cup_filled" from="cup" to="CanvasLayer/TextureRect" method="_on_cup_cup_filled"]
+[connection signal="body_exited" from="Area2D" to="Area2D" method="_on_body_exited"]
