@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cb1dd5ss1b307"]
+
+[ext_resource type="Script" uid="uid://c7qykpvneknfn" path="res://scripts/UI/pause_menu.gd" id="1_n87rw"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=419195046]
+process_mode = 3
+layer = 10
+script = ExtResource("1_n87rw")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=679406546]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.23529412)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=754692738]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Buttons" type="VBoxContainer" parent="Center" unique_id=1985248443]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Center/Buttons" unique_id=1523769858]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Center/Buttons" unique_id=1141704454]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Resume
+"
+
+[node name="MainMenuButton" type="Button" parent="Center/Buttons" unique_id=940225737]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Main Menu
+"
