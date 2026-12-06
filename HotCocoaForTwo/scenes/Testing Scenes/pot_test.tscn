@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://4j2b522jm7hq"]
+
+[ext_resource type="Script" uid="uid://btbp3ot73xona" path="res://scenes/Testing Scenes/pot_test.gd" id="1_d4dkl"]
+[ext_resource type="Script" uid="uid://wegsyusm5ilb" path="res://scripts/kitchen/pot.gd" id="2_qkqjq"]
+[ext_resource type="Texture2D" uid="uid://dmqqctvh4efso" path="res://assets/Kitchen/Pot/Cocoa1.PNG" id="3_3qet0"]
+[ext_resource type="Texture2D" uid="uid://o028wxioj8a1" path="res://assets/Kitchen/Pot/Liquid States/Cocoa4.PNG" id="4_q5dqa"]
+[ext_resource type="Shader" uid="uid://bclkvwdlpxrk5" path="res://shaders/dissolve_transition.gdshader" id="6_3qet0"]
+[ext_resource type="Shader" uid="uid://2mphbtjpnii1" path="res://shaders/outline.gdshader" id="6_uuoxe"]
+[ext_resource type="Texture2D" uid="uid://drxvqvfuo8dai" path="res://assets/Kitchen/Pot/PotBack.PNG" id="7_1t548"]
+[ext_resource type="Texture2D" uid="uid://rwesclfmyxsm" path="res://assets/Kitchen/Pot/Liquid States/Cocoa1.PNG" id="7_tcm8x"]
+[ext_resource type="Texture2D" uid="uid://bl6d2q3iwocav" path="res://assets/Kitchen/Pot/Liquid States/Cocoa2.PNG" id="8_tcm8x"]
+[ext_resource type="Texture2D" uid="uid://dvk0apgt2os8c" path="res://assets/Kitchen/Pot/PotFront.PNG" id="9_7nrdf"]
+[ext_resource type="PackedScene" uid="uid://b0883r3m74dsi" path="res://scenes/Kitchen/Ingredients/chocolate.tscn" id="9_q5dqa"]
+[ext_resource type="Texture2D" uid="uid://cgsp4e26vsq17" path="res://assets/Kitchen/Pot/Liquid States/Cocoa3.PNG" id="9_xfdlc"]
+[ext_resource type="PackedScene" uid="uid://ce1mtsmh45aug" path="res://scenes/Kitchen/Ingredients/marshmallow.tscn" id="10_6d0nt"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hutdg"]
+shader = ExtResource("6_uuoxe")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 3.0000001425
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/active = false
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_d4dkl"]
+noise_type = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_q5dqa"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_d4dkl")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qjenl"]
+resource_local_to_scene = true
+shader = ExtResource("6_3qet0")
+shader_parameter/texture1 = ExtResource("7_tcm8x")
+shader_parameter/texture2 = ExtResource("8_tcm8x")
+shader_parameter/texture3 = ExtResource("9_xfdlc")
+shader_parameter/texture4 = ExtResource("4_q5dqa")
+shader_parameter/factor = 0.0
+shader_parameter/dissolve_map = SubResource("NoiseTexture2D_q5dqa")
+shader_parameter/liquid_color = Color(1, 1, 1, 1)
+shader_parameter/edge_softness = 0.05
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r7vfw"]
+shader = ExtResource("6_uuoxe")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 3.0000001425
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/active = false
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e1qvk"]
+radius = 63.00003
+height = 276.00006
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_drop"]
+size = Vector2(250, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e1qvk"]
+size = Vector2(263, 223)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_e1qvk"]
+distance = -184.0
+
+[node name="Node2D" type="Node2D" unique_id=1770634458]
+script = ExtResource("1_d4dkl")
+scene = ExtResource("10_6d0nt")
+
+[node name="Bowl2" type="RigidBody2D" parent="." unique_id=1134803651 node_paths=PackedStringArray("pot_sprites")]
+collision_layer = 3
+freeze = true
+script = ExtResource("2_qkqjq")
+pot_sprites = [NodePath("PotBack"), NodePath("PotFront")]
+
+[node name="PotBack" type="Sprite2D" parent="Bowl2" unique_id=1512527938]
+texture_filter = 3
+material = SubResource("ShaderMaterial_hutdg")
+position = Vector2(0, 20)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("7_1t548")
+
+[node name="Liquid" type="Sprite2D" parent="Bowl2" unique_id=933573201]
+material = SubResource("ShaderMaterial_qjenl")
+position = Vector2(0, 50)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("3_3qet0")
+
+[node name="PotFront" type="Sprite2D" parent="Bowl2" unique_id=898949602]
+material = SubResource("ShaderMaterial_r7vfw")
+position = Vector2(0, 20)
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("9_7nrdf")
+
+[node name="Bowl" type="CollisionShape2D" parent="Bowl2" unique_id=1478392092]
+visible = false
+position = Vector2(2, 60)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_e1qvk")
+
+[node name="DropArea" type="Area2D" parent="Bowl2" unique_id=1771203455]
+visible = false
+
+[node name="DropShape" type="CollisionShape2D" parent="Bowl2/DropArea" unique_id=1771203456]
+position = Vector2(0, -40)
+shape = SubResource("RectangleShape2D_drop")
+
+[node name="WhenGrabbable" type="Area2D" parent="Bowl2" unique_id=1630427660 groups=["Grabbable"]]
+unique_name_in_owner = true
+visible = false
+
+[node name="grabbable_collision" type="CollisionShape2D" parent="Bowl2/WhenGrabbable" unique_id=898260377]
+unique_name_in_owner = true
+position = Vector2(2.5, 18.5)
+shape = SubResource("RectangleShape2D_e1qvk")
+disabled = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Bowl2" unique_id=1342856250]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bowl2/StaticBody2D" unique_id=513803501]
+shape = SubResource("WorldBoundaryShape2D_e1qvk")
+
+[node name="Camera2D" type="Camera2D" parent="Bowl2" unique_id=894735743]
+
+[node name="Chocolate" parent="." unique_id=993039001 instance=ExtResource("9_q5dqa")]
+position = Vector2(-16, -248)
+is_chopped = true
+
+[connection signal="area_entered" from="Bowl2/DropArea" to="Bowl2" method="_on_drop_area_entered"]

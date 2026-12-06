@@ -6,7 +6,7 @@ extends MovableObject
 
 enum Type { CHOCOLATE, MILK, MARSHMALLOW }
 var mass: float
-signal ingredient_grabbed(area: Area2D)
+#signal ingredient_grabbed(area: Area2D)
 signal ingredient_released(area: Area2D)
 @export var grabbable_area : Area2D = null
 func _ready() -> void:

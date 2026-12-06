@@ -1,7 +1,7 @@
 shader_type canvas_item;
 
 // pot.gd sets "liquid_color" whenever an ingredient is added
-uniform vec4 liquid_color = vec4(1.0, 1.0, 1.0, 1.0);
+uniform vec4 liquid_color : source_color = vec4(1.0,1.0,1.0,1.0);
 
 void fragment() {
 	vec4 art = texture(TEXTURE, UV);

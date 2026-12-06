@@ -6,7 +6,7 @@ signal chop_progress_changed(progress: float)
 const REQUIRED_CHOPS := 2
 
 var chop_count: int = 0
-var is_chopped: bool = false
+@export var is_chopped: bool = false
 @onready var chop_circle: ChopCircle = $GrabbableTemplate/ChopCircle
 
 ##Chocolate is chopped, allowing it to be placed in pot

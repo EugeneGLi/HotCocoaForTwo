@@ -5,7 +5,7 @@ uniform sampler2D texture2: filter_nearest;
 uniform sampler2D texture3: filter_nearest;
 uniform sampler2D texture4: filter_nearest;
 
-uniform float factor: hint_range(0.0, 1.0);
+uniform float factor: hint_range(0.0, 1.0) = 0.0;
 uniform sampler2D dissolve_map: filter_nearest;
 uniform vec4 liquid_color : source_color = vec4(1.0,1.0,1.0,1.0);
 uniform float edge_softness : hint_range(0.0, 0.5) = 0.05;
