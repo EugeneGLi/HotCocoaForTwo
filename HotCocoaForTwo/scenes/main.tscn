@@ -89,6 +89,7 @@ position = Vector2(8, -480)
 [node name="Ingredients" type="Node2D" parent="." unique_id=1176257894]
 
 [node name="Chocolate" parent="Ingredients" unique_id=993039001 instance=ExtResource("10_ya4ey")]
+is_chopped = false
 
 [node name="Milk" parent="Ingredients" unique_id=4539888 instance=ExtResource("11_eb6dy")]
 position = Vector2(1336, 40)
@@ -108,5 +109,7 @@ position = Vector2(-1480, 88)
 position = Vector2(680, 48)
 
 [node name="PauseMenu" parent="." unique_id=1447955011 instance=ExtResource("15_jkv2x")]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=352111510]
 
 [connection signal="cup_filled" from="cup" to="CanvasLayer/TextureRect" method="_on_cup_cup_filled"]

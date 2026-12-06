@@ -1,5 +1,6 @@
 extends Node2D
 
+const NEXT_SCENE: PackedScene = preload("res://scenes/main.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -7,10 +8,9 @@ func _ready() -> void:
 
 
 
-@export_file_path() var start
 func _on_start_pressed() -> void:
-	if(start != null):
-		get_tree().change_scene_to_file(start)
+	if(NEXT_SCENE != null):
+		get_tree().change_scene_to_packed(NEXT_SCENE)
 
 
 func _on_quit_pressed() -> void:
