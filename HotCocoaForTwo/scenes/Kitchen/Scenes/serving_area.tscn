@@ -1,4 +1,8 @@
+<<<<<<< Updated upstream
 [gd_scene format=3 uid="uid://ctfv1e5x3ftmy"]
+=======
+[gd_scene format=3 uid="uid://bcgtcnqopwhrp"]
+>>>>>>> Stashed changes
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e1qvk"]
 size = Vector2(1282, 20)

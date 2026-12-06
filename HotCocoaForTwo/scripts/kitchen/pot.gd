@@ -8,16 +8,21 @@ signal ingredient_added(type: Ingredient.Type, total: int)
 signal pot_full
 
 ##The most ingredients the pot will accept
+@export_group("Constants")
 @export var max_ingredients: int = 3
+@export var max_capacity_in_mL: float
+var portion_filled: float
 
+@export_group("Pot 2D")
 ##The grabbable template we'll add to the pot once its full
 ##Liquid pictures: slot 0 = Cocoa1, slot 1 = Cocoa2, slot 2 = Cocoa3
 @export var liquid_textures: Array[Texture2D] = []
-@export var max_speed: float = 1250
 @export var pot_sprites : Array[Sprite2D] = []
+@export_group("Rigidbody")
+@export var max_speed: float = 1250
+
 var original_gravity : float
 var original_mass: float
-
 ##Which color each ingredient gives the pot
 const INGREDIENT_COLORS: Dictionary = {
 	Ingredient.Type.CHOCOLATE: Color(0.45, 0.25, 0.10),
@@ -38,24 +43,6 @@ func _ready() -> void:
 	update_look()
 
 func _physics_process(_delta: float) -> void:
-	# Catch ingredients that fall into the pot
-	if not is_full():
-		for area in drop_area.get_overlapping_areas():
-			var ingredient: Ingredient = find_ingredient(area)
-			if ingredient == null:
-				continue
-			# Skip ingredients the player is holding or that are already used
-			if ingredient.isGrabbed or ingredient.is_used:
-				continue
-			##Check if the player is holding chopped chocolate
-			if ingredient.type == Ingredient.Type.CHOCOLATE:
-				var chocolate := ingredient as chocolate_bar
-				if chocolate == null:
-					continue
-				if not chocolate.is_chopped:
-					continue
-			if add_ingredient(ingredient):
-				ingredient.use_up() # the ingredient disappears
 	# Follow the mouse while the player holds the pot
 	if isGrabbed:
 		var destination := get_global_mouse_position()
@@ -182,3 +169,26 @@ func _set_outline(state: bool):
 			continue;
 		var mat: ShaderMaterial = sprite.material as ShaderMaterial
 		mat.set_shader_parameter("active", state)
+
+
+func _on_drop_area_entered(area: Area2D) -> void:
+	# Catch ingredients that fall into the pot
+	if not is_full():
+		#for area in drop_area.get_overlapping_areas():
+			var ingredient: Ingredient = find_ingredient(area)
+			if ingredient == null or ingredient.is_used:
+				return
+			# Skip ingredients the player is holding or that are already used
+			if ingredient.isGrabbed:
+				ingredient.ingredient_released.connect(_on_drop_area_entered)
+				return
+			##Check if the player is holding chopped chocolate
+			if ingredient.type == Ingredient.Type.CHOCOLATE:
+				var chocolate := ingredient as chocolate_bar
+				if chocolate == null:
+					return
+				if not chocolate.is_chopped:
+					return
+			if add_ingredient(ingredient):
+				ingredient.use_up() # the ingredient disappears
+	

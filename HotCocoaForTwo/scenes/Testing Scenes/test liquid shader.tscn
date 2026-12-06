@@ -11,11 +11,14 @@
 [ext_resource type="Texture2D" uid="uid://diepvgcmb3ml0" path="res://assets/Kitchen/Pot/Cocoa3.PNG" id="4_xsv2k"]
 [ext_resource type="Texture2D" uid="uid://dvk0apgt2os8c" path="res://assets/Kitchen/Pot/PotFront.PNG" id="5_gt5x2"]
 [ext_resource type="Texture2D" uid="uid://b0gxocggghjud" path="res://assets/Kitchen/Pot/Cocoa2.PNG" id="5_ns6s2"]
-[ext_resource type="Texture2D" uid="uid://c1aqc1nrf8vwl" path="res://assets/noise/noise_perlin_s6_seed81123_256.png" id="7_m2p78"]
 [ext_resource type="Texture2D" uid="uid://blhrv5nxyikiu" path="res://assets/Kitchen/Pot/noise_warp_s2_seed20186_256.png" id="7_v16lr"]
 [ext_resource type="Script" uid="uid://cg77fgjwy2au2" path="res://scenes/Testing Scenes/liquid.gd" id="8_0cxr6"]
 [ext_resource type="Texture2D" uid="uid://b8xi4vlydxa13" path="res://assets/noise/noise_turbulence_s3_seed8621_256.png" id="9_rhp58"]
 [ext_resource type="Shader" uid="uid://c0rfps3tjafi4" path="res://scenes/Testing Scenes/swirl.gdshader" id="15_d7clx"]
+[ext_resource type="Texture2D" uid="uid://rwesclfmyxsm" path="res://assets/Kitchen/Pot/Liquid States/Cocoa1.PNG" id="15_rygby"]
+[ext_resource type="Texture2D" uid="uid://bl6d2q3iwocav" path="res://assets/Kitchen/Pot/Liquid States/Cocoa2.PNG" id="16_mintl"]
+[ext_resource type="Texture2D" uid="uid://cgsp4e26vsq17" path="res://assets/Kitchen/Pot/Liquid States/Cocoa3.PNG" id="17_bl8dy"]
+[ext_resource type="Texture2D" uid="uid://o028wxioj8a1" path="res://assets/Kitchen/Pot/Liquid States/Cocoa4.PNG" id="18_h4q8q"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ob418"]
 shader = ExtResource("2_rhp58")
@@ -76,6 +79,8 @@ shader_parameter/texture1 = ExtResource("4_xsv2k")
 shader_parameter/texture2 = ExtResource("5_ns6s2")
 shader_parameter/factor = 0.0
 shader_parameter/dissolve_map = ExtResource("3_0cxr6")
+shader_parameter/liquid_color = Color(0, 0, 0, 1)
+shader_parameter/edge_softness = 0.05
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rhp58"]
 shader = SubResource("Shader_5l7mc")
@@ -84,28 +89,42 @@ shader_parameter/texture2 = ExtResource("5_ns6s2")
 shader_parameter/factor = 0.0
 shader_parameter/dissolve_map = ExtResource("2_5l7mc")
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_q6wwh"]
+resource_local_to_scene = true
+noise_type = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_t7v3f"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_q6wwh")
+invert = true
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_81bj1"]
 shader = SubResource("Shader_rhp58")
 shader_parameter/texture1 = ExtResource("4_xsv2k")
 shader_parameter/texture2 = ExtResource("5_ns6s2")
 shader_parameter/factor = 0.0
-shader_parameter/dissolve_map = ExtResource("7_m2p78")
+shader_parameter/dissolve_map = SubResource("NoiseTexture2D_t7v3f")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5l7mc"]
 shader = ExtResource("2_wtv20")
-shader_parameter/texture1 = ExtResource("4_xsv2k")
-shader_parameter/texture2 = ExtResource("5_ns6s2")
-shader_parameter/factor = 0.0
+shader_parameter/texture1 = ExtResource("15_rygby")
+shader_parameter/texture2 = ExtResource("16_mintl")
+shader_parameter/texture3 = ExtResource("17_bl8dy")
+shader_parameter/texture4 = ExtResource("18_h4q8q")
+shader_parameter/factor = 1.0
 shader_parameter/dissolve_map = ExtResource("9_rhp58")
+shader_parameter/liquid_color = Color(1, 0, 1, 1)
+shader_parameter/edge_softness = 0.05
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3jxr7"]
 shader = ExtResource("15_d7clx")
 shader_parameter/spin_rotation = 0.0
 shader_parameter/spin_speed = 37.985
 shader_parameter/offset = Vector2(0, 0)
-shader_parameter/colour_1 = Color(0.15294118, 0.08235294, 0.08235294, 1)
-shader_parameter/colour_2 = Color(0.21176471, 0.11764706, 0.11764706, 1)
-shader_parameter/colour_3 = Color(0.3254902, 0.2, 0.2, 1)
+shader_parameter/colour_1 = Color(1, 1, 1, 1)
+shader_parameter/colour_2 = Color(1, 1, 1, 1)
+shader_parameter/colour_3 = Color(0.47918278, 0.47918278, 0.47918278, 1)
 shader_parameter/contrast = 2.0
 shader_parameter/spin_amount = 0.36
 shader_parameter/pixel_filter = 700.0

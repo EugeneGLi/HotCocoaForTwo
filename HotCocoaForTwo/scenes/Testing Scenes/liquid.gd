@@ -20,4 +20,4 @@ func _process(delta: float) -> void:
 	if !yippee: return
 	position.y = start_y + (amplitude - (%VSlider.value * amplitude))
 	var mat = material as ShaderMaterial
-	mat.set_shader_parameter("factor", 1 - %VSlider.value) 
+	mat.set_shader_parameter("factor", %VSlider.value) 

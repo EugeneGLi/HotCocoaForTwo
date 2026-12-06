@@ -88,3 +88,5 @@ unique_name_in_owner = true
 position = Vector2(2.5, 18.5)
 shape = SubResource("RectangleShape2D_e1qvk")
 disabled = true
+
+[connection signal="area_entered" from="DropArea" to="." method="_on_drop_area_entered"]

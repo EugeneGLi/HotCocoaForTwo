@@ -6,6 +6,9 @@ extends MovableObject
 
 enum Type { CHOCOLATE, MILK, MARSHMALLOW }
 var mass: float
+signal ingredient_grabbed(area: Area2D)
+signal ingredient_released(area: Area2D)
+@export var grabbable_area : Area2D = null
 func _ready() -> void:
 	super._ready()
 	mass = rigidBody.mass
@@ -26,6 +29,8 @@ func _on_main_thingy_grab_item(info: bool, hand: Area2D) -> void:
 	if info:
 		rigidBody.angular_velocity = 0
 		rigidBody.position = get_local_mouse_position()
+	else:
+		ingredient_released.emit(grabbable_area)
 	rigidBody.gravity_scale = 0 if info else current_grav
 
 # Used to stop the pot from counting the ingredient that was just dropped, twice

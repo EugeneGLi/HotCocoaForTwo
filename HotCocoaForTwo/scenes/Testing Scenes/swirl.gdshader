@@ -65,7 +65,7 @@ vec4 effect(vec2 screenSize, vec2 screen_coords){
 void fragment() {
 	vec2 uv = UV;
 	uv = warp_perspective(uv, _horizon);
-	vec4 _texture = texture(mask,UV);
-	COLOR = vec4(1.0,1.0,1.0, _texture.a);
-	COLOR *= effect(TEXTURE_PIXEL_SIZE, uv);
+	vec4 _texture = texture(mask,UV) * effect(TEXTURE_PIXEL_SIZE, uv);
+	COLOR = _texture;
+	//COLOR *= effect(TEXTURE_PIXEL_SIZE, uv);
 }
