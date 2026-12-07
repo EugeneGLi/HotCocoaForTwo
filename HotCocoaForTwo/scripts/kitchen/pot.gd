@@ -106,6 +106,7 @@ func get_contents_as_text() -> String:
 func empty_pot() -> void:
 	content_types.clear()
 	mass = original_mass
+	liquid.position.y = initial_liquid_position_y
 	updated_look()
 	
 ##RECIPES

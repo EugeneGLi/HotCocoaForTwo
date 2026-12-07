@@ -5,6 +5,7 @@ extends Node2D
 @export_range(0.05, 1.0, 0.05, "prefer_slider") var damping: float = 1.0
 @export_range(0.5,2.0,0.1) var sensitivity: float = 1.0
 @export var ignore_velocity: float = 10
+@export var movement_amount = 15;
 
 @export var bound_size: float = 1919.0
 enum state {MOVING,STOP_LEFT, STOP_RIGHT}
@@ -54,7 +55,6 @@ func right_click_drag(delta: float) -> float:
 	return velocity
 
 func handle_movement_input() -> float:
-	var movement_amount = 15;
 	var input_velocity = 0.0;
 	if(Input.is_action_pressed("ui_left")):
 		input_velocity -= (movement_amount * sensitivity);

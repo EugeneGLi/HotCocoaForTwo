@@ -1,4 +1,4 @@
-extends RigidBody2D
+extends MovableObject
 
 signal cup_filled()
 
@@ -6,21 +6,17 @@ var has_drink := false
 var drink_name := ""
 @onready var drink_fill: ColorRect = $DrinkFill
 @onready var drink_label: Label = $DrinkLabel
-@export var max_speed: float = 1250
 
-var isGrabbed := false
-var original_gravity: float
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	original_gravity = gravity_scale
 
-func _physics_process(delta: float) -> void:
+
+
+func handle_grabbed(delta: float) -> void:
 	# Follow the mouse while the player holds the cup
 	if isGrabbed:
 		var distance := get_global_mouse_position() - global_position
-		linear_velocity = (distance / delta).limit_length(max_speed)
-		angular_velocity = 0
+		rigidBody.linear_velocity = (distance / delta).limit_length(max_speed)
+		rigidBody.angular_velocity = 0
 
 func _on_body_entered(body: Node) -> void:
 	if(body is Pot):
@@ -54,6 +50,6 @@ func clear_cup() -> void:
 func _on_main_thingy_grab_item(info: bool, _node: Area2D) -> void:
 	isGrabbed = info
 	if info:
-		gravity_scale = 0
+		rigidBody.gravity_scale = 0
 	else:
-		gravity_scale = original_gravity
+		rigidBody.gravity_scale = current_grav

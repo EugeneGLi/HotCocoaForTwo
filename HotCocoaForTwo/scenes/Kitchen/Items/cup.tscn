@@ -19,11 +19,14 @@ size = Vector2(130, 136)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nssmq"]
 size = Vector2(150, 160)
 
-[node name="cup" type="RigidBody2D" unique_id=499591205]
+[node name="cup" type="RigidBody2D" unique_id=499591205 node_paths=PackedStringArray("rigidBody", "area2d", "sprite")]
 can_sleep = false
 contact_monitor = true
 max_contacts_reported = 4
 script = ExtResource("1_c274o")
+rigidBody = NodePath(".")
+area2d = NodePath("WhenGrabbable")
+sprite = NodePath("Sprite2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1650859451]
 texture_filter = 3

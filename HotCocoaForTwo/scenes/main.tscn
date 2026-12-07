@@ -32,7 +32,7 @@ texture = ExtResource("1_0wfyh")
 [node name="Camera" parent="." unique_id=1961589255 instance=ExtResource("2_0wfyh")]
 unique_name_in_owner = true
 position = Vector2(248, -24)
-sensitivity = 2.0
+movement_amount = 30
 bound_size = 7676.0
 metadata/_edit_lock_ = true
 

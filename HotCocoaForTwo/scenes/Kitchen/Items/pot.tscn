@@ -61,7 +61,6 @@ size = Vector2(263, 223)
 
 [node name="Bowl2" type="RigidBody2D" unique_id=1134803651 node_paths=PackedStringArray("pot_sprites")]
 collision_layer = 3
-freeze = true
 script = ExtResource("1_5lbjc")
 pot_sprites = [NodePath("PotBack"), NodePath("PotFront")]
 
@@ -75,6 +74,7 @@ scale = Vector2(1.15, 1.15)
 texture = ExtResource("5_r7vfw")
 
 [node name="Liquid" type="Sprite2D" parent="." unique_id=1405234207]
+z_index = -1
 material = SubResource("ShaderMaterial_x6rjl")
 position = Vector2(0, 50)
 scale = Vector2(1.15, 1.15)

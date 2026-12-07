@@ -14,6 +14,7 @@ func _ready() -> void:
 	mass = rigidBody.mass
 @export var type: Type = Type.CHOCOLATE
 @export var main_color: Color
+@export var melting_point: float
 func handle_grabbed(_delta: float) -> void:
 	if isGrabbed:
 			var destination := get_local_mouse_position()
