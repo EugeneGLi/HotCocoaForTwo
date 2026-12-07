@@ -72,16 +72,24 @@ grow_vertical = 2
 script = ExtResource("8_a8y0u")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/ColorRect" unique_id=1363195230]
-layout_mode = 0
-offset_right = 1152.0
-offset_bottom = 648.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/normal_font_size = 52
 text = "Hello!
 Left Click and Drag Items to create ingredients
-Right Click and Drag to Navigate around the Kitchen!
+
+Right Click and Drag (or A/D) to Navigate around the Kitchen!
+
+Make Your Hot Cocoa and Serve it!
 
 Press/Click Anywhere to Continue"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="cup" parent="." unique_id=499591205 instance=ExtResource("5_tbgi4")]
 z_index = 1
