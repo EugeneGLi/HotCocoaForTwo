@@ -2,6 +2,16 @@
 
 [ext_resource type="Script" uid="uid://bglfqgypxu2dw" path="res://scripts/kitchen/movable objects/items/cup.gd" id="1_c274o"]
 [ext_resource type="Texture2D" uid="uid://cwg1ommox7t2u" path="res://assets/Kitchen/Cup/CupEmpty.png" id="2_c274o"]
+[ext_resource type="Shader" uid="uid://2mphbtjpnii1" path="res://shaders/outline.gdshader" id="2_nssmq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_210ik"]
+shader = ExtResource("2_nssmq")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 5.0000002375
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/active = true
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c274o"]
 size = Vector2(130, 136)
@@ -17,6 +27,7 @@ script = ExtResource("1_c274o")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1650859451]
 texture_filter = 3
+material = SubResource("ShaderMaterial_210ik")
 scale = Vector2(0.694, 0.774)
 texture = ExtResource("2_c274o")
 
