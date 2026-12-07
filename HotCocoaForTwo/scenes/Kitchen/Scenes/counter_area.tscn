@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://d21fwkki5th5y"]
+
+[ext_resource type="Script" uid="uid://3yktok8kna1q" path="res://scripts/kitchen/countertop.gd" id="1_poeqn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lyljj"]
+size = Vector2(1221.5, 191)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iwjun"]
+size = Vector2(400, 200)
+
+[node name="CounterArea" type="Node2D" unique_id=43231408]
+
+[node name="table" type="ColorRect" parent="." unique_id=2019620517]
+z_index = -1
+offset_left = 8.0
+offset_top = 627.0
+offset_right = 1230.0
+offset_bottom = 818.0
+color = Color(0.42084074, 0.2427283, 0.20145136, 1)
+
+[node name="table2" type="StaticBody2D" parent="." unique_id=603579963]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="table2" unique_id=380892727]
+position = Vector2(619.25, 723)
+shape = SubResource("RectangleShape2D_lyljj")
+
+[node name="countertop" type="Area2D" parent="." unique_id=180166592]
+script = ExtResource("1_poeqn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="countertop" unique_id=1850629598]
+position = Vector2(900, 527)
+shape = SubResource("RectangleShape2D_iwjun")
+
+[node name="tray" type="ColorRect" parent="countertop" unique_id=314558249]
+z_index = -1
+offset_left = 700.0
+offset_top = 607.0
+offset_right = 1100.0
+offset_bottom = 627.0
+color = Color(0.5919771, 0.5334207, 0, 1)
+
+[connection signal="body_entered" from="countertop" to="countertop" method="_on_body_entered"]

@@ -6,10 +6,21 @@ var has_drink := false
 var drink_name := ""
 @onready var drink_fill: ColorRect = $DrinkFill
 @onready var drink_label: Label = $DrinkLabel
+@export var max_speed: float = 1250
+
+var isGrabbed := false
+var original_gravity: float
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	original_gravity = gravity_scale
+
+func _physics_process(delta: float) -> void:
+	# Follow the mouse while the player holds the cup
+	if isGrabbed:
+		var distance := get_global_mouse_position() - global_position
+		linear_velocity = (distance / delta).limit_length(max_speed)
+		angular_velocity = 0
 
 func _on_body_entered(body: Node) -> void:
 	if(body is Pot):
@@ -26,6 +37,7 @@ func pour_from(pot: Pot) -> void:
 	drink_fill.visible = true
 	drink_label.text = drink_name
 	has_drink = true
+	%grabbable_collision.set_deferred("disabled", false) # can grab a filled cup
 	pot.empty_pot() # the pot is empty after pouring
 	print("You made: ", drink_name)
 	cup_filled.emit()
@@ -36,3 +48,12 @@ func clear_cup() -> void:
 	drink_name = ""
 	drink_fill.visible = false
 	drink_label.text = ""
+	%grabbable_collision.set_deferred("disabled", true) # can't grab an empty cup
+
+##Called by the hand when the player grabs or lets go of the cup
+func _on_main_thingy_grab_item(info: bool, _node: Area2D) -> void:
+	isGrabbed = info
+	if info:
+		gravity_scale = 0
+	else:
+		gravity_scale = original_gravity

@@ -9,5 +9,5 @@ func _ready() -> void:
 
 
 
-func _on_cup_cup_filled() -> void:
+func _on_countertop_cup_served() -> void:
 	visible = true

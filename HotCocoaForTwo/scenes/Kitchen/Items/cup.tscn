@@ -6,6 +6,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c274o"]
 size = Vector2(130, 136)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nssmq"]
+size = Vector2(150, 160)
+
 [node name="cup" type="RigidBody2D" unique_id=499591205]
 can_sleep = false
 contact_monitor = true
@@ -34,5 +37,14 @@ offset_top = -105.0
 offset_right = 110.0
 offset_bottom = -75.0
 horizontal_alignment = 1
+
+[node name="WhenGrabbable" type="Area2D" parent="." unique_id=2066542922 groups=["Grabbable"]]
+unique_name_in_owner = true
+
+[node name="grabbable_collision" type="CollisionShape2D" parent="WhenGrabbable" unique_id=1387071953]
+unique_name_in_owner = true
+position = Vector2(-7, 12)
+shape = SubResource("RectangleShape2D_nssmq")
+disabled = true
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

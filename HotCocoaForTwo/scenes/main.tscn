@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://01vnhrvylufu" path="res://scenes/Kitchen/Scenes/sink_area.tscn" id="5_85g3d"]
 [ext_resource type="PackedScene" uid="uid://tnnvhqjgdnvn" path="res://scenes/Kitchen/Items/cup.tscn" id="5_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://d0urxv8srbdfw" path="res://scenes/Kitchen/Scenes/stove_area.tscn" id="6_choun"]
+[ext_resource type="PackedScene" uid="uid://d21fwkki5th5y" path="res://scenes/Kitchen/Scenes/counter_area.tscn" id="7_jbj1t"]
 [ext_resource type="Script" uid="uid://b61w3qv565p1p" path="res://scripts/UI/pop_up.gd" id="8_a8y0u"]
 [ext_resource type="PackedScene" uid="uid://cvacwf6q2s7nr" path="res://scenes/hand.tscn" id="9_85g3d"]
 [ext_resource type="PackedScene" uid="uid://b0883r3m74dsi" path="res://scenes/Kitchen/Ingredients/chocolate.tscn" id="10_ya4ey"]
@@ -48,6 +49,9 @@ position = Vector2(640, -408)
 
 [node name="stove area" parent="Areas" unique_id=1647881908 instance=ExtResource("6_choun")]
 position = Vector2(-1728, -416)
+
+[node name="counter area" parent="Areas" unique_id=43231408 instance=ExtResource("7_jbj1t")]
+position = Vector2(1860, -408)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1041201407]
 
@@ -112,4 +116,6 @@ position = Vector2(680, 48)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=352111510]
 
-[connection signal="cup_filled" from="cup" to="CanvasLayer/TextureRect" method="_on_cup_cup_filled"]
+[connection signal="cup_served" from="Areas/counter area/countertop" to="CanvasLayer/TextureRect" method="_on_countertop_cup_served"]
+
+[editable path="Areas/counter area"]
