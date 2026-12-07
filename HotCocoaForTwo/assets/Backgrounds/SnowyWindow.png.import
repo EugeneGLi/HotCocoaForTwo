@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://7tglhejhnmej"
-path="res://.godot/imported/closedHand.png-37dd990e883d66992df7fd6aea0b4bbf.ctex"
+uid="uid://cpqofjt6hy4iy"
+path="res://.godot/imported/SnowyWindow.png-95b6985d0a338a39aa0af37bc21f7861.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Kitchen/temp assets/closedHand.png"
-dest_files=["res://.godot/imported/closedHand.png-37dd990e883d66992df7fd6aea0b4bbf.ctex"]
+source_file="res://assets/Backgrounds/SnowyWindow.png"
+dest_files=["res://.godot/imported/SnowyWindow.png-95b6985d0a338a39aa0af37bc21f7861.ctex"]
 
 [params]
 

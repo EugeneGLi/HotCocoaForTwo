@@ -181,7 +181,7 @@ func _on_drop_area_entered(area: Area2D) -> void:
 				return
 			# Skip ingredients the player is holding or that are already used
 			if ingredient.isGrabbed:
-				ingredient.ingredient_released.connect(_on_drop_area_entered)
+				ingredient.ingredient_released.connect(_queue_item_to_be_put_in_pot)
 				return
 			##Check if the player is holding chopped chocolate
 			if ingredient.type == Ingredient.Type.CHOCOLATE:
@@ -192,7 +192,13 @@ func _on_drop_area_entered(area: Area2D) -> void:
 					return
 			if add_ingredient(ingredient):
 				ingredient.use_up() # the ingredient disappears
-	
+
+func _queue_item_to_be_put_in_pot(area:Area2D, ingredient: Ingredient):
+	var index = drop_area.get_overlapping_areas().find(area)
+	if index >= 0:
+		_on_drop_area_entered(area)
+	else:
+		ingredient.ingredient_released.disconnect(_queue_item_to_be_put_in_pot)
 
 var current_tween: Tween
 func tween_liquid(new_color: Color, new_dissolve: float) -> void:

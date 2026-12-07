@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c3u6bl2ljbd2b"
-path="res://.godot/imported/milk.png-ac7f9b13746e756b0db5c3ba213fac34.ctex"
+uid="uid://nnrkpqo0b431"
+path="res://.godot/imported/MarshmallowGrabbed.png-065919cfdbcaab7017d787934ea26471.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Kitchen/temp assets/milk.png"
-dest_files=["res://.godot/imported/milk.png-ac7f9b13746e756b0db5c3ba213fac34.ctex"]
+source_file="res://assets/Kitchen/Ingredients/MarshmallowGrabbed.png"
+dest_files=["res://.godot/imported/MarshmallowGrabbed.png-065919cfdbcaab7017d787934ea26471.ctex"]
 
 [params]
 

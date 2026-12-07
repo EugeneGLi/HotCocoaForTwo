@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cx5iaq2mjorde"
-path="res://.godot/imported/knife_PNG1512-495464114.png-1660b98dbb1149542598ac1660fdd274.ctex"
+uid="uid://dfitds804mruu"
+path="res://.godot/imported/Marshmallow.png-556311761407434f6b8c7639ecdf5840.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Kitchen/temp assets/knife_PNG1512-495464114.png"
-dest_files=["res://.godot/imported/knife_PNG1512-495464114.png-1660b98dbb1149542598ac1660fdd274.ctex"]
+source_file="res://assets/Kitchen/Ingredients/Marshmallow.png"
+dest_files=["res://.godot/imported/Marshmallow.png-556311761407434f6b8c7639ecdf5840.ctex"]
 
 [params]
 

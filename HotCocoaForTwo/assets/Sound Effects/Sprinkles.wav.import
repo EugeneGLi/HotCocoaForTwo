@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c4w32in4ap8f2"
+path="res://.godot/imported/Sprinkles.wav-945893cea119f7a7740bfd05bb35333d.sample"
+
+[deps]
+
+source_file="res://assets/Sound Effects/Sprinkles.wav"
+dest_files=["res://.godot/imported/Sprinkles.wav-945893cea119f7a7740bfd05bb35333d.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

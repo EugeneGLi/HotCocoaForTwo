@@ -66,6 +66,8 @@ script = ExtResource("1_5lbjc")
 pot_sprites = [NodePath("PotBack"), NodePath("PotFront")]
 
 [node name="PotBack" type="Sprite2D" parent="." unique_id=1512527938]
+z_index = -1
+y_sort_enabled = true
 texture_filter = 3
 material = SubResource("ShaderMaterial_hutdg")
 position = Vector2(0, 20)
