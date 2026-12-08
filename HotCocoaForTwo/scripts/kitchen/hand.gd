@@ -18,7 +18,9 @@ var grabbedItem: Area2D = null
 ##called when the hand interacts with a grabbable item
 signal grab_item(info: bool, hand: Area2D)
 
-var grabbable_dictionary : Dictionary[Area2D, Node]
+##dictionary that holds the key pair value for
+##grabbable items such that [grabbled item's area , grabbable item node]
+var grabbable_dictionary : Dictionary[Area2D, MovableObject]
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	setup_grabbables()
@@ -30,7 +32,11 @@ func _process(delta: float) -> void:
 		var new_position = get_local_mouse_position()
 		hand.position = new_position
 		if grabbedItem:
-			hand.rotation = grabbedItem.rotation
+			var movable_object =  grabbable_dictionary.get(grabbedItem) as MovableObject
+			if(movable_object.rigidBody != null):
+				hand.rotation = movable_object.rigidBody.rotation
+			else:
+				hand.rotation = movable_object.rotation
 
 
 @warning_ignore("unused_parameter")
@@ -79,7 +85,7 @@ func setup_grabbables() -> void:
 		grabbable_dictionary.set(node,parent)
 		#grab_item.connect(parent._on_main_thingy_grab_item)
 		
-func _find_grab_handler(start: Node) -> Node:
+func _find_grab_handler(start: Node) -> MovableObject:
 	var current := start
 	while current != null:
 		if current.has_method("_on_main_thingy_grab_item"):

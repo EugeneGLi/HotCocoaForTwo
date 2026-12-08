@@ -12,7 +12,6 @@ z_index = 1
 script = ExtResource("1_k7pjy")
 hand = NodePath("hand")
 handHitBox = NodePath("hand/HandHitBox")
-velocity = null
 handSprites = Dictionary[String, Texture2D]({
 "ClosedHand": ExtResource("2_k7pjy"),
 "OpenHand": ExtResource("4_m1v21")

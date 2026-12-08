@@ -1,6 +1,5 @@
-extends Node2D
+extends MovableObject
 
-var isGrabbed =false
 var _temperature = 0;
 signal temp_change(new_temp: float)
 @export var maxlimit : float = 1.75 * PI
@@ -18,6 +17,16 @@ func _on_main_thingy_grab_item(info: bool, hand: Area2D) -> void:
 var stopped_moving = false
 @warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
+	handle_grabbed(delta)
+func change_fire(on_off : bool) :
+	if(fire == null):
+		return
+	var fire_radius =  remap(_temperature, 0, 100,-0.0,0.45)
+	if(on_off):
+		fire_radius = 0.0
+	fire_mat.set_shader_parameter("fire_radius", fire_radius)
+
+func handle_grabbed(_delta: float) -> void:
 	if !isGrabbed: return
 	_temperature = roundf(remap(rotation, 0, maxlimit, 0, 100));
 	temp_change.emit(_temperature)
@@ -38,11 +47,3 @@ func _process(delta: float) -> void:
 		rotate(angle)
 		temp_change.emit(_temperature)
 		change_fire(is_zero_approx(roundf(rotation)))
-func change_fire(on_off : bool) :
-	if(fire == null):
-		return
-	var fire_radius =  remap(_temperature, 0, 100,-0.0,0.45)
-	if(on_off):
-		fire_radius = 0.0
-	fire_mat.set_shader_parameter("fire_radius", fire_radius)
-	
