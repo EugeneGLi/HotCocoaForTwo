@@ -59,10 +59,12 @@ size = Vector2(250, 80)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e1qvk"]
 size = Vector2(263, 223)
 
-[node name="Bowl2" type="RigidBody2D" unique_id=1134803651 node_paths=PackedStringArray("pot_sprites")]
+[node name="Bowl2" type="RigidBody2D" unique_id=1134803651 node_paths=PackedStringArray("pot_sprites", "rigidBody", "area2d")]
 collision_layer = 3
 script = ExtResource("1_5lbjc")
 pot_sprites = [NodePath("PotBack"), NodePath("PotFront")]
+rigidBody = NodePath(".")
+area2d = NodePath("WhenGrabbable")
 
 [node name="PotBack" type="Sprite2D" parent="." unique_id=1512527938]
 z_index = -1
@@ -104,6 +106,5 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 position = Vector2(2.5, 18.5)
 shape = SubResource("RectangleShape2D_e1qvk")
-disabled = true
 
 [connection signal="area_entered" from="DropArea" to="." method="_on_drop_area_entered"]

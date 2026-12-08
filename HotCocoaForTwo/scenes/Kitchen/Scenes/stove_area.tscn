@@ -3,6 +3,9 @@
 [ext_resource type="Shader" uid="uid://ihjiyr6nhntm" path="res://shaders/tabletemp.gdshader" id="1_rdaj7"]
 [ext_resource type="Texture2D" uid="uid://cnmdqury3vdt7" path="res://assets/Kitchen/temp assets/stove.jpg" id="2_exvvv"]
 [ext_resource type="PackedScene" uid="uid://oeok82n26im1" path="res://scenes/Kitchen/Items/pot.tscn" id="4_eyhmo"]
+[ext_resource type="PackedScene" uid="uid://cqlym7gfom4tk" path="res://scenes/Kitchen/Items/stove_knob.tscn" id="4_negoy"]
+[ext_resource type="PackedScene" uid="uid://dkb2o32pmrpek" path="res://scenes/Kitchen/Items/stove_fire.tscn" id="5_ty0nd"]
+[ext_resource type="PackedScene" uid="uid://cvacwf6q2s7nr" path="res://scenes/hand.tscn" id="6_od0gq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rdaj7"]
 shader = ExtResource("1_rdaj7")
@@ -29,3 +32,16 @@ position = Vector2(532, 408)
 [node name="table collision" type="CollisionShape2D" parent="table2" unique_id=976665633]
 position = Vector2(619.25, 723)
 shape = SubResource("RectangleShape2D_e1qvk")
+
+[node name="knob" parent="." unique_id=1112785657 node_paths=PackedStringArray("fire") instance=ExtResource("4_negoy")]
+position = Vector2(883, 466)
+scale = Vector2(0.5, 0.5)
+fire = NodePath("../fire")
+
+[node name="temp" parent="." unique_id=872173790 instance=ExtResource("6_od0gq")]
+
+[node name="fire" parent="." unique_id=385294015 instance=ExtResource("5_ty0nd")]
+offset_left = 211.0
+offset_top = 622.0
+offset_right = 411.0
+offset_bottom = 822.0

@@ -13,7 +13,7 @@ extends Node2D
 	"ClosedHand": null
 }
 
-var grabbedItem: Node = null
+var grabbedItem: Area2D = null
 
 ##called when the hand interacts with a grabbable item
 signal grab_item(info: bool, hand: Area2D)
@@ -29,6 +29,8 @@ func _process(delta: float) -> void:
 	if hand:
 		var new_position = get_local_mouse_position()
 		hand.position = new_position
+		if grabbedItem:
+			hand.rotation = grabbedItem.rotation
 
 
 @warning_ignore("unused_parameter")
@@ -50,6 +52,7 @@ func _input(event: InputEvent) -> void:
 				break;
 	if Input.is_action_just_released("Grab"):
 		hand.texture = handSprites["OpenHand"]
+		hand.rotation = 0
 		if(grabbedItem != null):
 			grabbable_dictionary.get(grabbedItem)._on_main_thingy_grab_item(false, grabbedItem)
 			grab_item.emit(false, grabbedItem)

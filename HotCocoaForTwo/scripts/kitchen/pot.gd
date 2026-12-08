@@ -1,6 +1,6 @@
 ##Pot, used to put stuff in, to make hot chocolate
 class_name Pot
-extends RigidBody2D
+extends MovableObject
 
 ##Used for sounds effects, recipe checkers, etc.
 signal ingredient_added(type: Ingredient.Type, total: int)
@@ -13,13 +13,14 @@ signal pot_full
 @export var max_capacity_in_mL: float = 20.0
 @export_range(0.5, 2.0, 0.1) var animation_speed : float = 0.6
 var portion_filled: float = 0.0
+##the temperature of the pot, in celcius, handling
+##melting for the pot. Boils at 100.0C
+var current_temp: float = 0.0
 
 @export_group("Pot 2D")
 ##The grabbable template we'll add to the pot once its full
 ##Liquid pictures: slot 0 = Cocoa1, slot 1 = Cocoa2, slot 2 = Cocoa3
 @export var pot_sprites : Array[Sprite2D] = []
-@export_group("Rigidbody")
-@export var max_speed: float = 1250
 
 var original_gravity : float
 var original_mass: float
@@ -35,22 +36,16 @@ const INGREDIENT_COLORS: Dictionary[Ingredient.Type, Color] = {
 
 ##Every ingredient that has been added to the pot is stored here
 var content_types: Array[Ingredient.Type] = []
-var isGrabbed := false
 
 ##Runs once, when the pot first appears in the game
 func _ready() -> void:
-	original_gravity = gravity_scale
-	original_mass = mass
+	original_gravity = self.gravity_scale
+	original_mass = self.mass
 	#update_look()
 
 func _physics_process(_delta: float) -> void:
 	# Follow the mouse while the player holds the pot
-	if isGrabbed:
-		var destination := get_global_mouse_position()
-		var current := global_position
-		var distance: Vector2 = to_local(current.lerp(destination, _delta * 1 / mass))
-		linear_velocity = (distance / _delta).limit_length(max_speed)
-		angular_velocity = 0
+	handle_grabbed(_delta)
 
 ##Find the node that has the Ingredient script on it. Returns null if there isn't one
 func find_ingredient(area: Area2D) -> Ingredient:
@@ -68,13 +63,12 @@ func add_ingredient(ingredient: Ingredient) -> bool:
 	content_types.append(ingredient.type)
 	updated_look()
 	ingredient_added.emit(ingredient.type, content_types.size())
-	mass += ingredient.mass
+	self.mass += ingredient.mass
 	portion_filled += ingredient.mass
 	
 	print("Pot now contains: ", get_contents_as_text())
 	if is_full():
-		%WhenGrabbable.add_to_group("Grabbable")
-		%grabbable_collision.set_deferred("disabled", false)
+		#%grabbable_collision.set_deferred("disabled", false)
 		print("this pot is full now!")
 		pot_full.emit()
 	return true
@@ -105,7 +99,7 @@ func get_contents_as_text() -> String:
 ##Used to empty the pot and its content_types
 func empty_pot() -> void:
 	content_types.clear()
-	mass = original_mass
+	self.mass = original_mass
 	liquid.position.y = initial_liquid_position_y
 	updated_look()
 	
@@ -157,19 +151,19 @@ func _on_main_thingy_grab_item(info: bool, node: Area2D) -> void:
 	if node != %WhenGrabbable:
 		return
 	if(info):
-		freeze = false
-		gravity_scale = 0
+		self.freeze = false
+		self.gravity_scale = 0
 	else:
-		gravity_scale = original_gravity
+		self.gravity_scale = original_gravity
 	isGrabbed = info
 
 func _set_outline(state: bool):
 	if(pot_sprites.is_empty()):
 		return
-	for sprite : Sprite2D in pot_sprites:
-		if(sprite.material == null):
+	for _sprite : Sprite2D in pot_sprites:
+		if(_sprite.material == null):
 			continue;
-		var mat: ShaderMaterial = sprite.material as ShaderMaterial
+		var mat: ShaderMaterial = _sprite.material as ShaderMaterial
 		mat.set_shader_parameter("active", state)
 
 
@@ -228,3 +222,13 @@ func tween_liquid(new_color: Color, new_dissolve: float) -> void:
 		dissolve_start, new_dissolve, animation_speed
 	).set_trans(Tween.TRANS_SINE)
 	await tween.finished
+
+
+func handle_grabbed(_delta: float) -> void:
+	if isGrabbed:
+		var destination := get_global_mouse_position()
+		var current := global_position
+		var mass_offset = 1.0 if !self.is_full() else (self.mass)
+		var distance: Vector2 = to_local(current.lerp(destination, _delta * 1 / mass_offset))
+		self.linear_velocity = (distance / _delta).limit_length(max_speed)
+		self.angular_velocity = 0

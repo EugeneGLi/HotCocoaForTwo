@@ -2,51 +2,15 @@
 
 [ext_resource type="PackedScene" uid="uid://cqlym7gfom4tk" path="res://scenes/Kitchen/Items/stove_knob.tscn" id="1_y8jjr"]
 [ext_resource type="PackedScene" uid="uid://cvacwf6q2s7nr" path="res://scenes/hand.tscn" id="2_e3gw6"]
-[ext_resource type="Shader" uid="uid://cde7x3h8ahqg7" path="res://scenes/Testing Scenes/fire.gdshader" id="4_ovwn7"]
-
-[sub_resource type="Gradient" id="Gradient_he6k1"]
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_dp06g"]
-noise_type = 3
-seed = 3
-frequency = 0.0085
-offset = Vector3(-61.04, 187.69, 942.86)
-fractal_type = 0
-domain_warp_enabled = true
-domain_warp_type = 2
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ds30a"]
-noise = SubResource("FastNoiseLite_dp06g")
-color_ramp = SubResource("Gradient_he6k1")
-seamless = true
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_fh00d"]
-shader = ExtResource("4_ovwn7")
-shader_parameter/inner_color = Color(1, 1, 1, 1)
-shader_parameter/outer_color = Color(0.3136, 0.62458676, 0.98, 1)
-shader_parameter/inner_threshold = 1.0
-shader_parameter/outer_threshold = 0.1
-shader_parameter/soft_edge = 0.01
-shader_parameter/fire_radius = 0.4
-shader_parameter/noise_texture = SubResource("NoiseTexture2D_ds30a")
-shader_parameter/multiplier = 4.0
-shader_parameter/stretch = Vector2(1.075, 0.585)
-shader_parameter/center = Vector2(0.48, 1.46)
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_fh00d"]
+[ext_resource type="PackedScene" uid="uid://dkb2o32pmrpek" path="res://scenes/Kitchen/Items/stove_fire.tscn" id="3_y8jjr"]
 
 [node name="Node2D" type="Node2D" unique_id=1566706972]
 
-[node name="knob" parent="." unique_id=1112785657 instance=ExtResource("1_y8jjr")]
+[node name="knob" parent="." unique_id=1112785657 node_paths=PackedStringArray("fire") instance=ExtResource("1_y8jjr")]
 position = Vector2(559, 342)
+fire = NodePath("../TextureRect")
 
 [node name="Hand" parent="." unique_id=872173790 instance=ExtResource("2_e3gw6")]
 position = Vector2(559, 342)
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=133200894]
-material = SubResource("ShaderMaterial_fh00d")
-offset_left = 966.0
-offset_top = 266.0
-offset_right = 1752.0
-offset_bottom = 949.0
-texture = SubResource("PlaceholderTexture2D_fh00d")
+[node name="TextureRect" parent="." unique_id=385294015 instance=ExtResource("3_y8jjr")]
