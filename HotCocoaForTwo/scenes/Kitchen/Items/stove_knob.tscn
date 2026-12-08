@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cqlym7gfom4tk"]
+
+[ext_resource type="Script" uid="uid://dgarf8ggbpas7" path="res://scenes/Testing Scenes/heat.gd" id="1_i4kmq"]
+[ext_resource type="Texture2D" uid="uid://b8ybomnd5dfnf" path="res://assets/Kitchen/temp assets/stove knob.jpg" id="2_0yeis"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_e1qvk"]
+radius = 130.29199
+
+[node name="knob" type="Node2D" unique_id=1112785657]
+script = ExtResource("1_i4kmq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1753392606]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_0yeis")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=160209383 groups=["Grabbable"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1191443878]
+rotation = 0.009726014
+shape = SubResource("CircleShape2D_e1qvk")
