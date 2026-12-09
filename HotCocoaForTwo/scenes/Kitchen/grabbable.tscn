@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://clgm0opwuomqn"]
 
+[ext_resource type="Script" uid="uid://bda6v1hstddwj" path="res://scripts/kitchen/movable objects/grabbable_rigidbody.gd" id="1_gvi0k"]
+
 [sub_resource type="Shader" id="Shader_tylr0"]
 code = "shader_type canvas_item;
 
@@ -74,6 +76,8 @@ shader_parameter/add_margins = true
 shader_parameter/active = false
 
 [node name="GrabbableTemplate" type="RigidBody2D" unique_id=1450439087]
+script = ExtResource("1_gvi0k")
+metadata/parent = NodePath("")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=2049580082]
 texture_filter = 3

@@ -207,9 +207,11 @@ func _on_drop_area_entered(area: Area2D) -> void:
 				if not chocolate.is_chopped:
 					return
 			
+			##liquids don't need to be melted, they already are!
 			if(ingredient is Liquid):
 				add_ingredient(ingredient)
 				ingredient.use_up()
+				return
 			##adds ingredient to dictionary to melted later
 			if(items_in_pot.get(ingredient.melting_point) == null):
 				items_in_pot.set(ingredient.melting_point, [ingredient])

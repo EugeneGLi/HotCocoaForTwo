@@ -5,20 +5,39 @@
 extends Node2D
 ##The main variable that determines whether or not is in the grabbed state.
 var original_pos: Vector2
+##variable determining if the rigidbody is grabbed or not
+##by the player
 @export var isGrabbed = false;
+##currently no implementation
 var toFollow: Node2D
+##the rigidbody determining physical processes
 @export var rigidBody : RigidBody2D
+##the area that is grabbable by the player
 @export var area2d : Area2D
+##sprite that visually represents the object
 @export var sprite : Sprite2D
+##the maximum at which the object's linear velocity can be,
+##meant to limit its speed to prevent loss of visual clarity
 @export var max_speed : float = 1250
+##the max limit????
 @export var max_offset : float = 100
+##angular damping for the rigidbody
 @export var angular_damping := 8.0
 
 var current_grav
+##determines if the current assigned rigibody
+##has the custom GrabbableRigidBody script attached
+var has_custom_rigidbody := false
 func _ready() -> void:
 	current_grav = rigidBody.gravity_scale
-	original_pos = rigidBody.global_position
-@abstract func handle_grabbed(_delta: float) -> void
+func handle_grabbed(_delta: float) -> void:
+	if isGrabbed:
+			var destination := get_local_mouse_position()
+			var current := rigidBody.position
+			var distance := destination - current
+			#print(str(destination) + " + " + str(current) + " = " + str(distance))
+			rigidBody.linear_velocity = (distance / _delta).limit_length(max_speed)
+			rigidBody.angular_velocity = move_toward(rigidBody.angular_velocity, 0.0, angular_damping * _delta * 10.0)
 @abstract func _on_main_thingy_grab_item(info: bool, hand: Area2D) -> void
 
 # To add a new ingredient kind type a new name inside the { } below
@@ -32,7 +51,3 @@ func _set_outline(state: bool):
 		return
 	var mat: ShaderMaterial = sprite.material as ShaderMaterial
 	mat.set_shader_parameter("active", state)
-
-
-func reset_position():
-	position = original_pos

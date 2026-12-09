@@ -124,6 +124,7 @@ node_b = NodePath("../Knife_RigidBody")
 [node name="Knife_RigidBody" parent="." unique_id=1450439087 instance=ExtResource("1_ufhdc")]
 mass = 2.0
 center_of_mass_mode = 1
+angular_damp = 1.0
 
 [node name="Sprite" parent="Knife_RigidBody" index="0" unique_id=2049580082]
 material = SubResource("ShaderMaterial_0pyh5")

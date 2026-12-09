@@ -68,7 +68,7 @@ void fragment() {
 	}
 }"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_8l6mr"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0ohdh"]
 resource_local_to_scene = true
 shader = SubResource("Shader_tylr0")
 shader_parameter/color = Color(1, 1, 1, 1)
@@ -91,18 +91,21 @@ marshmallow_idle = ExtResource("3_o7ijs")
 marshmallow_grabbed = ExtResource("4_0ohdh")
 type = 2
 
-[node name="Sprite" parent="GrabbableTemplate" parent_id_path=PackedInt32Array(1450439087) index="0" unique_id=2049580082]
-material = SubResource("ShaderMaterial_8l6mr")
+[node name="GrabbableTemplate" parent="." index="0" unique_id=1450439087]
+metadata/parent = NodePath("..")
+
+[node name="Sprite" parent="GrabbableTemplate" index="0" unique_id=2049580082]
+material = SubResource("ShaderMaterial_0ohdh")
 position = Vector2(0, 1)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_o7ijs")
 
-[node name="CollisionBox" parent="GrabbableTemplate" parent_id_path=PackedInt32Array(1450439087) index="1" unique_id=1875963700 groups=["Choppable"]]
+[node name="CollisionBox" parent="GrabbableTemplate" index="1" unique_id=1875963700 groups=["Choppable"]]
 position = Vector2(2.2737368e-13, -3.3881318e-21)
 rotation = 0.0
 shape = SubResource("CapsuleShape2D_o7ijs")
 
-[node name="GrabbableArea" parent="GrabbableTemplate" parent_id_path=PackedInt32Array(1450439087) index="2" unique_id=66990672]
+[node name="GrabbableArea" parent="GrabbableTemplate" index="2" unique_id=66990672]
 metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" parent="GrabbableTemplate/GrabbableArea" index="0" unique_id=921676458]
