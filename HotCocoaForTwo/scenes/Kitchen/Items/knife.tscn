@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bjhawf5rwu08h"]
 
-[ext_resource type="Script" uid="uid://btopjgcucexby" path="res://scripts/kitchen/movable objects/knife.gd" id="1_5o4cd"]
+[ext_resource type="Script" uid="uid://btopjgcucexby" path="res://scripts/kitchen/movable objects/items/knife/knife.gd" id="1_5o4cd"]
 [ext_resource type="PackedScene" uid="uid://clgm0opwuomqn" path="res://scenes/Kitchen/grabbable.tscn" id="1_ufhdc"]
+[ext_resource type="Script" uid="uid://dwo0cto46wkkv" path="res://scripts/kitchen/movable objects/items/knife/knife_rigidbody.gd" id="3_5maw2"]
 [ext_resource type="Texture2D" uid="uid://elje3tqt57e5" path="res://assets/Kitchen/Knife.PNG" id="4_5maw2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5o4cd"]
@@ -70,7 +71,7 @@ void fragment() {
 	}
 }"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_0pyh5"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5maw2"]
 resource_local_to_scene = true
 shader = SubResource("Shader_tylr0")
 shader_parameter/color = Color(1, 1, 1, 1)
@@ -94,9 +95,10 @@ height = 93.28203
 radius = 16.0
 height = 160.0
 
-[node name="Knife" type="Node2D" unique_id=34372068 node_paths=PackedStringArray("sharp_part", "rigidBody", "area2d", "sprite")]
+[node name="Knife" type="Node2D" unique_id=34372068 node_paths=PackedStringArray("sharp_part", "knife_parts", "rigidBody", "area2d", "sprite")]
 script = ExtResource("1_5o4cd")
 sharp_part = NodePath("Knife_RigidBody/Sharp")
+knife_parts = [NodePath("KnifeHoldPoint"), NodePath("Knife_RigidBody")]
 rigidBody = NodePath("KnifeHoldPoint")
 area2d = NodePath("Knife_RigidBody/GrabbableArea")
 sprite = NodePath("Knife_RigidBody/Sprite")
@@ -105,11 +107,12 @@ angular_damping = 50.0
 
 [node name="KnifeHoldPoint" type="RigidBody2D" parent="." unique_id=931655491]
 position = Vector2(120, -24)
-collision_layer = 0
+collision_layer = 1073741824
 collision_mask = 0
 mass = 3.0
 angular_damp_mode = 1
 angular_damp = 100.0
+script = ExtResource("3_5maw2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="KnifeHoldPoint" unique_id=746926418]
 position = Vector2(0, 8)
@@ -125,9 +128,10 @@ node_b = NodePath("../Knife_RigidBody")
 mass = 2.0
 center_of_mass_mode = 1
 angular_damp = 1.0
+script = ExtResource("3_5maw2")
 
 [node name="Sprite" parent="Knife_RigidBody" index="0" unique_id=2049580082]
-material = SubResource("ShaderMaterial_0pyh5")
+material = SubResource("ShaderMaterial_5maw2")
 position = Vector2(0, 0)
 rotation = -1.5707964
 scale = Vector2(1, 1)
