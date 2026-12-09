@@ -5,8 +5,9 @@ class_name Hand
 extends Node2D
 ##the sprite the follows the mouse
 @export var hand:Sprite2D
+##the hitbox of the hand. Anything Grabbable
+##that interacts with this hit box will be grabbed
 @export var handHitBox: Area2D
-@export var velocity: Vector2
 ##data structure holding the various sprits of the hand
 @export var handSprites: Dictionary[String, Texture2D] = {
 	"OpenHand" : null,
@@ -27,7 +28,7 @@ func _ready() -> void:
 
 
 @warning_ignore("unused_parameter")
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if hand:
 		var new_position = get_local_mouse_position()
 		hand.position = new_position

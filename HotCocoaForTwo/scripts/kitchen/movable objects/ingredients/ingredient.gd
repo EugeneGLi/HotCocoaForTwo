@@ -14,7 +14,7 @@ func _ready() -> void:
 	mass = rigidBody.mass
 @export var type: Type = Type.CHOCOLATE
 @export var main_color: Color
-@export var melting_point: float
+@export var melting_point: float = 50.0
 func handle_grabbed(_delta: float) -> void:
 	if isGrabbed:
 			var destination := get_local_mouse_position()
@@ -43,4 +43,4 @@ func use_up() -> void:
 	queue_free() # delete this node 
 
 func _to_string() -> String:
-	return str(type)
+	return str(Type.keys()[type])

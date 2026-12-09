@@ -2,14 +2,27 @@
 
 [ext_resource type="Script" uid="uid://dgarf8ggbpas7" path="res://scenes/Testing Scenes/heat.gd" id="1_i4kmq"]
 [ext_resource type="Texture2D" uid="uid://b8ybomnd5dfnf" path="res://assets/Kitchen/temp assets/stove knob.jpg" id="2_0yeis"]
+[ext_resource type="Shader" uid="uid://2mphbtjpnii1" path="res://shaders/outline.gdshader" id="2_j1u1t"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eu8n0"]
+shader = ExtResource("2_j1u1t")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 5.0000002375
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/active = true
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_e1qvk"]
 radius = 130.29199
 
-[node name="knob" type="Node2D" unique_id=1112785657]
+[node name="knob" type="Node2D" unique_id=1112785657 node_paths=PackedStringArray("area2d", "sprite")]
 script = ExtResource("1_i4kmq")
+area2d = NodePath("Area2D")
+sprite = NodePath("Sprite2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1753392606]
+material = SubResource("ShaderMaterial_eu8n0")
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_0yeis")
 

@@ -50,8 +50,12 @@ shader_parameter/add_margins = true
 shader_parameter/active = false
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e1qvk"]
-radius = 63.00003
+radius = 18.0
 height = 276.00006
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_r7vfw"]
+radius = 17.0
+height = 150.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_drop"]
 size = Vector2(250, 80)
@@ -83,17 +87,27 @@ scale = Vector2(1.15, 1.15)
 texture = ExtResource("2_0w4gp")
 
 [node name="PotFront" type="Sprite2D" parent="." unique_id=898949602]
+z_index = 1
 material = SubResource("ShaderMaterial_r7vfw")
 position = Vector2(0, 20)
 scale = Vector2(1.15, 1.15)
 texture = ExtResource("7_7j7bk")
 
 [node name="Bowl" type="CollisionShape2D" parent="." unique_id=1478392092]
-position = Vector2(2, 60)
+position = Vector2(0, 108)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_e1qvk")
 
+[node name="Bowl2" type="CollisionShape2D" parent="." unique_id=2044490304]
+position = Vector2(-118, 18)
+shape = SubResource("CapsuleShape2D_r7vfw")
+
+[node name="Bowl3" type="CollisionShape2D" parent="." unique_id=1981430999]
+position = Vector2(118, 18)
+shape = SubResource("CapsuleShape2D_r7vfw")
+
 [node name="DropArea" type="Area2D" parent="." unique_id=1771203455]
+visible = false
 
 [node name="DropShape" type="CollisionShape2D" parent="DropArea" unique_id=1771203456]
 position = Vector2(0, -40)
@@ -101,6 +115,7 @@ shape = SubResource("RectangleShape2D_drop")
 
 [node name="WhenGrabbable" type="Area2D" parent="." unique_id=1630427660 groups=["Grabbable"]]
 unique_name_in_owner = true
+visible = false
 
 [node name="grabbable_collision" type="CollisionShape2D" parent="WhenGrabbable" unique_id=898260377]
 unique_name_in_owner = true

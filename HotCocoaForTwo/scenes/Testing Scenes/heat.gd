@@ -12,11 +12,12 @@ func _ready() -> void:
 @warning_ignore("unused_parameter")
 func _on_main_thingy_grab_item(info: bool, hand: Area2D) -> void:
 	isGrabbed = info
+	_set_outline(info)
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 var stopped_moving = false
 @warning_ignore("unused_parameter")
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	handle_grabbed(delta)
 func change_fire(on_off : bool) :
 	if(fire == null):
@@ -47,3 +48,13 @@ func handle_grabbed(_delta: float) -> void:
 		rotate(angle)
 		temp_change.emit(_temperature)
 		change_fire(is_zero_approx(roundf(rotation)))
+
+
+func _on_stove_entered(body: Node2D) -> void:
+	if body is Pot:
+		temp_change.connect(body._on_temp_changed)
+		temp_change.emit(_temperature)
+
+func _on_stove_exited(body: Node2D) -> void:
+	if body is Pot:
+		temp_change.disconnect(body._on_temp_changed)

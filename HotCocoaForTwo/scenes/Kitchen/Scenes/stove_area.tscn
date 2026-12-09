@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://oeok82n26im1" path="res://scenes/Kitchen/Items/pot.tscn" id="4_eyhmo"]
 [ext_resource type="PackedScene" uid="uid://cqlym7gfom4tk" path="res://scenes/Kitchen/Items/stove_knob.tscn" id="4_negoy"]
 [ext_resource type="PackedScene" uid="uid://dkb2o32pmrpek" path="res://scenes/Kitchen/Items/stove_fire.tscn" id="5_ty0nd"]
-[ext_resource type="PackedScene" uid="uid://cvacwf6q2s7nr" path="res://scenes/hand.tscn" id="6_od0gq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rdaj7"]
 shader = ExtResource("1_rdaj7")
@@ -15,13 +14,16 @@ shader_parameter/horizon = 1.655
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e1qvk"]
 size = Vector2(1221.5, 191)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nvicj"]
+size = Vector2(283, 22)
+
 [node name="stove area" type="Node2D" unique_id=1738999152]
 
 [node name="table" type="Sprite2D" parent="." unique_id=1138692711]
 z_index = -1
 material = SubResource("ShaderMaterial_rdaj7")
-position = Vector2(571, 419)
-scale = Vector2(2.388144, 1.2897274)
+position = Vector2(619, 419)
+scale = Vector2(2, 1.2897274)
 texture = ExtResource("2_exvvv")
 
 [node name="Bowl2" parent="." unique_id=1134803651 instance=ExtResource("4_eyhmo")]
@@ -38,10 +40,21 @@ position = Vector2(883, 466)
 scale = Vector2(0.5, 0.5)
 fire = NodePath("../fire")
 
-[node name="temp" parent="." unique_id=872173790 instance=ExtResource("6_od0gq")]
-
 [node name="fire" parent="." unique_id=385294015 instance=ExtResource("5_ty0nd")]
-offset_left = 211.0
-offset_top = 622.0
-offset_right = 411.0
-offset_bottom = 822.0
+z_index = -1
+offset_left = 518.0
+offset_top = 539.0
+offset_right = 718.0
+offset_bottom = 739.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="Stove_HitBox" type="Area2D" parent="." unique_id=761367939]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stove_HitBox" unique_id=1988912573]
+position = Vector2(629, 615)
+shape = SubResource("RectangleShape2D_nvicj")
+
+[connection signal="body_entered" from="Stove_HitBox" to="Bowl2" method="_on_stove_enter"]
+[connection signal="body_entered" from="Stove_HitBox" to="knob" method="_on_stove_entered"]
+[connection signal="body_exited" from="Stove_HitBox" to="Bowl2" method="_on_stove_exited"]
+[connection signal="body_exited" from="Stove_HitBox" to="knob" method="_on_stove_exited"]

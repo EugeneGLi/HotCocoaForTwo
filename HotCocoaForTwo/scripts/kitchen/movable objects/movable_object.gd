@@ -13,6 +13,7 @@ var toFollow: Node2D
 @export var max_speed : float = 1250
 @export var max_offset : float = 100
 @export var angular_damping := 8.0
+
 var current_grav
 func _ready() -> void:
 	current_grav = rigidBody.gravity_scale
