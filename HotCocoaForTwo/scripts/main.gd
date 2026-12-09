@@ -6,7 +6,7 @@ func _on_area_body_entered(body: Node2D) -> void:
 	##all movable rigidbodies have metadata that contains the node that holds
 	##the MovableObject script
 	
-	if body is GrabbableRigidBody:
+	if body.has_method("reset_position"):
 		body.reset_position()
 	else:
-		push_error("wtf? some non-movable object fell off the map")
+		push_error("%s fell off the map and does not have implementation to reset its position" % [body.name])
