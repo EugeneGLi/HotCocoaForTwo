@@ -2,22 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://d0urxv8srbdfw" path="res://scenes/Kitchen/Scenes/stove_area.tscn" id="1_k6vo8"]
 [ext_resource type="PackedScene" uid="uid://cvacwf6q2s7nr" path="res://scenes/hand.tscn" id="2_r04lf"]
-[ext_resource type="PackedScene" uid="uid://ce1mtsmh45aug" path="res://scenes/Kitchen/Ingredients/marshmallow.tscn" id="3_nkmym"]
 
 [node name="Waefsadf" type="Node2D" unique_id=663052253]
 
 [node name="stove area" parent="." unique_id=1738999152 instance=ExtResource("1_k6vo8")]
 
 [node name="Hand" parent="." unique_id=872173790 instance=ExtResource("2_r04lf")]
-
-[node name="Marshmallow" parent="." unique_id=993039001 instance=ExtResource("3_nkmym")]
-position = Vector2(533, -149)
-
-[node name="Marshmallow2" parent="." unique_id=538416990 instance=ExtResource("3_nkmym")]
-position = Vector2(533, -149)
-
-[node name="Marshmallow3" parent="." unique_id=1515947217 instance=ExtResource("3_nkmym")]
-position = Vector2(533, -149)
-
-[node name="Marshmallow4" parent="." unique_id=1927779585 instance=ExtResource("3_nkmym")]
-position = Vector2(533, -149)

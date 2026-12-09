@@ -17,7 +17,7 @@ var toFollow: Node2D
 var current_grav
 func _ready() -> void:
 	current_grav = rigidBody.gravity_scale
-	original_pos = position
+	original_pos = rigidBody.global_position
 @abstract func handle_grabbed(_delta: float) -> void
 @abstract func _on_main_thingy_grab_item(info: bool, hand: Area2D) -> void
 

@@ -32,8 +32,11 @@ var on_stove := false
 ##The grabbable template we'll add to the pot once its full
 ##Liquid pictures: slot 0 = Cocoa1, slot 1 = Cocoa2, slot 2 = Cocoa3
 @export var pot_sprites : Array[Sprite2D] = []
-
-var original_gravity : float
+##steam sprite. Only important for the steam material it holds
+@export var steam_sprite : Sprite2D
+##the steam material. Reacts to the pot's temperature and current ingredient amount
+var steam_mat : ShaderMaterial
+##when the pot is emptied, it returns to its original mass.
 var original_mass: float
 ##Which color each ingredient gives the pot
 const INGREDIENT_COLORS: Dictionary[Ingredient.Type, Color] = {
@@ -58,9 +61,11 @@ var items_in_pot : Dictionary[float, Array]
 
 ##Runs once, when the pot first appears in the game
 func _ready() -> void:
-	original_gravity = self.gravity_scale
+	super._ready()
 	original_mass = self.mass
-	#update_look()
+	if steam_sprite != null:
+		steam_mat = steam_sprite.material
+		steam_mat.set_shader_parameter("active", false)
 
 func _physics_process(_delta: float) -> void:
 	# Follow the mouse while the player holds the pot
@@ -173,7 +178,7 @@ func _on_main_thingy_grab_item(info: bool, node: Area2D) -> void:
 		self.freeze = false
 		self.gravity_scale = 0
 	else:
-		self.gravity_scale = original_gravity
+		self.gravity_scale = current_grav
 	isGrabbed = info
 func _set_outline(state: bool):
 	if(pot_sprites.is_empty()):
@@ -191,7 +196,7 @@ func _on_drop_area_entered(area: Area2D) -> void:
 			if ingredient == null or ingredient.is_used:
 				return
 			# Queues ingredients the player is holding or that are already used
-			if ingredient.isGrabbed:
+			if ingredient.isGrabbed and not ingredient.ingredient_released.is_connected(_queue_item_to_be_put_in_pot):
 				ingredient.ingredient_released.connect(_queue_item_to_be_put_in_pot)
 				return
 			##Check if the player is holding chopped chocolate
@@ -201,6 +206,11 @@ func _on_drop_area_entered(area: Area2D) -> void:
 					return
 				if not chocolate.is_chopped:
 					return
+			
+			if(ingredient is Liquid):
+				add_ingredient(ingredient)
+				ingredient.use_up()
+			##adds ingredient to dictionary to melted later
 			if(items_in_pot.get(ingredient.melting_point) == null):
 				items_in_pot.set(ingredient.melting_point, [ingredient])
 			else:
@@ -219,7 +229,6 @@ func tween_liquid(new_color: Color, new_dissolve: float) -> void:
 	var color_start := mat.get_shader_parameter("liquid_color") as Color
 	var dissolve_start := mat.get_shader_parameter("factor") as float
 	var distance : float = abs(initial_liquid_position_y + max_capacity_in_mL)
-	
 	var interrupted_time := 0.0
 	var interrupted_distance := 0.0
 	if current_tween and current_tween.is_valid() and current_tween.is_running():
@@ -234,21 +243,18 @@ func tween_liquid(new_color: Color, new_dissolve: float) -> void:
 	
 	var set_duration :float= current_tweener_properties.get("time_duration") + interrupted_time
 	current_tweener_properties.set("time_duration", set_duration)
-	print(set_duration)
 	var set_distance := liquid.position.y - (distance / 3) + interrupted_distance
 	current_tweener_properties.set("distance", set_distance - liquid.position.y)
-	var set_color := new_color
-	var set_dissolve := new_dissolve
 	tween.tween_property(liquid, "position:y",  \
 	set_distance, set_duration).set_delay(0.1)
 	
 	tween.tween_method(
 		func(c: Color): mat.set_shader_parameter("liquid_color", c),
-		color_start, set_color, set_duration
+		color_start, new_color, set_duration
 	)
 	tween.tween_method(
 		func(f: float): mat.set_shader_parameter("factor", f),
-		dissolve_start, set_dissolve, set_duration
+		dissolve_start, new_dissolve, set_duration
 	).set_trans(Tween.TRANS_SINE)
 	await tween.finished
 

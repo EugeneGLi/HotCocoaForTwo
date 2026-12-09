@@ -105,6 +105,7 @@ is_chopped = false
 
 [node name="Milk" parent="Ingredients" unique_id=4539888 instance=ExtResource("11_eb6dy")]
 position = Vector2(1336, 40)
+scale = Vector2(0.5, 0.5)
 
 [node name="Marshmallow" parent="Ingredients" unique_id=204611259 instance=ExtResource("12_eb6dy")]
 position = Vector2(-1552, 88.00003)

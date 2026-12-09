@@ -18,6 +18,8 @@ shader_type canvas_item;
 render_mode blend_mix, unshaded;
 
 group_uniforms Look;
+/** determines whether the steam appears or not*/
+uniform bool active = true;
 // Steam colour; alpha scales the overall opacity.
 uniform vec4 steam_color : source_color = vec4(0.96, 0.95, 0.93, 1.0);
 // Warm tint near the stones (alpha = strength). Set alpha to 0 to disable.
@@ -89,7 +91,6 @@ float fbm(vec2 p) {
 	}
 	return sum / 0.96875; // normalise to about 0..1
 }
-
 void fragment() {
 	float aspect = aspect_ratio > 0.0
 		? aspect_ratio
@@ -145,5 +146,9 @@ void fragment() {
 	float glow = glow_color.a * (1.0 - smoothstep(0.0, 0.35, hc));
 	col = mix(col, col * glow_color.rgb, glow);
 
+	if(active) {
 	COLOR = vec4(col, clamp(alpha, 0.0, 1.0) * steam_color.a);
+	} else {
+		COLOR = vec4(0.0);
+	}
 }

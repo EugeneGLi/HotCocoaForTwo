@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cd022fmgmi7sd"]
+
+[ext_resource type="Shader" uid="uid://d365tk2icii2k" path="res://shaders/steam.gdshader" id="1_bybo7"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_majo4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_st0i7"]
+shader = ExtResource("1_bybo7")
+shader_parameter/active = true
+shader_parameter/steam_color = Color(0.96, 0.95, 0.93, 1)
+shader_parameter/glow_color = Color(0.3529412, 0.23529412, 0.22745098, 1)
+shader_parameter/density = 0.999999977648
+shader_parameter/softness = 0.99999997951066
+shader_parameter/rise_speed = 0.55
+shader_parameter/turbulence = 0.85
+shader_parameter/sway = 0.1999999955296
+shader_parameter/wind = 0.0
+shader_parameter/puff_rate = 0.25
+shader_parameter/source_position = Vector2(0.525, 0.88)
+shader_parameter/source_width = 0.16
+shader_parameter/spread = 0.27999999374144
+shader_parameter/plume_height = 0.85
+shader_parameter/dissipation = 0.0
+shader_parameter/noise_scale = 7.80000010877876
+shader_parameter/aspect_ratio = 1.39
+shader_parameter/seed = 1.34
+
+[node name="Steam" type="Sprite2D" unique_id=71452223]
+material = SubResource("ShaderMaterial_st0i7")
+scale = Vector2(4.035, 5.564)
+texture = ExtResource("2_majo4")
