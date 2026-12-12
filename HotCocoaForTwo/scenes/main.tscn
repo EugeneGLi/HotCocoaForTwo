@@ -100,6 +100,10 @@ vertical_alignment = 1
 z_index = 1
 position = Vector2(-632, 88)
 
+[node name="cup2" parent="." unique_id=1944893996 instance=ExtResource("5_tbgi4")]
+z_index = 1
+position = Vector2(-330, 88)
+
 [node name="Hand" parent="." unique_id=872173790 instance=ExtResource("9_85g3d")]
 position = Vector2(8, -480)
 

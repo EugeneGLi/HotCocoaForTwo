@@ -24,11 +24,14 @@ func _input(event: InputEvent) -> void:
 func pause() -> void:
 	get_tree().paused = true # pause
 	visible = true
+	Sfx.play("page")
 
 func resume() -> void:
 	get_tree().paused = false # un pause
 	visible = false
+	Sfx.play("page")
 
 func main_menu() -> void:
 	get_tree().paused = false # un pause
 	get_tree().change_scene_to_file(main_menu_scene)
+	Sfx.play("page")

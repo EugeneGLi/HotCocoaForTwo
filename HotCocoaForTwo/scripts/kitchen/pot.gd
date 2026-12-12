@@ -85,6 +85,7 @@ func add_ingredient(ingredient: Ingredient) -> bool:
 	if is_full():
 		return false
 	content_types.append(ingredient.type)
+	Sfx.play("pop")
 	updated_look()
 	ingredient_added.emit(ingredient.type, content_types.size())
 	self.mass += ingredient.mass
@@ -124,9 +125,8 @@ func get_contents_as_text() -> String:
 func empty_pot() -> void:
 	content_types.clear()
 	self.mass = original_mass
-	liquid.position.y = initial_liquid_position_y
 	updated_look()
-	
+
 ##RECIPES:
 ##The first line that is true takes priority, so put the most specific drinks at the
 ##top and the basic ones lower down
@@ -142,7 +142,7 @@ func get_drink() -> String:
 		return "Marshmallow Soup"
 	elif chocolate >= 2:
 		return "Chocolate Chocolate"
-	elif milk >= 2:
+	elif milk >= 3:
 		return "Hot Milk"
 	elif chocolate >= 1 and milk >= 1:
 		return "Hot Chocolate"
@@ -217,6 +217,20 @@ func _on_drop_area_entered(area: Area2D) -> void:
 				items_in_pot.set(ingredient.melting_point, [ingredient])
 			else:
 				(items_in_pot.get(ingredient.melting_point) as Array).append(ingredient)
+			# If the pot is already hot enough, melt it right away
+			if current_temp >= ingredient.melting_point:
+				melt_items(items_in_pot.get(ingredient.melting_point))
+	else:
+		# The pot is full, so the ingredient goes back to its starting spot
+		var extra: Ingredient = find_ingredient(area)
+		if extra == null or extra.is_used:
+			return
+		if extra.isGrabbed:
+			if not extra.ingredient_released.is_connected(_queue_item_to_be_put_in_pot):
+				extra.ingredient_released.connect(_queue_item_to_be_put_in_pot)
+		else:
+			extra.respawn()
+
 func _queue_item_to_be_put_in_pot(area:Area2D, ingredient: Ingredient):
 	var index = drop_area.get_overlapping_areas().find(area)
 	if index >= 0:
@@ -225,41 +239,32 @@ func _queue_item_to_be_put_in_pot(area:Area2D, ingredient: Ingredient):
 		ingredient.ingredient_released.disconnect(_queue_item_to_be_put_in_pot)
 
 var current_tween: Tween
-var current_tweener_properties : Dictionary[String, Variant] = {"time_duration": self.animation_speed}
 func tween_liquid(new_color: Color, new_dissolve: float) -> void:
 	var mat := liquid.material as ShaderMaterial
 	var color_start := mat.get_shader_parameter("liquid_color") as Color
 	var dissolve_start := mat.get_shader_parameter("factor") as float
 	var distance : float = abs(initial_liquid_position_y + max_capacity_in_mL)
-	var interrupted_time := 0.0
-	var interrupted_distance := 0.0
+	# Stop the old animation
 	if current_tween and current_tween.is_valid() and current_tween.is_running():
-		interrupted_time = animation_speed - current_tween.get_total_elapsed_time()
-		interrupted_distance = current_tweener_properties.get("distance")
 		current_tween.kill()
 	var tween := liquid.create_tween()
 	current_tween = tween
 	tween.set_trans(Tween.TRANS_CUBIC)
 	tween.set_ease(Tween.EASE_OUT)
-	tween.set_parallel(true) 	
-	
-	var set_duration :float= current_tweener_properties.get("time_duration") + interrupted_time
-	current_tweener_properties.set("time_duration", set_duration)
-	var set_distance := liquid.position.y - (distance / 3) + interrupted_distance
-	current_tweener_properties.set("distance", set_distance - liquid.position.y)
-	tween.tween_property(liquid, "position:y",  \
-	set_distance, set_duration).set_delay(0.1)
+	tween.set_parallel(true)
+	# Calculate where the liquid should be
+	var target_y := initial_liquid_position_y - (distance / 3.0) * content_types.size()
+	tween.tween_property(liquid, "position:y", target_y, animation_speed).set_delay(0.1)
 	
 	tween.tween_method(
 		func(c: Color): mat.set_shader_parameter("liquid_color", c),
-		color_start, new_color, set_duration
+		color_start, new_color, animation_speed
 	)
 	tween.tween_method(
 		func(f: float): mat.set_shader_parameter("factor", f),
-		dissolve_start, new_dissolve, set_duration
+		dissolve_start, new_dissolve, animation_speed
 	).set_trans(Tween.TRANS_SINE)
 	await tween.finished
-
 
 func handle_grabbed(_delta: float) -> void:
 	if isGrabbed:
@@ -275,6 +280,7 @@ func melt_items(ingredients_to_melt: Array):
 	for item: Ingredient in ingredients_to_melt:
 		key = item.melting_point
 		add_ingredient(item)
+		item.use_up()
 	items_in_pot.erase(key)
 
 

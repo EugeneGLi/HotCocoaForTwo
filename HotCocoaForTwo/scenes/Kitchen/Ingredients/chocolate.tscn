@@ -68,7 +68,7 @@ void fragment() {
 	}
 }"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_tkqv0"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dn7ad"]
 resource_local_to_scene = true
 shader = SubResource("Shader_tylr0")
 shader_parameter/color = Color(1, 1, 1, 1)
@@ -83,11 +83,12 @@ size = Vector2(85.30734, 212.29407)
 
 [node name="Chocolate" unique_id=993039001 instance=ExtResource("1_hy7xg")]
 script = ExtResource("2_tkqv0")
+is_chopped = false
 
 [node name="GrabbableTemplate" parent="." index="0" unique_id=1450439087 groups=["Choppable"]]
 
 [node name="Sprite" parent="GrabbableTemplate" index="0" unique_id=2049580082]
-material = SubResource("ShaderMaterial_tkqv0")
+material = SubResource("ShaderMaterial_dn7ad")
 texture = ExtResource("2_ds5d5")
 
 [node name="CollisionBox" parent="GrabbableTemplate" index="1" unique_id=1875963700]

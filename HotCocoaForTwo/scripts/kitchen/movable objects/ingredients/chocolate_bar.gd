@@ -22,3 +22,9 @@ func chop() -> bool:
 func _ready() -> void:
 	super._ready()  
 	chop_progress_changed.connect(chop_circle.set_progress)
+
+func respawn() -> void:
+	super.respawn() # restart
+	chop_count = 0
+	is_chopped = false
+	chop_circle.set_progress(0.0)

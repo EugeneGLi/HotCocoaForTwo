@@ -7,10 +7,6 @@ var drink_name := ""
 @onready var drink_fill: ColorRect = $DrinkFill
 @onready var drink_label: Label = $DrinkLabel
 
-
-
-
-
 func handle_grabbed(delta: float) -> void:
 	# Follow the mouse while the player holds the cup
 	if isGrabbed:
@@ -25,6 +21,7 @@ func _on_body_entered(body: Node) -> void:
 		if(body.is_full() and not has_drink):
 			print("Drink Up!")
 			pour_from(pot)
+			Sfx.play("slurp")
 
 func pour_from(pot: Pot) -> void:
 	# Ask the pot what drink it made and what color it is
