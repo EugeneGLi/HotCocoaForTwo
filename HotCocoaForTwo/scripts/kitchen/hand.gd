@@ -55,6 +55,7 @@ func _input(event: InputEvent) -> void:
 				grabbedItem = area
 				grabbable_dictionary.get(area)._on_main_thingy_grab_item(true, area)
 				grab_item.emit(true, area)
+				Sfx.play("click")
 				#currently only grab one
 				break;
 	if Input.is_action_just_released("Grab"):

@@ -6,12 +6,10 @@ const NEXT_SCENE: PackedScene = preload("res://scenes/main.tscn")
 func _ready() -> void:
 	pass # Replace with function body.
 
-
-
 func _on_start_pressed() -> void:
 	if(NEXT_SCENE != null):
+		Sfx.play("page")
 		get_tree().change_scene_to_packed(NEXT_SCENE)
-
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()
