@@ -4,21 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://w6ytnkw58ibq" path="res://assets/Kitchen/temp assets/victory.jpg" id="7_5ijum"]
 [ext_resource type="Script" uid="uid://ho8u6q86jxkf" path="res://scripts/UI/win_screen.gd" id="8_rr32w"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_e1qvk"]
-size = Vector2(1221.5, 191)
-
 [node name="kitchen area" type="Node2D" unique_id=1738999152]
 
 [node name="table" type="Sprite2D" parent="." unique_id=1138692711]
 z_index = -1
-position = Vector2(612, 238)
+position = Vector2(596, 269)
 texture = ExtResource("1_gloob")
-
-[node name="table2" type="StaticBody2D" parent="." unique_id=219589099]
-
-[node name="table collision" type="CollisionShape2D" parent="table2" unique_id=976665633]
-position = Vector2(619.25, 723)
-shape = SubResource("RectangleShape2D_e1qvk")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1385407085]
 

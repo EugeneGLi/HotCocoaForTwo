@@ -2,9 +2,6 @@
 
 [ext_resource type="Script" uid="uid://3yktok8kna1q" path="res://scripts/kitchen/countertop.gd" id="1_poeqn"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lyljj"]
-size = Vector2(1221.5, 191)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iwjun"]
 size = Vector2(400, 200)
 
@@ -17,12 +14,6 @@ offset_top = 627.0
 offset_right = 1230.0
 offset_bottom = 818.0
 color = Color(0.42084074, 0.2427283, 0.20145136, 1)
-
-[node name="table2" type="StaticBody2D" parent="." unique_id=603579963]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="table2" unique_id=380892727]
-position = Vector2(619.25, 723)
-shape = SubResource("RectangleShape2D_lyljj")
 
 [node name="countertop" type="Area2D" parent="." unique_id=180166592]
 script = ExtResource("1_poeqn")

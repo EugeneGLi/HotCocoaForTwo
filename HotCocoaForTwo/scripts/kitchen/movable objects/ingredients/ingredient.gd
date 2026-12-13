@@ -11,6 +11,7 @@ signal ingredient_released(area: Area2D, ingredient: Ingredient)
 @export var grabbable_area : Area2D = null
 
 func _ready() -> void:
+	assert(rigidBody is GrabbableRigidBody, "ingredients must have an attached GrabbableRigidBody")
 	super._ready()
 	mass = rigidBody.mass
 @export var type: Type = Type.CHOCOLATE

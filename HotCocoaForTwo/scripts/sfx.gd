@@ -1,18 +1,20 @@
 ##Plays sound effects
 extends Node
-
+const FILE = "res://assets/Sound Effects/"
 ##Every sound the game can play. Add a line for each new sound
 const SOUNDS: Dictionary = {
-	"pop": preload("res://assets/Sound Effects/Pop.wav"),
-	"chop": preload("res://assets/Sound Effects/Singular chop.wav"),
-	"crunchy_chop": preload("res://assets/Sound Effects/Crunchy chops.wav"),
-	"fast_chop": preload("res://assets/Sound Effects/Fast chopping.wav"),
-	"stove": preload("res://assets/Sound Effects/Lighting stove.wav"),
-	"simmer": preload("res://assets/Sound Effects/Liquid simmering_.wav"),
-	"slurp": preload("res://assets/Sound Effects/Slurping.wav"),
-	"sprinkles": preload("res://assets/Sound Effects/Sprinkles.wav"),
-	"click": preload("res://assets/Sound Effects/Mouse Click.wav"),
-	"page": preload("res://assets/Sound Effects/Page Turn.wav"),
+	"pop": preload(FILE + "Pop.wav"),
+	"chop": preload(FILE + "Singular chop.wav"),
+	"crunchy_chop": preload(FILE + "Crunchy chops.wav"),
+	"fast_chop": preload(FILE + "Fast chopping.wav"),
+	"stove_click": preload(FILE + "lighting_stove_click.wav"),
+	"simmer": preload(FILE + "Liquid simmering_.wav"),
+	"slurp": preload(FILE + "Slurping.wav"),
+	"sprinkles": preload(FILE + "Sprinkles.wav"),
+	"click": preload(FILE + "Mouse Click.wav"),
+	"page": preload(FILE + "Page Turn.wav"),
+	"stove_alight": preload(FILE + "lighting_stove_aflame.wav"),
+
 }
 
 func _ready() -> void:

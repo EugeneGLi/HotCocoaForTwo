@@ -10,9 +10,6 @@
 [ext_resource type="Texture2D" uid="uid://cgsp4e26vsq17" path="res://assets/Kitchen/Pot/Liquid States/Cocoa3.PNG" id="7_c4tke"]
 [ext_resource type="Texture2D" uid="uid://o028wxioj8a1" path="res://assets/Kitchen/Pot/Liquid States/Cocoa4.PNG" id="8_8r8lg"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_e1qvk"]
-size = Vector2(1197, 191)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nvicj"]
 size = Vector2(92, 22)
 
@@ -44,13 +41,6 @@ z_index = -5
 position = Vector2(637, 314)
 texture = ExtResource("1_exvvv")
 metadata/_edit_lock_ = true
-
-[node name="table2" type="StaticBody2D" parent="KitchenScene" unique_id=219589099]
-position = Vector2(-637, -314)
-
-[node name="table collision" type="CollisionShape2D" parent="KitchenScene/table2" unique_id=976665633]
-position = Vector2(638.5, 749)
-shape = SubResource("RectangleShape2D_e1qvk")
 
 [node name="Stove_HitBox" type="Area2D" parent="KitchenScene" unique_id=761367939]
 position = Vector2(-637, -314)

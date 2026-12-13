@@ -21,18 +21,13 @@
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_e1qvk"]
 distance = -1024.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2f3dj"]
+size = Vector2(4773.5, 191)
+
 [node name="Main" type="Node2D" unique_id=554834825]
 script = ExtResource("1_muem4")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1117616058]
-
-[node name="background" type="TextureRect" parent="." unique_id=606233276]
-z_index = -2
-offset_left = 8.0
-offset_top = -480.0
-offset_right = 1608.0
-offset_bottom = 420.0
-texture = ExtResource("1_0wfyh")
 
 [node name="Camera" parent="." unique_id=1961589255 instance=ExtResource("2_0wfyh")]
 unique_name_in_owner = true
@@ -44,7 +39,7 @@ metadata/_edit_lock_ = true
 [node name="Areas" type="Node" parent="." unique_id=139692590]
 
 [node name="kitchen area" parent="Areas" unique_id=1738999152 instance=ExtResource("3_sugp2")]
-position = Vector2(-504, -416)
+position = Vector2(-487.00003, -369.00003)
 
 [node name="Storage" parent="Areas" unique_id=400335328 instance=ExtResource("4_tipki")]
 position = Vector2(-2872, -440)
@@ -56,9 +51,10 @@ position = Vector2(640, -408)
 position = Vector2(-1728, -416)
 
 [node name="counter area" parent="Areas" unique_id=43231408 instance=ExtResource("7_jbj1t")]
-position = Vector2(1860, -408)
+position = Vector2(1840, -391)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1041201407]
+visible = false
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1126445564]
 visible = false
@@ -96,6 +92,9 @@ Press/Click Anywhere to Continue"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="PauseMenu" parent="." unique_id=1447955011 instance=ExtResource("15_jkv2x")]
+visible = false
+
 [node name="cup" parent="." unique_id=499591205 instance=ExtResource("5_tbgi4")]
 z_index = 1
 position = Vector2(-632, 88)
@@ -129,17 +128,34 @@ position = Vector2(-1480, 88)
 [node name="Knife" parent="Tools" unique_id=34372068 instance=ExtResource("13_trceg")]
 position = Vector2(680, 48)
 
-[node name="PauseMenu" parent="." unique_id=1447955011 instance=ExtResource("15_jkv2x")]
-
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=352111510]
+visible = false
 
-[node name="Area2D" type="Area2D" parent="." unique_id=997997069]
+[node name="World Border" type="Area2D" parent="." unique_id=997997069]
+visible = false
 collision_mask = 1073741825
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1737308308]
+[node name="Border" type="CollisionShape2D" parent="World Border" unique_id=1737308308]
 shape = SubResource("WorldBoundaryShape2D_e1qvk")
 
+[node name="CounterTopStaticBody" type="StaticBody2D" parent="." unique_id=1698275021]
+
+[node name="table collision" type="CollisionShape2D" parent="CounterTopStaticBody" unique_id=1169874473]
+position = Vector2(699.25, 333)
+shape = SubResource("RectangleShape2D_2f3dj")
+
+[node name="Background" type="Parallax2D" parent="." unique_id=2069946304]
+scroll_scale = Vector2(0.1, 0.1)
+
+[node name="background" type="TextureRect" parent="Background" unique_id=606233276]
+z_index = -5
+offset_top = -1.0
+offset_right = 1600.0
+offset_bottom = 899.0
+texture = ExtResource("1_0wfyh")
+metadata/_edit_use_anchors_ = true
+
 [connection signal="cup_served" from="Areas/counter area/countertop" to="CanvasLayer/TextureRect" method="_on_countertop_cup_served"]
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_body_entered"]
+[connection signal="body_entered" from="World Border" to="." method="_on_area_body_entered"]
 
 [editable path="Areas/counter area"]

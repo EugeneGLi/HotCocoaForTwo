@@ -4,6 +4,7 @@ extends RigidBody2D
 var reset_requested := false
 var original_position : Vector2
 
+
 func _ready() -> void:
 	original_position = global_position
 

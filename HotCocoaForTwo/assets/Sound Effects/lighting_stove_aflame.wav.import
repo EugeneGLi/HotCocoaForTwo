@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dwbbtj0o63fej"
+path="res://.godot/imported/lighting_stove_aflame.wav-2dedc85a24a121977b66847c86d50333.sample"
+
+[deps]
+
+source_file="res://assets/Sound Effects/lighting_stove_aflame.wav"
+dest_files=["res://.godot/imported/lighting_stove_aflame.wav-2dedc85a24a121977b66847c86d50333.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -219,6 +219,7 @@ func _on_drop_area_entered(area: Area2D) -> void:
 				(items_in_pot.get(ingredient.melting_point) as Array).append(ingredient)
 			# If the pot is already hot enough, melt it right away
 			current_temp = current_temp
+			_on_temp_changed(current_temp)
 	else:
 		# The pot is full, so the ingredient goes back to its starting spot
 		var extra: Ingredient = find_ingredient(area)
@@ -227,6 +228,13 @@ func _on_drop_area_entered(area: Area2D) -> void:
 		if extra.isGrabbed:
 			if not extra.ingredient_released.is_connected(_queue_item_to_be_put_in_pot):
 				extra.ingredient_released.connect(_queue_item_to_be_put_in_pot)
+func _on_drop_area_exited(body: Area2D) -> void:
+	if body.is_in_group("Grabbable"):
+		var ingredient := find_ingredient(body)
+		if items_in_pot.get(ingredient.melting_point) != null:
+			var arr = items_in_pot.get(ingredient.melting_point) as Array
+			arr.erase(ingredient)
+		
 
 func _queue_item_to_be_put_in_pot(area:Area2D, ingredient: Ingredient):
 	var index = drop_area.get_overlapping_areas().find(area)
@@ -265,6 +273,14 @@ func tween_liquid(new_color: Color, new_dissolve: float) -> void:
 		func(f: float): mat.set_shader_parameter("factor", f),
 		dissolve_start, new_dissolve, animation_speed
 	).set_trans(Tween.TRANS_SINE)
+	if not(temp_tween and temp_tween.is_valid() and temp_tween.is_running()):
+		tween.tween_method(
+			func(f: float):
+				steam_mat.set_shader_parameter("factor", f),
+				steam_mat.get_shader_parameter("factor"),
+				inverse_lerp(0.0, 100.0, current_temp),
+				current_temp / heat_rate + 8.0
+				).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await tween.finished
 
 func handle_grabbed(_delta: float) -> void:
@@ -316,5 +332,5 @@ func _on_temp_changed(new_temp: float) -> void:
 				steam_mat.set_shader_parameter("factor", f),
 				steam_mat.get_shader_parameter("factor"),
 				inverse_lerp(0.0, 100.0, new_temp),
-				duration + 10.0
+				duration + 8.0
 			).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
