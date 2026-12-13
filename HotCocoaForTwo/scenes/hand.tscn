@@ -19,6 +19,7 @@ handSprites = Dictionary[String, Texture2D]({
 
 [node name="hand" type="Sprite2D" parent="." unique_id=1749627339]
 unique_name_in_owner = true
+z_index = 5
 texture_filter = 3
 scale = Vector2(0.14, 0.14)
 texture = ExtResource("4_m1v21")

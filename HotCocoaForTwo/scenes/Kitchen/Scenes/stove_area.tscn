@@ -1,60 +1,217 @@
 [gd_scene format=3 uid="uid://d0urxv8srbdfw"]
 
-[ext_resource type="Shader" uid="uid://ihjiyr6nhntm" path="res://shaders/tabletemp.gdshader" id="1_rdaj7"]
-[ext_resource type="Texture2D" uid="uid://cnmdqury3vdt7" path="res://assets/Kitchen/temp assets/stove.jpg" id="2_exvvv"]
+[ext_resource type="Texture2D" uid="uid://bca76sypq0cbm" path="res://assets/Backgrounds/KitchenScene.png" id="1_exvvv"]
 [ext_resource type="PackedScene" uid="uid://oeok82n26im1" path="res://scenes/Kitchen/Items/pot.tscn" id="4_eyhmo"]
 [ext_resource type="PackedScene" uid="uid://cqlym7gfom4tk" path="res://scenes/Kitchen/Items/stove_knob.tscn" id="4_negoy"]
+[ext_resource type="Shader" uid="uid://bclkvwdlpxrk5" path="res://shaders/dissolve_transition.gdshader" id="4_oh3s1"]
+[ext_resource type="Texture2D" uid="uid://rwesclfmyxsm" path="res://assets/Kitchen/Pot/Liquid States/Cocoa1.PNG" id="5_eyhmo"]
 [ext_resource type="PackedScene" uid="uid://dkb2o32pmrpek" path="res://scenes/Kitchen/Items/stove_fire.tscn" id="5_ty0nd"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_rdaj7"]
-shader = ExtResource("1_rdaj7")
-shader_parameter/tex = ExtResource("2_exvvv")
-shader_parameter/horizon = 1.655
+[ext_resource type="Texture2D" uid="uid://bl6d2q3iwocav" path="res://assets/Kitchen/Pot/Liquid States/Cocoa2.PNG" id="6_qrlud"]
+[ext_resource type="Texture2D" uid="uid://cgsp4e26vsq17" path="res://assets/Kitchen/Pot/Liquid States/Cocoa3.PNG" id="7_c4tke"]
+[ext_resource type="Texture2D" uid="uid://o028wxioj8a1" path="res://assets/Kitchen/Pot/Liquid States/Cocoa4.PNG" id="8_8r8lg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e1qvk"]
-size = Vector2(1221.5, 191)
+size = Vector2(1197, 191)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nvicj"]
-size = Vector2(283, 22)
+size = Vector2(92, 22)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_d4dkl"]
+noise_type = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_q5dqa"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_d4dkl")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_exvvv"]
+resource_local_to_scene = true
+shader = ExtResource("4_oh3s1")
+shader_parameter/texture1 = ExtResource("5_eyhmo")
+shader_parameter/texture2 = ExtResource("6_qrlud")
+shader_parameter/texture3 = ExtResource("7_c4tke")
+shader_parameter/texture4 = ExtResource("8_8r8lg")
+shader_parameter/factor = 0.0
+shader_parameter/dissolve_map = SubResource("NoiseTexture2D_q5dqa")
+shader_parameter/liquid_color = Color(1, 1, 1, 1)
+shader_parameter/edge_softness = 0.05
 
 [node name="stove area" type="Node2D" unique_id=1738999152]
 
-[node name="table" type="Sprite2D" parent="." unique_id=1138692711]
-z_index = -1
-material = SubResource("ShaderMaterial_rdaj7")
-position = Vector2(619, 419)
-scale = Vector2(2, 1.2897274)
-texture = ExtResource("2_exvvv")
+[node name="KitchenScene" type="Sprite2D" parent="." unique_id=1183903517]
+process_priority = -100
+z_index = -5
+position = Vector2(637, 314)
+texture = ExtResource("1_exvvv")
+metadata/_edit_lock_ = true
+
+[node name="table2" type="StaticBody2D" parent="KitchenScene" unique_id=219589099]
+position = Vector2(-637, -314)
+
+[node name="table collision" type="CollisionShape2D" parent="KitchenScene/table2" unique_id=976665633]
+position = Vector2(638.5, 749)
+shape = SubResource("RectangleShape2D_e1qvk")
+
+[node name="Stove_HitBox" type="Area2D" parent="KitchenScene" unique_id=761367939]
+position = Vector2(-637, -314)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KitchenScene/Stove_HitBox" unique_id=1988912573]
+position = Vector2(633, 636)
+shape = SubResource("RectangleShape2D_nvicj")
 
 [node name="Bowl2" parent="." unique_id=1134803651 instance=ExtResource("4_eyhmo")]
 position = Vector2(532, 408)
 
-[node name="table2" type="StaticBody2D" parent="." unique_id=219589099]
-
-[node name="table collision" type="CollisionShape2D" parent="table2" unique_id=976665633]
-position = Vector2(619.25, 723)
-shape = SubResource("RectangleShape2D_e1qvk")
+[node name="Liquid" parent="Bowl2" index="2" unique_id=1405234207]
+material = SubResource("ShaderMaterial_exvvv")
 
 [node name="knob" parent="." unique_id=1112785657 node_paths=PackedStringArray("fire") instance=ExtResource("4_negoy")]
 position = Vector2(883, 466)
 scale = Vector2(0.5, 0.5)
-fire = NodePath("../fire")
+fire = NodePath("../fires/fire")
 
-[node name="fire" parent="." unique_id=385294015 instance=ExtResource("5_ty0nd")]
+[node name="fires" type="Node2D" parent="." unique_id=371947123]
 z_index = -1
-offset_left = 518.0
-offset_top = 539.0
-offset_right = 718.0
-offset_bottom = 739.0
-pivot_offset_ratio = Vector2(0.5, 0.5)
 
-[node name="Stove_HitBox" type="Area2D" parent="." unique_id=761367939]
+[node name="fire" parent="fires" unique_id=385294015 instance=ExtResource("5_ty0nd")]
+z_index = -1
+offset_left = 7.999939
+offset_top = -323.0
+offset_right = 1315.2852
+offset_bottom = 775.99805
+scale = Vector2(0.035, 0.062)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Stove_HitBox" unique_id=1988912573]
-position = Vector2(629, 615)
-shape = SubResource("RectangleShape2D_nvicj")
+[node name="fire2" parent="fires" unique_id=2145477192 instance=ExtResource("5_ty0nd")]
+z_index = -1
+offset_left = 83.0
+offset_top = -282.0
+offset_right = 1117.6816
+offset_bottom = 769.6631
+scale = Vector2(0.035, 0.062)
+flip_h = true
 
-[connection signal="body_entered" from="Stove_HitBox" to="Bowl2" method="_on_stove_enter"]
-[connection signal="body_entered" from="Stove_HitBox" to="knob" method="_on_stove_entered"]
-[connection signal="body_exited" from="Stove_HitBox" to="Bowl2" method="_on_stove_exited"]
-[connection signal="body_exited" from="Stove_HitBox" to="knob" method="_on_stove_exited"]
+[node name="fire3" parent="fires" unique_id=1980404800 instance=ExtResource("5_ty0nd")]
+z_index = -1
+offset_left = 263.99994
+offset_top = -103.00006
+offset_right = 1127.8555
+offset_bottom = 736.77924
+scale = Vector2(0.035, 0.062)
+
+[node name="fire4" parent="fires" unique_id=838362637 instance=ExtResource("5_ty0nd")]
+z_index = -1
+offset_left = 387.51974
+offset_top = 118.82785
+offset_right = 1074.5256
+offset_bottom = 698.6111
+scale = Vector2(0.035, 0.062)
+
+[node name="fire5" parent="fires" unique_id=1945813796 instance=ExtResource("5_ty0nd")]
+z_index = -1
+offset_left = 431.8173
+offset_top = 92.99997
+offset_right = 1046.663
+offset_bottom = 672.7832
+scale = Vector2(0.035, 0.062)
+
+[node name="fire6" parent="fires" unique_id=1877163439 instance=ExtResource("5_ty0nd")]
+z_index = -1
+offset_left = 496.90973
+offset_top = -62.753906
+offset_right = 959.273
+offset_bottom = 664.9658
+scale = Vector2(0.035, 0.062)
+
+[node name="fire7" parent="fires" unique_id=2058636732 instance=ExtResource("5_ty0nd")]
+z_index = -1
+offset_left = 489.0
+offset_top = 83.99994
+offset_right = 951.3633
+offset_bottom = 646.4609
+scale = Vector2(0.035, 0.062)
+
+[node name="fire8" parent="fires" unique_id=536757237 instance=ExtResource("5_ty0nd")]
+z_index = -1
+offset_left = 441.0
+offset_top = -89.0
+offset_right = 903.3633
+offset_bottom = 638.7197
+scale = Vector2(0.035, 0.062)
+
+[node name="fire9" parent="fires" unique_id=1658673317 instance=ExtResource("5_ty0nd")]
+z_index = -1
+offset_left = 427.0
+offset_top = 62.0
+offset_right = 889.3633
+offset_bottom = 624.46094
+scale = Vector2(0.035, 0.062)
+
+[node name="fire10" parent="fires" unique_id=744441379 instance=ExtResource("5_ty0nd")]
+z_index = -1
+offset_left = -61.957764
+offset_top = -291.0
+offset_right = 1179.4055
+offset_bottom = 760.6631
+scale = Vector2(0.035, 0.062)
+flip_h = true
+
+[node name="fire11" parent="fires" unique_id=2000676670 instance=ExtResource("5_ty0nd")]
+z_index = -1
+offset_left = 221.0
+offset_top = -41.00006
+offset_right = 832.58496
+offset_bottom = 683.9902
+scale = Vector2(0.035, 0.062)
+flip_h = true
+
+[node name="fire12" parent="fires" unique_id=1080320326 instance=ExtResource("5_ty0nd")]
+z_index = -1
+offset_left = 223.99997
+offset_top = -26.0
+offset_right = 835.58496
+offset_bottom = 698.99023
+scale = Vector2(0.035, 0.062)
+flip_h = true
+
+[node name="fire13" parent="fires" unique_id=1023383216 instance=ExtResource("5_ty0nd")]
+z_index = -1
+offset_left = 234.0
+offset_top = -62.0
+offset_right = 845.58496
+offset_bottom = 662.99023
+scale = Vector2(0.035, 0.062)
+flip_h = true
+
+[node name="fire14" parent="fires" unique_id=1956509885 instance=ExtResource("5_ty0nd")]
+z_index = -1
+offset_left = 254.0
+offset_top = -73.0
+offset_right = 865.58496
+offset_bottom = 651.99023
+scale = Vector2(0.035, 0.062)
+flip_h = true
+
+[node name="fire15" parent="fires" unique_id=618089731 instance=ExtResource("5_ty0nd")]
+z_index = -1
+offset_left = 283.99994
+offset_top = -81.0
+offset_right = 895.5849
+offset_bottom = 643.99023
+scale = Vector2(0.035, 0.062)
+flip_h = true
+
+[node name="fire16" parent="fires" unique_id=1040305292 instance=ExtResource("5_ty0nd")]
+z_index = -1
+offset_left = 305.0
+offset_top = -83.0
+offset_right = 916.58496
+offset_bottom = 641.99023
+scale = Vector2(0.035, 0.062)
+flip_h = true
+
+[connection signal="body_entered" from="KitchenScene/Stove_HitBox" to="Bowl2" method="_on_stove_enter"]
+[connection signal="body_entered" from="KitchenScene/Stove_HitBox" to="knob" method="_on_stove_entered"]
+[connection signal="body_exited" from="KitchenScene/Stove_HitBox" to="Bowl2" method="_on_stove_exited"]
+[connection signal="body_exited" from="KitchenScene/Stove_HitBox" to="knob" method="_on_stove_exited"]
+
+[editable path="Bowl2"]

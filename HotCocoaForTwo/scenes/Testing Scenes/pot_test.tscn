@@ -69,11 +69,12 @@ distance = -184.0
 script = ExtResource("1_d4dkl")
 scene = ExtResource("10_6d0nt")
 
-[node name="Bowl2" type="RigidBody2D" parent="." unique_id=1134803651 node_paths=PackedStringArray("pot_sprites")]
+[node name="Bowl2" type="RigidBody2D" parent="." unique_id=1134803651 node_paths=PackedStringArray("pot_sprites", "rigidBody")]
 collision_layer = 3
 freeze = true
 script = ExtResource("2_qkqjq")
 pot_sprites = [NodePath("PotBack"), NodePath("PotFront")]
+rigidBody = NodePath(".")
 
 [node name="PotBack" type="Sprite2D" parent="Bowl2" unique_id=1512527938]
 texture_filter = 3

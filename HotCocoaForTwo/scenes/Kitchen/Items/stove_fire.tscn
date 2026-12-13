@@ -21,7 +21,7 @@ seamless = true
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fh00d"]
 shader = ExtResource("1_rxq1u")
 shader_parameter/inner_color = Color(1, 1, 1, 1)
-shader_parameter/outer_color = Color(0.3136, 0.62458676, 0.98, 1)
+shader_parameter/outer_color = Color(0.3136, 0.62458676, 0.98, 0.8352941)
 shader_parameter/inner_threshold = 1.0
 shader_parameter/outer_threshold = 0.1
 shader_parameter/soft_edge = 0.01
@@ -29,14 +29,18 @@ shader_parameter/fire_radius = 0.0
 shader_parameter/noise_texture = SubResource("NoiseTexture2D_ds30a")
 shader_parameter/multiplier = 4.0
 shader_parameter/stretch = Vector2(1.075, 0.585)
+shader_parameter/animation_factor = 10.0
 shader_parameter/center = Vector2(0.48, 1.46)
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_fh00d"]
 
 [node name="fire" type="TextureRect" unique_id=385294015]
+z_index = -2
+y_sort_enabled = true
 material = SubResource("ShaderMaterial_fh00d")
 offset_left = 966.0
 offset_top = 266.0
 offset_right = 1752.0
 offset_bottom = 949.0
+pivot_offset_ratio = Vector2(0.5, 0.905)
 texture = SubResource("PlaceholderTexture2D_fh00d")

@@ -77,14 +77,12 @@ shader_parameter/inside = false
 shader_parameter/add_margins = true
 shader_parameter/active = false
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_nkmym"]
-size = Vector2(13.706564, 45.92291)
-
 [node name="Waefsadf" type="Node2D" unique_id=663052253]
 
 [node name="stove area" parent="." unique_id=1738999152 instance=ExtResource("1_k6vo8")]
 
 [node name="Hand" parent="." unique_id=872173790 instance=ExtResource("2_r04lf")]
+visible = false
 
 [node name="Milk" parent="." unique_id=993039001 instance=ExtResource("3_nkmym")]
 position = Vector2(544, -19)
@@ -94,7 +92,6 @@ material = SubResource("ShaderMaterial_nkmym")
 
 [node name="CollisionBox" parent="Milk/GrabbableTemplate" parent_id_path=PackedInt32Array(993039001, 1450439087) index="1" unique_id=1875963700]
 position = Vector2(-13.833069, -4.8292046)
-shape = SubResource("RectangleShape2D_nkmym")
 
 [editable path="Milk"]
 [editable path="Milk/GrabbableTemplate"]

@@ -65,7 +65,7 @@ func _ready() -> void:
 	original_mass = self.mass
 	if steam_sprite != null:
 		steam_mat = steam_sprite.material
-		steam_mat.set_shader_parameter("active", false)
+		steam_mat.set_shader_parameter("factor", 0.0)
 
 func _physics_process(_delta: float) -> void:
 	# Follow the mouse while the player holds the pot
@@ -218,8 +218,7 @@ func _on_drop_area_entered(area: Area2D) -> void:
 			else:
 				(items_in_pot.get(ingredient.melting_point) as Array).append(ingredient)
 			# If the pot is already hot enough, melt it right away
-			if current_temp >= ingredient.melting_point:
-				melt_items(items_in_pot.get(ingredient.melting_point))
+			current_temp = current_temp
 	else:
 		# The pot is full, so the ingredient goes back to its starting spot
 		var extra: Ingredient = find_ingredient(area)
@@ -228,8 +227,6 @@ func _on_drop_area_entered(area: Area2D) -> void:
 		if extra.isGrabbed:
 			if not extra.ingredient_released.is_connected(_queue_item_to_be_put_in_pot):
 				extra.ingredient_released.connect(_queue_item_to_be_put_in_pot)
-		else:
-			extra.respawn()
 
 func _queue_item_to_be_put_in_pot(area:Area2D, ingredient: Ingredient):
 	var index = drop_area.get_overlapping_areas().find(area)
@@ -259,6 +256,10 @@ func tween_liquid(new_color: Color, new_dissolve: float) -> void:
 	tween.tween_method(
 		func(c: Color): mat.set_shader_parameter("liquid_color", c),
 		color_start, new_color, animation_speed
+	)
+	tween.tween_method(
+		func(c: Color): steam_mat.set_shader_parameter("glow_color", c),
+		steam_mat.get_shader_parameter("glow_color"), new_color, animation_speed
 	)
 	tween.tween_method(
 		func(f: float): mat.set_shader_parameter("factor", f),
@@ -303,9 +304,17 @@ func _on_temp_changed(new_temp: float) -> void:
 		temp_tween.kill()
 	var tween = self.create_tween()
 	temp_tween = tween
-	tween.set_trans(Tween.TRANS_LINEAR)
-	tween.set_ease(Tween.EASE_OUT)
+	tween.set_parallel(true)
+
 	
 	if(new_temp < current_temp):
 		duration += 5.0
-	tween.tween_property(self,"current_temp",new_temp, duration)
+	tween.tween_property(self,"current_temp",new_temp, duration).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_LINEAR)
+	if not content_types.is_empty():
+		tween.tween_method(
+			func(f: float):
+				steam_mat.set_shader_parameter("factor", f),
+				steam_mat.get_shader_parameter("factor"),
+				inverse_lerp(0.0, 100.0, new_temp),
+				duration + 10.0
+			).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)

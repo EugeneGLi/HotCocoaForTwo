@@ -110,7 +110,6 @@ position = Vector2(8, -480)
 [node name="Ingredients" type="Node2D" parent="." unique_id=1176257894]
 
 [node name="Chocolate" parent="Ingredients" unique_id=993039001 instance=ExtResource("10_ya4ey")]
-is_chopped = false
 
 [node name="Milk" parent="Ingredients" unique_id=4539888 instance=ExtResource("11_eb6dy")]
 position = Vector2(1336, 40)

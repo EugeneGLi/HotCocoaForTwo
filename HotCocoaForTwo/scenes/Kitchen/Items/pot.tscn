@@ -61,8 +61,13 @@ height = 150.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_drop"]
 size = Vector2(250, 80)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_e1qvk"]
-size = Vector2(263, 223)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8m7u4"]
+radius = 27.0
+height = 150.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7j7bk"]
+radius = 27.0
+height = 150.0
 
 [node name="Bowl2" type="RigidBody2D" unique_id=1134803651 node_paths=PackedStringArray("pot_sprites", "steam_sprite", "rigidBody", "area2d")]
 collision_layer = 3
@@ -83,6 +88,7 @@ material = SubResource("ShaderMaterial_hutdg")
 position = Vector2(0, 20)
 scale = Vector2(1.15, 1.15)
 texture = ExtResource("5_r7vfw")
+metadata/_edit_lock_ = true
 
 [node name="Liquid" type="Sprite2D" parent="." unique_id=1405234207]
 z_index = -1
@@ -90,6 +96,7 @@ material = SubResource("ShaderMaterial_x6rjl")
 position = Vector2(0, 50)
 scale = Vector2(1.15, 1.15)
 texture = ExtResource("2_0w4gp")
+metadata/_edit_lock_ = true
 
 [node name="PotFront" type="Sprite2D" parent="." unique_id=898949602]
 z_index = 1
@@ -97,19 +104,23 @@ material = SubResource("ShaderMaterial_r7vfw")
 position = Vector2(0, 20)
 scale = Vector2(1.15, 1.15)
 texture = ExtResource("7_7j7bk")
+metadata/_edit_lock_ = true
 
 [node name="Bowl" type="CollisionShape2D" parent="." unique_id=1478392092]
 position = Vector2(0, 108)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_e1qvk")
+metadata/_edit_lock_ = true
 
 [node name="Bowl2" type="CollisionShape2D" parent="." unique_id=2044490304]
 position = Vector2(-118, 18)
 shape = SubResource("CapsuleShape2D_r7vfw")
+metadata/_edit_lock_ = true
 
 [node name="Bowl3" type="CollisionShape2D" parent="." unique_id=1981430999]
 position = Vector2(118, 18)
 shape = SubResource("CapsuleShape2D_r7vfw")
+metadata/_edit_lock_ = true
 
 [node name="DropArea" type="Area2D" parent="." unique_id=1771203455]
 visible = false
@@ -120,11 +131,13 @@ shape = SubResource("RectangleShape2D_drop")
 
 [node name="WhenGrabbable" type="Area2D" parent="." unique_id=1630427660 groups=["Grabbable"]]
 unique_name_in_owner = true
-visible = false
 
-[node name="grabbable_collision" type="CollisionShape2D" parent="WhenGrabbable" unique_id=898260377]
-unique_name_in_owner = true
-position = Vector2(2.5, 18.5)
-shape = SubResource("RectangleShape2D_e1qvk")
+[node name="Bowl2" type="CollisionShape2D" parent="WhenGrabbable" unique_id=995621420]
+position = Vector2(-139, 18)
+shape = SubResource("CapsuleShape2D_8m7u4")
+
+[node name="Bowl3" type="CollisionShape2D" parent="WhenGrabbable" unique_id=2122883825]
+position = Vector2(142, 18)
+shape = SubResource("CapsuleShape2D_7j7bk")
 
 [connection signal="area_entered" from="DropArea" to="." method="_on_drop_area_entered"]

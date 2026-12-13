@@ -5,9 +5,9 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_st0i7"]
 shader = ExtResource("1_bybo7")
-shader_parameter/active = true
+shader_parameter/factor = 1.0
 shader_parameter/steam_color = Color(0.96, 0.95, 0.93, 1)
-shader_parameter/glow_color = Color(0.3529412, 0.23529412, 0.22745098, 1)
+shader_parameter/glow_color = Color(0.27985638, 0.61093533, 0.26820233, 0.34901962)
 shader_parameter/density = 0.999999977648
 shader_parameter/softness = 0.99999997951066
 shader_parameter/rise_speed = 0.55

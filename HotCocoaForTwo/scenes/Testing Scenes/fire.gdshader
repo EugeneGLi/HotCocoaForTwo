@@ -14,10 +14,17 @@ uniform float fire_radius = 0.4;
 uniform sampler2D noise_texture : repeat_enable;
 uniform float multiplier = 1.0;
 uniform vec2 stretch = vec2(1.0, 1.0);
-
+uniform float animation_factor = 1.0;
 uniform vec2 center = vec2(0.5, 0.8);
 
+varying flat vec2 flame_seed;
+
 const vec4 transparent = vec4(1.0, 1.0, 1.0, 0.0);
+
+vec2 hash22(vec2 p) {
+	p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
+	return fract(sin(p) * 43758.5453);
+}
 
 float egg_shape(vec2 coord, float radius){
 	vec2 diff = abs(coord - center);
@@ -39,11 +46,17 @@ float get_fire_shape(vec2 coord, float radius){
 	fire_s += egg_shape(coord, radius) * 0.25;
 	return fire_s;
 }
+
+void vertex() {
+	flame_seed = VERTEX + vec2(float(INSTANCE_ID));
+}
+
 void fragment() {
+	vec2 noise_offset = hash22(flame_seed + 17.31);
 	vec4 sum_color;
-	float mod_time = mod(TIME, 600.0);
+	float mod_time = mod(TIME * animation_factor , 6000.0);
 	vec2 coord = UV / stretch;
-	float noise_value = texture(noise_texture, coord + vec2(0, mod_time)).x;
+	float noise_value = texture(noise_texture, coord + noise_offset + vec2(0, mod_time)).x;
 	float course_noise_value = texture(noise_texture, coord + vec2(0, mod_time) / 2.0).x;
 	float shape_value = get_fire_shape(coord, fire_radius);
 
