@@ -30,6 +30,9 @@ func play(sound_name: String, volume_db: float = 0.0) -> void:
 	var player := AudioStreamPlayer.new()
 	player.stream = SOUNDS[sound_name]
 	player.volume_db = volume_db
+	var variance = 0.03
+	var random_offset = ((randf() * variance) - 2 * variance)
+	player.pitch_scale = 1.0 + random_offset
 	add_child(player)
 	player.play()
 	player.finished.connect(player.queue_free) # clean up when finished
