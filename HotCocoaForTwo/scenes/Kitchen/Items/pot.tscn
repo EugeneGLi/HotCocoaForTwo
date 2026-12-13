@@ -59,7 +59,7 @@ radius = 17.0
 height = 150.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_drop"]
-size = Vector2(250, 80)
+size = Vector2(250, 190)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8m7u4"]
 radius = 27.0
@@ -123,10 +123,9 @@ shape = SubResource("CapsuleShape2D_r7vfw")
 metadata/_edit_lock_ = true
 
 [node name="DropArea" type="Area2D" parent="." unique_id=1771203455]
-visible = false
 
 [node name="DropShape" type="CollisionShape2D" parent="DropArea" unique_id=1771203456]
-position = Vector2(0, -40)
+position = Vector2(0, 15)
 shape = SubResource("RectangleShape2D_drop")
 
 [node name="WhenGrabbable" type="Area2D" parent="." unique_id=1630427660 groups=["Grabbable"]]

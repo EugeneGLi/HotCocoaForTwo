@@ -1,6 +1,7 @@
 ##Plays sound effects
 extends Node
 const FILE = "res://assets/Sound Effects/"
+const talkRates := [-0.05, 0, 0, 0, 0.025, 0.05, 0.08];
 ##Every sound the game can play. Add a line for each new sound
 const SOUNDS: Dictionary = {
 	"pop": preload(FILE + "Pop.wav"),
@@ -22,7 +23,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 ##Play a sound once. Example: Sfx.play("pop")
-func play(sound_name: String, volume_db: float = 0.0) -> void:
+func play(sound_name: String, volume_db: float = 0.0, random: bool = false) -> void:
 	if not SOUNDS.has(sound_name):
 		push_warning("No sound called: " + sound_name)
 		return
@@ -30,9 +31,9 @@ func play(sound_name: String, volume_db: float = 0.0) -> void:
 	var player := AudioStreamPlayer.new()
 	player.stream = SOUNDS[sound_name]
 	player.volume_db = volume_db
-	var variance = 0.03
-	var random_offset = ((randf() * variance) - 2 * variance)
-	player.pitch_scale = 1.0 + random_offset
+	#var variance = 0.1
+	if random:
+		player.pitch_scale = 1.0 + talkRates[floorf(randf() * talkRates.size())]
 	add_child(player)
 	player.play()
 	player.finished.connect(player.queue_free) # clean up when finished

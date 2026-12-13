@@ -52,7 +52,7 @@ func handle_grabbed(_delta: float) -> void:
 	if(not is_equal_approx(0,angle)):
 		rotate(angle)
 		if fmod(rotation,(PI) / 8) <= 0.05:
-			Sfx.play("stove_click")
+			Sfx.play("stove_click", 0.0, true)
 		temp_change.emit(_temperature)
 		change_fire(is_zero_approx(roundf(rotation)))
 

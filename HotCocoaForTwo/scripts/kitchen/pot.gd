@@ -231,7 +231,7 @@ func _on_drop_area_entered(area: Area2D) -> void:
 func _on_drop_area_exited(body: Area2D) -> void:
 	if body.is_in_group("Grabbable"):
 		var ingredient := find_ingredient(body)
-		if items_in_pot.get(ingredient.melting_point) != null:
+		if ingredient != null and items_in_pot.get(ingredient.melting_point) != null:
 			var arr = items_in_pot.get(ingredient.melting_point) as Array
 			arr.erase(ingredient)
 		
