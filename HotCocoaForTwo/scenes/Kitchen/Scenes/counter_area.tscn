@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://d21fwkki5th5y"]
 
+[ext_resource type="Texture2D" uid="uid://cg73jrpaqq847" path="res://assets/Backgrounds/Countertop.png" id="1_jn8fr"]
 [ext_resource type="Script" uid="uid://3yktok8kna1q" path="res://scripts/kitchen/countertop.gd" id="1_poeqn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iwjun"]
@@ -7,13 +8,10 @@ size = Vector2(400, 200)
 
 [node name="CounterArea" type="Node2D" unique_id=43231408]
 
-[node name="table" type="ColorRect" parent="." unique_id=2019620517]
+[node name="table" type="Sprite2D" parent="." unique_id=279699644]
 z_index = -1
-offset_left = 8.0
-offset_top = 627.0
-offset_right = 1230.0
-offset_bottom = 818.0
-color = Color(0.42084074, 0.2427283, 0.20145136, 1)
+position = Vector2(601, 311)
+texture = ExtResource("1_jn8fr")
 
 [node name="countertop" type="Area2D" parent="." unique_id=180166592]
 script = ExtResource("1_poeqn")

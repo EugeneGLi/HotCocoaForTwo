@@ -53,6 +53,9 @@ position = Vector2(-1728, -416)
 [node name="counter area" parent="Areas" unique_id=43231408 instance=ExtResource("7_jbj1t")]
 position = Vector2(1840, -391)
 
+[node name="table" parent="Areas/counter area" index="0" unique_id=279699644]
+position = Vector2(601, 299)
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1041201407]
 visible = false
 
