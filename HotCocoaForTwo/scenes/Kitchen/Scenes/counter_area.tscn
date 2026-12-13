@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d21fwkki5th5y"]
 
-[ext_resource type="Texture2D" uid="uid://cg73jrpaqq847" path="res://assets/Backgrounds/Countertop.png" id="1_jn8fr"]
+[ext_resource type="Texture2D" uid="uid://umbyjtc1spko" path="res://assets/Backgrounds/DiningRoomScene.png" id="1_jn8fr"]
 [ext_resource type="Script" uid="uid://3yktok8kna1q" path="res://scripts/kitchen/countertop.gd" id="1_poeqn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iwjun"]
@@ -14,13 +14,16 @@ position = Vector2(601, 311)
 texture = ExtResource("1_jn8fr")
 
 [node name="countertop" type="Area2D" parent="." unique_id=180166592]
+position = Vector2(-296, 40)
 script = ExtResource("1_poeqn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="countertop" unique_id=1850629598]
+visible = false
 position = Vector2(900, 527)
 shape = SubResource("RectangleShape2D_iwjun")
 
 [node name="tray" type="ColorRect" parent="countertop" unique_id=314558249]
+visible = false
 z_index = -1
 offset_left = 700.0
 offset_top = 607.0

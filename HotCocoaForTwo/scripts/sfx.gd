@@ -9,7 +9,7 @@ const SOUNDS: Dictionary = {
 	"crunchy_chop": preload(FILE + "Crunchy chops.wav"),
 	"fast_chop": preload(FILE + "Fast chopping.wav"),
 	"stove_click": preload(FILE + "lighting_stove_click.wav"),
-	"simmer": preload(FILE + "Liquid simmering_.wav"),
+	"simmer": preload(FILE + "liquid-simmering-loop.wav"),
 	"slurp": preload(FILE + "Slurping.wav"),
 	"sprinkles": preload(FILE + "Sprinkles.wav"),
 	"click": preload(FILE + "Mouse Click.wav"),

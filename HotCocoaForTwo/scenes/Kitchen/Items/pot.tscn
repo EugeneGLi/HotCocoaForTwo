@@ -107,22 +107,26 @@ texture = ExtResource("7_7j7bk")
 metadata/_edit_lock_ = true
 
 [node name="Bowl" type="CollisionShape2D" parent="." unique_id=1478392092]
+visible = false
 position = Vector2(0, 108)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_e1qvk")
 metadata/_edit_lock_ = true
 
 [node name="Bowl2" type="CollisionShape2D" parent="." unique_id=2044490304]
+visible = false
 position = Vector2(-118, 18)
 shape = SubResource("CapsuleShape2D_r7vfw")
 metadata/_edit_lock_ = true
 
 [node name="Bowl3" type="CollisionShape2D" parent="." unique_id=1981430999]
+visible = false
 position = Vector2(118, 18)
 shape = SubResource("CapsuleShape2D_r7vfw")
 metadata/_edit_lock_ = true
 
 [node name="DropArea" type="Area2D" parent="." unique_id=1771203455]
+visible = false
 
 [node name="DropShape" type="CollisionShape2D" parent="DropArea" unique_id=1771203456]
 position = Vector2(0, 15)
@@ -130,6 +134,7 @@ shape = SubResource("RectangleShape2D_drop")
 
 [node name="WhenGrabbable" type="Area2D" parent="." unique_id=1630427660 groups=["Grabbable"]]
 unique_name_in_owner = true
+visible = false
 
 [node name="Bowl2" type="CollisionShape2D" parent="WhenGrabbable" unique_id=995621420]
 position = Vector2(-139, 18)

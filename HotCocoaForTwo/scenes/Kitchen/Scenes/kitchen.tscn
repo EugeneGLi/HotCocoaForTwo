@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cvwsvvawo2ncf"]
 
-[ext_resource type="Texture2D" uid="uid://cg73jrpaqq847" path="res://assets/Backgrounds/Countertop.png" id="1_gloob"]
+[ext_resource type="Texture2D" uid="uid://6ua6oigw7og" path="res://assets/Backgrounds/ChoppingScene.png" id="1_gloob"]
 [ext_resource type="Texture2D" uid="uid://w6ytnkw58ibq" path="res://assets/Kitchen/temp assets/victory.jpg" id="7_5ijum"]
 [ext_resource type="Script" uid="uid://ho8u6q86jxkf" path="res://scripts/UI/win_screen.gd" id="8_rr32w"]
 

@@ -35,6 +35,7 @@ scale = Vector2(0.694, 0.774)
 texture = ExtResource("2_c274o")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1527879151]
+visible = false
 position = Vector2(-7, 12.000001)
 shape = SubResource("RectangleShape2D_c274o")
 
@@ -54,6 +55,7 @@ horizontal_alignment = 1
 
 [node name="WhenGrabbable" type="Area2D" parent="." unique_id=2066542922 groups=["Grabbable"]]
 unique_name_in_owner = true
+visible = false
 
 [node name="grabbable_collision" type="CollisionShape2D" parent="WhenGrabbable" unique_id=1387071953]
 unique_name_in_owner = true

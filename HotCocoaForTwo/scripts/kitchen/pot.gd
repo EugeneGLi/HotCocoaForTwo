@@ -26,6 +26,11 @@ var current_temp: float = 0.0:
 				if(point != null):
 					if !point.is_empty():
 						melt_items(point)
+		if not is_boiling and 90 <= current_temp and not content_types.is_empty():
+			is_boiling = true
+			print("boiling sound")
+##if the pot is boiling. Used to trigger the boiling sound effect
+var is_boiling := false
 ##if the pot is on the stove
 var on_stove := false
 @export_group("Pot 2D")

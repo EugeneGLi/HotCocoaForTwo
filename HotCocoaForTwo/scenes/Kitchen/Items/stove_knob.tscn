@@ -27,6 +27,7 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_0yeis")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=160209383 groups=["Grabbable"]]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1191443878]
 rotation = 0.009726014

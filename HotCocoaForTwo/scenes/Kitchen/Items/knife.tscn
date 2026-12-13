@@ -115,6 +115,7 @@ angular_damp = 100.0
 script = ExtResource("3_5maw2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="KnifeHoldPoint" unique_id=746926418]
+visible = false
 position = Vector2(0, 8)
 shape = SubResource("RectangleShape2D_5o4cd")
 
@@ -153,6 +154,7 @@ rotation = 0.008761965
 shape = SubResource("RectangleShape2D_h5dly")
 
 [node name="CollisionBox2" type="CollisionPolygon2D" parent="Knife_RigidBody" unique_id=1683298677]
+visible = false
 position = Vector2(-109, -24)
 polygon = PackedVector2Array(-11, 24, -35, -8, 37, -8, 37, 48)
 
@@ -161,6 +163,7 @@ unique_name_in_owner = true
 position = Vector2(32, -8)
 
 [node name="Sharp" type="Area2D" parent="Knife_RigidBody" unique_id=199561792]
+visible = false
 collision_layer = 0
 collision_mask = 2
 

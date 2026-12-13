@@ -43,6 +43,7 @@ texture = ExtResource("1_exvvv")
 metadata/_edit_lock_ = true
 
 [node name="Stove_HitBox" type="Area2D" parent="KitchenScene" unique_id=761367939]
+visible = false
 position = Vector2(-637, -314)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="KitchenScene/Stove_HitBox" unique_id=1988912573]
