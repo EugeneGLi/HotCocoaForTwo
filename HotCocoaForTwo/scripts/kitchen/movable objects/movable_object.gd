@@ -7,15 +7,21 @@ extends Node2D
 var original_pos: Vector2
 ##variable determining if the rigidbody is grabbed or not
 ##by the player
-@export var isGrabbed = false;
+var isGrabbed = false;
 ##currently no implementation
 var toFollow: Node2D
-##the rigidbody determining physical processes
-@export var rigidBody : RigidBody2D
 ##the area that is grabbable by the player
 @export var area2d : Area2D
+
 ##sprite that visually represents the object
 @export var sprite : Sprite2D
+
+@export_group("RigidBody")
+@export_custom(PROPERTY_HINT_GROUP_ENABLE, "") var rigidbody_enabled: bool = true
+##the rigidbody determining physical processes
+@export var rigidBody : RigidBody2D
+
+@export_subgroup("RigidBody Properties")
 ##the maximum at which the object's linear velocity can be,
 ##meant to limit its speed to prevent loss of visual clarity
 @export var max_speed : float = 1250
@@ -29,7 +35,8 @@ var current_grav
 ##has the custom GrabbableRigidBody script attached
 var has_custom_rigidbody := false
 func _ready() -> void:
-	current_grav = rigidBody.gravity_scale
+	if rigidbody_enabled : current_grav = rigidBody.gravity_scale
+	
 func handle_grabbed(_delta: float) -> void:
 	if isGrabbed:
 			var destination := get_local_mouse_position()
@@ -43,7 +50,7 @@ func handle_grabbed(_delta: float) -> void:
 # To add a new ingredient kind type a new name inside the { } below
 # Make sure to add the name at the end of the list and add a color for it in pot.gd
 func _physics_process(delta: float) -> void:
-	handle_grabbed(delta)
+	if rigidbody_enabled : handle_grabbed(delta)
 
 
 func _set_outline(state: bool):

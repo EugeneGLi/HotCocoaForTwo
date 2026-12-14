@@ -31,6 +31,7 @@ window/stretch/aspect="expand"
 
 Grabbable="These are things that can be grabbed"
 Choppable="These Items can be chopped by sharp objects"
+BlocksInteraction="blocks interactions with any objects after it"
 
 [input]
 

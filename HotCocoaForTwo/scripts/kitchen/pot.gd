@@ -90,7 +90,7 @@ func add_ingredient(ingredient: Ingredient) -> bool:
 	if is_full():
 		return false
 	content_types.append(ingredient.type)
-	Sfx.play("pop")
+	Sfx.play("pop",0.0,true,self)
 	updated_look()
 	ingredient_added.emit(ingredient.type, content_types.size())
 	self.mass += ingredient.mass

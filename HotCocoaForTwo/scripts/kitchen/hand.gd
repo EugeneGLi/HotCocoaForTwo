@@ -50,6 +50,8 @@ func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("Grab"):
 		for area: Area2D in handHitBox.get_overlapping_areas():
 			#if grabbable
+			if area.is_in_group("BlocksInteraction"):
+				return
 			if area.is_in_group("Grabbable"):
 				#grab
 				grabbedItem = area
@@ -58,6 +60,7 @@ func _input(event: InputEvent) -> void:
 				Sfx.play("click")
 				#currently only grab one
 				break;
+
 	if Input.is_action_just_released("Grab"):
 		hand.texture = handSprites["OpenHand"]
 		hand.rotation = 0

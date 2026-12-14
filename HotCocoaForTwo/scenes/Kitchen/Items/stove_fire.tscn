@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dkb2o32pmrpek"]
 
-[ext_resource type="Shader" uid="uid://cde7x3h8ahqg7" path="res://scenes/Testing Scenes/fire.gdshader" id="1_rxq1u"]
+[ext_resource type="Shader" uid="uid://cde7x3h8ahqg7" path="res://shaders/fire.gdshader" id="1_rxq1u"]
 
 [sub_resource type="Gradient" id="Gradient_he6k1"]
 

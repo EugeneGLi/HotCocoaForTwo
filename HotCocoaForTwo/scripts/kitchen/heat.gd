@@ -29,7 +29,7 @@ func change_fire(on_off : bool) :
 		flame_on = false
 	if fire_radius > 0.1 and not flame_on:
 		flame_on = true
-		Sfx.play("stove_alight")
+		Sfx.play("stove_alight", 10.0, true, fire)
 	fire_mat.set_shader_parameter("fire_radius", fire_radius)
 
 func handle_grabbed(_delta: float) -> void:
@@ -52,7 +52,7 @@ func handle_grabbed(_delta: float) -> void:
 	if(not is_equal_approx(0,angle)):
 		rotate(angle)
 		if fmod(rotation,(PI) / 8) <= 0.05:
-			Sfx.play("stove_click", 0.0, true)
+			Sfx.play("stove_click", 0.0, true, self)
 		temp_change.emit(_temperature)
 		change_fire(is_zero_approx(roundf(rotation)))
 

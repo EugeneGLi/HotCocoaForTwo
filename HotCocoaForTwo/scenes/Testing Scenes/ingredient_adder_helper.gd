@@ -1,5 +1,5 @@
 extends Node2D
-
+#on button click, adds the given Ingredient into the scene
 @export var scene : PackedScene
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
