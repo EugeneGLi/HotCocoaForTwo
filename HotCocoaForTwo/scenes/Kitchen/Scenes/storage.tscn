@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_cslhh"]
 [ext_resource type="Shader" uid="uid://2mphbtjpnii1" path="res://shaders/outline.gdshader" id="2_1g6qo"]
 [ext_resource type="PackedScene" uid="uid://dc67gkvy6j36c" path="res://scenes/Kitchen/Ingredients/milk.tscn" id="2_m1b8a"]
+[ext_resource type="PackedScene" uid="uid://6adk851omohi" path="res://scenes/sticky_note.tscn" id="6_1g6qo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nvicj"]
 size = Vector2(487, 950)
@@ -82,3 +83,6 @@ one_way_collision = true
 
 [node name="Milk" parent="." unique_id=993039001 instance=ExtResource("2_m1b8a")]
 position = Vector2(424, 151)
+
+[node name="StickyNote" parent="." unique_id=732052893 instance=ExtResource("6_1g6qo")]
+position = Vector2(817, 140)
