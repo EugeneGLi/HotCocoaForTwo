@@ -9,6 +9,7 @@ var right_limit : float
 @export var open_door_handle : AtlasTexture
 var close_door_handle : Texture2D
 var position_x : float
+var ordering_of_children : Array
 signal toggle_door(state: bool)
 var is_open := false
 func _ready() -> void:
@@ -16,6 +17,7 @@ func _ready() -> void:
 	toggle_door.emit(is_open)
 	left_limit = sprite.position.x
 	position_x = sprite.position.x
+	ordering_of_children = get_children()
 func _on_main_thingy_grab_item(info: bool, hand: Area2D) -> void:
 	if area2d != hand:
 		return
@@ -57,6 +59,8 @@ func _on_toggle_door(state: bool) -> void:
 	door_close.visible = !state
 	door_open.visible = state
 	if state:
+		move_child(sprite,1)
 		sprite.texture = open_door_handle  
-	else: 
+	else:
+		move_child(sprite,4)
 		sprite.texture = close_door_handle

@@ -8,12 +8,20 @@
 [ext_resource type="Texture2D" uid="uid://frp1r5bts2if" path="res://assets/Kitchen/Fridge/FridgeInside.png" id="5_6wty1"]
 [ext_resource type="PackedScene" uid="uid://6adk851omohi" path="res://scenes/sticky_note.tscn" id="6_1g6qo"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_nvicj"]
+atlas = ExtResource("5_6wty1")
+region = Rect2(48.60254, 161.38846, 640.51196, 1038.6116)
+
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_6wty1"]
 load_path = "res://.godot/imported/FridgeDoorFront.png-2b960e89dc0e5792d8848e988f7ab27b.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xyp7v"]
 atlas = SubResource("CompressedTexture2D_6wty1")
 region = Rect2(1277.168, 210, 108, 990)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e1qvk"]
+atlas = ExtResource("3_1g6qo")
+region = Rect2(851.46594, 208.12466, 522.67944, 991.87537)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6wty1"]
 shader = ExtResource("2_1g6qo")
@@ -34,10 +42,6 @@ size = Vector2(54.000015, 424)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e56nt"]
 size = Vector2(62.000015, 240)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_e1qvk"]
-atlas = ExtResource("3_1g6qo")
-region = Rect2(851.46594, 208.12466, 522.67944, 991.87537)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_ynyxh"]
 atlas = ExtResource("3_1g6qo")
 region = Rect2(124.7796, 205.09663, 561.2448, 994.9034)
@@ -48,11 +52,19 @@ size = Vector2(487, 950)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e1qvk"]
 size = Vector2(435, 67)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_nvicj"]
-atlas = ExtResource("5_6wty1")
-region = Rect2(48.60254, 161.38846, 640.51196, 1038.6116)
-
 [node name="Storage" type="Node2D" unique_id=400335328]
+
+[node name="scene" type="Sprite2D" parent="." unique_id=2037278696]
+z_index = -2
+position = Vector2(592, 358)
+texture = ExtResource("4_1g6qo")
+metadata/_edit_lock_ = true
+
+[node name="Inside" type="Sprite2D" parent="." unique_id=1093719897]
+z_index = -1
+position = Vector2(297, 442)
+texture = SubResource("AtlasTexture_nvicj")
+metadata/_edit_lock_ = true
 
 [node name="FridgeDoor" type="Node2D" parent="." unique_id=1452883946 node_paths=PackedStringArray("collision_shape", "door_close", "door_open", "right__limit", "area2d", "sprite")]
 position = Vector2(-84, 0)
@@ -66,8 +78,13 @@ area2d = NodePath("DoorHandle/GrabbableHandleArea")
 sprite = NodePath("DoorHandle")
 rigidbody_enabled = false
 
+[node name="Door_open" type="Sprite2D" parent="FridgeDoor" unique_id=611385285]
+z_index = -1
+position = Vector2(916, 461)
+texture = SubResource("AtlasTexture_e1qvk")
+metadata/_edit_lock_ = true
+
 [node name="DoorHandle" type="Sprite2D" parent="FridgeDoor" unique_id=997671111]
-z_index = 2
 material = SubResource("ShaderMaterial_6wty1")
 position = Vector2(321, 462)
 texture = SubResource("AtlasTexture_1g6qo")
@@ -86,14 +103,15 @@ position = Vector2(9, -305)
 shape = SubResource("RectangleShape2D_e56nt")
 metadata/_edit_lock_ = true
 
-[node name="Door_open" type="Sprite2D" parent="FridgeDoor" unique_id=611385285]
-visible = false
-position = Vector2(916, 461)
-texture = SubResource("AtlasTexture_e1qvk")
-metadata/_edit_lock_ = true
+[node name="StoredIngredients" type="Node2D" parent="FridgeDoor" unique_id=1410612421]
+position = Vector2(84, 0)
+
+[node name="Milk" parent="FridgeDoor/StoredIngredients" unique_id=993039001 instance=ExtResource("2_m1b8a")]
+position = Vector2(424, 151)
 
 [node name="Door_closed" type="Sprite2D" parent="FridgeDoor" unique_id=1410743787]
-z_index = 1
+visible = false
+y_sort_enabled = true
 position = Vector2(423, 468)
 texture = SubResource("AtlasTexture_ynyxh")
 metadata/_edit_lock_ = true
@@ -133,21 +151,6 @@ one_way_collision = true
 position = Vector2(402, 842)
 shape = SubResource("RectangleShape2D_e1qvk")
 one_way_collision = true
-
-[node name="Inside" type="Sprite2D" parent="FridgeDoor" unique_id=1093719897]
-z_index = -1
-position = Vector2(381, 442)
-texture = SubResource("AtlasTexture_nvicj")
-metadata/_edit_lock_ = true
-
-[node name="scene" type="Sprite2D" parent="." unique_id=2037278696]
-z_index = -2
-position = Vector2(592, 358)
-texture = ExtResource("4_1g6qo")
-metadata/_edit_lock_ = true
-
-[node name="Milk" parent="." unique_id=993039001 instance=ExtResource("2_m1b8a")]
-position = Vector2(424, 151)
 
 [connection signal="toggle_door" from="FridgeDoor" to="FridgeDoor" method="_on_toggle_door"]
 [connection signal="toggle_door" from="FridgeDoor" to="FridgeDoor/Door_closed/StickyNote" method="_on_fridge_door_toggle_door"]
