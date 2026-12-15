@@ -95,12 +95,11 @@ func add_ingredient(ingredient: Ingredient) -> bool:
 	ingredient_added.emit(ingredient.type, content_types.size())
 	self.mass += ingredient.mass
 	portion_filled += ingredient.mass
-	
 	print("Pot now contains: ", get_contents_as_text())
 	if is_full():
-		#%grabbable_collision.set_deferred("disabled", false)
 		print("this pot is full now!")
 		pot_full.emit()
+		bump_leftovers.call_deferred() # bump out anything still waiting
 	return true
 
 ##Used to check if the pot is full
@@ -175,6 +174,7 @@ func updated_look() -> void:
 		resulting_color = current_liquid_color.lerp(incoming_liquid_color, 0.5)
 	var updated_transition :=  inverse_lerp(0.0, max_ingredients, content_types.size())
 	tween_liquid(resulting_color, updated_transition)
+
 ## this function handles grabbin!
 func _on_main_thingy_grab_item(info: bool, node: Area2D) -> void:
 	if node != %WhenGrabbable:
@@ -185,6 +185,7 @@ func _on_main_thingy_grab_item(info: bool, node: Area2D) -> void:
 	else:
 		self.gravity_scale = current_grav
 	isGrabbed = info
+
 func _set_outline(state: bool):
 	if(pot_sprites.is_empty()):
 		return
@@ -193,6 +194,7 @@ func _set_outline(state: bool):
 			continue;
 		var mat: ShaderMaterial = _sprite.material as ShaderMaterial
 		mat.set_shader_parameter("active", state)
+
 func _on_drop_area_entered(area: Area2D) -> void:
 	# Catch ingredients that fall into the pot
 	if not is_full():
@@ -211,7 +213,6 @@ func _on_drop_area_entered(area: Area2D) -> void:
 					return
 				if not chocolate.is_chopped:
 					return
-			
 			##liquids don't need to be melted, they already are!
 			if(ingredient is Liquid):
 				add_ingredient(ingredient)
@@ -233,6 +234,27 @@ func _on_drop_area_entered(area: Area2D) -> void:
 		if extra.isGrabbed:
 			if not extra.ingredient_released.is_connected(_queue_item_to_be_put_in_pot):
 				extra.ingredient_released.connect(_queue_item_to_be_put_in_pot)
+		else:
+			bump_out(extra)
+
+##Knocks an ingredient out of the pot
+func bump_out(ingredient: Ingredient) -> void:
+	if ingredient.is_used or ingredient.isGrabbed:
+		return
+	var body := ingredient.rigidBody
+	var side := signf(ingredient.global_position.x - global_position.x) # calculate which side the item bumps to
+	if side == 0.0:
+		side = 1.0
+	body.sleeping = false
+	body.linear_velocity = Vector2(side * 450.0, -500.0)
+
+##Bumps out every ingredient that was still waiting to melt when the pot filled up
+func bump_leftovers() -> void:
+	for waiting: Array in items_in_pot.values():
+		for item: Ingredient in waiting.duplicate():
+			bump_out(item)
+	items_in_pot.clear()
+
 func _on_drop_area_exited(body: Area2D) -> void:
 	if body.is_in_group("Grabbable"):
 		var ingredient := find_ingredient(body)
@@ -301,8 +323,10 @@ func melt_items(ingredients_to_melt: Array):
 	var key : float
 	for item: Ingredient in ingredients_to_melt:
 		key = item.melting_point
-		add_ingredient(item)
-		item.use_up()
+		if add_ingredient(item):
+			item.use_up()
+		else:
+			bump_out(item) # the pot filled up so bump out ingredient
 	items_in_pot.erase(key)
 
 

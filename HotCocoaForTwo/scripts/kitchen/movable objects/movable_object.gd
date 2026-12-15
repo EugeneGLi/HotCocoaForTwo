@@ -32,12 +32,11 @@ func _ready() -> void:
 	current_grav = rigidBody.gravity_scale
 func handle_grabbed(_delta: float) -> void:
 	if isGrabbed:
-			var destination := get_local_mouse_position()
-			var current := rigidBody.position
-			var distance := destination - current
-			#print(str(destination) + " + " + str(current) + " = " + str(distance))
-			rigidBody.linear_velocity = (distance / _delta).limit_length(max_speed)
-			rigidBody.angular_velocity = move_toward(rigidBody.angular_velocity, 0.0, angular_damping * _delta * 10.0)
+		var destination := get_global_mouse_position()
+		var current := rigidBody.global_position
+		var distance := destination - current
+		rigidBody.linear_velocity = (distance / _delta).limit_length(max_speed)
+		rigidBody.angular_velocity = move_toward(rigidBody.angular_velocity, 0.0, angular_damping * _delta * 10.0)
 @abstract func _on_main_thingy_grab_item(info: bool, hand: Area2D) -> void
 
 # To add a new ingredient kind type a new name inside the { } below

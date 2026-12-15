@@ -1,10 +1,22 @@
 [gd_scene format=3 uid="uid://01vnhrvylufu"]
 
 [ext_resource type="Texture2D" uid="uid://dxc26hsoik4ev" path="res://assets/Backgrounds/SinkScene.png" id="1_wgivi"]
+[ext_resource type="Script" uid="uid://btgu2ehm2w5s7" path="res://scripts/kitchen/sink_zone.gd" id="2_q8lm7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lyljj"]
+size = Vector2(560, 298)
 
 [node name="sink area" type="Node2D" unique_id=1738999152]
 
 [node name="table" type="Sprite2D" parent="." unique_id=1138692711]
-z_index = -1
+z_index = -4
 position = Vector2(616, 210)
 texture = ExtResource("1_wgivi")
+
+[node name="SinkZone" type="Area2D" parent="." unique_id=79121713]
+script = ExtResource("2_q8lm7")
+
+[node name="ZoneShape" type="CollisionShape2D" parent="SinkZone" unique_id=555249354]
+visible = false
+position = Vector2(596, 614)
+shape = SubResource("RectangleShape2D_lyljj")

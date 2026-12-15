@@ -1,10 +1,14 @@
 [gd_scene format=3 uid="uid://bmwdqam8gh4nh"]
 
 [ext_resource type="Texture2D" uid="uid://11gt8mksok0w" path="res://assets/Backgrounds/FridgeScene.png" id="1_2hab0"]
+[ext_resource type="PackedScene" uid="uid://6adk851omohi" path="res://scenes/sticky_note.tscn" id="2_m1b8a"]
 
 [node name="Storage" type="Node2D" unique_id=400335328]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2037278696]
-z_index = -1
+z_index = -4
 position = Vector2(592, 358)
 texture = ExtResource("1_2hab0")
+
+[node name="StickyNote" parent="." unique_id=1068343142 instance=ExtResource("2_m1b8a")]
+position = Vector2(812, 158)

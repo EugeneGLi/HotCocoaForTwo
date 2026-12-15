@@ -15,6 +15,8 @@ const SOUNDS: Dictionary = {
 	"click": preload(FILE + "Mouse Click.wav"),
 	"page": preload(FILE + "Page Turn.wav"),
 	"stove_alight": preload(FILE + "lighting_stove_aflame.wav"),
+	"sink_pour": preload(FILE + "Water Pouring Down Sink.wav"),
+	"winning": preload(FILE + "Winning Fanfare.wav"),
 
 }
 

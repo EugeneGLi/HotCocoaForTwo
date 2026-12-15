@@ -4,8 +4,20 @@ signal cup_filled()
 
 var has_drink := false
 var drink_name := ""
-@onready var drink_fill: ColorRect = $DrinkFill
+@onready var drink_layers: Node2D = $DrinkLayers # the drink sprites
 @onready var drink_label: Label = $DrinkLabel
+
+##Which sprites each drink shows
+const DRINK_LAYERS: Dictionary = {
+	"Traditional Hot Chocolate": ["CupCocoa", "CupMarshmallows"],
+	"Hot Chocolate": ["CupCocoa"],
+	"Chocolate Chocolate": ["CupCocoa"],
+	"Marshmallow Soup": ["CupMarshmallows"],
+	"Hot Milk": ["CupCocoa"], # no milk picture yet
+	"Mystery Brew": ["CupCocoa"], # no mystery picture yet
+}
+##Sprites that show for every drink
+const ALWAYS_SHOWN: Array = ["CupBack", "CupFront"]
 
 func handle_grabbed(delta: float) -> void:
 	# Follow the mouse while the player holds the cup
@@ -26,22 +38,31 @@ func _on_body_entered(body: Node) -> void:
 func pour_from(pot: Pot) -> void:
 	# Ask the pot what drink it made and what color it is
 	drink_name = pot.get_drink()
-	drink_fill.color = pot.get_liquid_color()
-	drink_fill.visible = true
+	show_drink(drink_name)
 	drink_label.text = drink_name
 	has_drink = true
-	%grabbable_collision.set_deferred("disabled", false) # can grab a filled cup
 	pot.empty_pot() # the pot is empty after pouring
 	print("You made: ", drink_name)
 	cup_filled.emit()
+
+##Show only the sprites this drink needs
+func show_drink(drink: String) -> void:
+	var wanted: Array = DRINK_LAYERS.get(drink, ["CupCocoa"]) # unknown drink = cocoa
+	for layer in drink_layers.get_children():
+		layer.visible = wanted.has(layer.name) or ALWAYS_SHOWN.has(layer.name)
+	drink_layers.visible = true
+	set_drink_alpha(1.0)
+
+##0 = invisible drink, 1 = full drink. The sink uses this to fade it out
+func set_drink_alpha(alpha: float) -> void:
+	drink_layers.modulate.a = alpha
 
 ##Empty the cup
 func clear_cup() -> void:
 	has_drink = false
 	drink_name = ""
-	drink_fill.visible = false
+	drink_layers.visible = false
 	drink_label.text = ""
-	%grabbable_collision.set_deferred("disabled", true) # can't grab an empty cup
 
 ##Called by the hand when the player grabs or lets go of the cup
 func _on_main_thingy_grab_item(info: bool, _node: Area2D) -> void:
