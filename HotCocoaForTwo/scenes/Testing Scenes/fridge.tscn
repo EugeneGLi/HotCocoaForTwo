@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cvbuhut8i5bn"]
+
+[ext_resource type="PackedScene" uid="uid://cvacwf6q2s7nr" path="res://scenes/hand.tscn" id="1_hx4xv"]
+[ext_resource type="PackedScene" uid="uid://bmwdqam8gh4nh" path="res://scenes/Kitchen/Scenes/storage.tscn" id="2_jf3r8"]
+
+[node name="Node2D" type="Node2D" unique_id=2000184628]
+
+[node name="Hand" parent="." unique_id=872173790 instance=ExtResource("1_hx4xv")]
+
+[node name="Storage" parent="." unique_id=400335328 instance=ExtResource("2_jf3r8")]
+position = Vector2(67, 121)

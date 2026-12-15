@@ -2,11 +2,20 @@ extends MovableObject
 
 var left_limit : float
 var right_limit : float
-var door_handle : Sprite2D
+@export var collision_shape : CollisionShape2D
+@export var door_close : Sprite2D
+@export var door_open : Sprite2D
+@export var right__limit : Node2D
+@export var open_door_handle : AtlasTexture
+var close_door_handle : Texture2D
+var position_x : float
+signal toggle_door(state: bool)
+var is_open := false
 func _ready() -> void:
-	door_handle = $DoorHandle
-	left_limit = door_handle.position.x
-	right_limit = $RightLimit.position.x
+	close_door_handle = sprite.texture
+	toggle_door.emit(is_open)
+	left_limit = sprite.position.x
+	position_x = sprite.position.x
 func _on_main_thingy_grab_item(info: bool, hand: Area2D) -> void:
 	if area2d != hand:
 		return
@@ -15,9 +24,39 @@ func _on_main_thingy_grab_item(info: bool, hand: Area2D) -> void:
 @warning_ignore("unused_parameter")
 func _physics_process(delta: float) -> void:
 	if isGrabbed:
-		$DoorHandle.position.x = get_local_mouse_position().x 
-		
-		if($DoorHandle.position.x < left_limit):
-			$DoorHandle.position.x = left_limit
-		elif $DoorHandle.position.x > right_limit:
-			$DoorHandle.position.x = right_limit
+		position_x = get_local_mouse_position().x 
+		right_limit = right__limit.position.x
+		sprite.position.x = position_x
+		var switchpoint = (right_limit + left_limit) / 2
+		switchpoint += -100 if is_open else 100
+		if(position_x < switchpoint):
+			case_left()
+		elif position_x > switchpoint:
+			case_right()
+		else:
+			var velocity = Input.get_last_mouse_velocity()
+			if velocity.x > 0: #positive ->
+				case_right()
+			elif velocity.x < 0: # <- negative
+				case_left()
+
+func case_left() -> void:
+	if is_open:
+		toggle_door.emit(false)
+	is_open = false
+	sprite.position.x = left_limit
+func case_right() -> void:
+	if not is_open:
+		toggle_door.emit(true)
+	is_open = true
+	sprite.position.x = right_limit
+
+
+func _on_toggle_door(state: bool) -> void:
+	collision_shape.disabled = state
+	door_close.visible = !state
+	door_open.visible = state
+	if state:
+		sprite.texture = open_door_handle  
+	else: 
+		sprite.texture = close_door_handle

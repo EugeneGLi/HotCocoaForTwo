@@ -50,18 +50,23 @@ func _input(event: InputEvent) -> void:
 		#check for collisions
 		hand.texture = handSprites["ClosedHand"]
 	if Input.is_action_just_pressed("Grab"):
+		var current_priority : int = -1
+		var toGrab : Area2D = null
 		for area: Area2D in handHitBox.get_overlapping_areas():
 			#if grabbable
-			if area.is_in_group("BlocksInteraction"):
-				return
-			if area.is_in_group("Grabbable"):
+			if area.is_in_group("BlocksInteraction") and area.priority > current_priority:
+				current_priority = area.priority
+				toGrab = null
+				continue
+			if area.is_in_group("Grabbable") and area.priority > current_priority:
 				#grab
-				grabbedItem = area
-				grabbable_dictionary.get(area)._on_main_thingy_grab_item(true, area)
-				grab_item.emit(true, area)
+				toGrab = area
+				continue
+		if toGrab != null:
+				grabbedItem = toGrab
+				grabbable_dictionary.get(toGrab)._on_main_thingy_grab_item(true, toGrab)
+				grab_item.emit(true, toGrab)
 				Sfx.play("click")
-				#currently only grab one
-				break;
 
 	if Input.is_action_just_released("Grab"):
 		hand.texture = handSprites["OpenHand"]

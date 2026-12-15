@@ -1,88 +1,153 @@
 [gd_scene format=3 uid="uid://bmwdqam8gh4nh"]
 
-[ext_resource type="Texture2D" uid="uid://11gt8mksok0w" path="res://assets/Backgrounds/FridgeScene.png" id="1_2hab0"]
 [ext_resource type="Script" uid="uid://cm4j3a52g73ip" path="res://scripts/kitchen/Fridge/fridge_door.gd" id="1_2mwsl"]
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_cslhh"]
 [ext_resource type="Shader" uid="uid://2mphbtjpnii1" path="res://shaders/outline.gdshader" id="2_1g6qo"]
 [ext_resource type="PackedScene" uid="uid://dc67gkvy6j36c" path="res://scenes/Kitchen/Ingredients/milk.tscn" id="2_m1b8a"]
+[ext_resource type="Texture2D" uid="uid://c87ckfnvqd82s" path="res://assets/Kitchen/Fridge/FridgeDoorFront.png" id="3_1g6qo"]
+[ext_resource type="Texture2D" uid="uid://dqm7687hvfp5p" path="res://assets/Backgrounds/KitchenSceneNoFridge.png" id="4_1g6qo"]
+[ext_resource type="Texture2D" uid="uid://frp1r5bts2if" path="res://assets/Kitchen/Fridge/FridgeInside.png" id="5_6wty1"]
 [ext_resource type="PackedScene" uid="uid://6adk851omohi" path="res://scenes/sticky_note.tscn" id="6_1g6qo"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_nvicj"]
-size = Vector2(487, 950)
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_6wty1"]
+load_path = "res://.godot/imported/FridgeDoorFront.png-2b960e89dc0e5792d8848e988f7ab27b.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xyp7v"]
+atlas = SubResource("CompressedTexture2D_6wty1")
+region = Rect2(1277.168, 210, 108, 990)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6wty1"]
 shader = ExtResource("2_1g6qo")
 shader_parameter/color = Color(1, 1, 1, 1)
-shader_parameter/width = 4.0
+shader_parameter/width = 10.0
 shader_parameter/pattern = 0
-shader_parameter/inside = false
+shader_parameter/inside = true
 shader_parameter/add_margins = true
 shader_parameter/active = false
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e1qvk"]
-radius = 63.146637
-height = 140.71524
+[sub_resource type="AtlasTexture" id="AtlasTexture_1g6qo"]
+atlas = ExtResource("3_1g6qo")
+region = Rect2(705.91, 210, 108, 990)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6wty1"]
+size = Vector2(54.000015, 424)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e56nt"]
+size = Vector2(62.000015, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e1qvk"]
+atlas = ExtResource("3_1g6qo")
+region = Rect2(851.46594, 208.12466, 522.67944, 991.87537)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ynyxh"]
+atlas = ExtResource("3_1g6qo")
+region = Rect2(124.7796, 205.09663, 561.2448, 994.9034)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nvicj"]
+size = Vector2(487, 950)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e1qvk"]
 size = Vector2(435, 67)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_nvicj"]
+atlas = ExtResource("5_6wty1")
+region = Rect2(48.60254, 161.38846, 640.51196, 1038.6116)
+
 [node name="Storage" type="Node2D" unique_id=400335328]
 
-[node name="FridgeDoor" type="Node2D" parent="." unique_id=1452883946 node_paths=PackedStringArray("area2d", "sprite")]
+[node name="FridgeDoor" type="Node2D" parent="." unique_id=1452883946 node_paths=PackedStringArray("collision_shape", "door_close", "door_open", "right__limit", "area2d", "sprite")]
+position = Vector2(-84, 0)
 script = ExtResource("1_2mwsl")
+collision_shape = NodePath("DoorWay/CollisionShape2D")
+door_close = NodePath("Door_closed")
+door_open = NodePath("Door_open")
+right__limit = NodePath("RightLimit")
+open_door_handle = SubResource("AtlasTexture_xyp7v")
 area2d = NodePath("DoorHandle/GrabbableHandleArea")
 sprite = NodePath("DoorHandle")
 rigidbody_enabled = false
 
-[node name="Door" type="Sprite2D" parent="FridgeDoor" unique_id=1410743787]
-
-[node name="DoorWay" type="Area2D" parent="FridgeDoor/Door" unique_id=508838162 groups=["BlocksInteraction"]]
-position = Vector2(592, 358)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="FridgeDoor/Door/DoorWay" unique_id=458744875]
-position = Vector2(-216.5, 119)
-shape = SubResource("RectangleShape2D_nvicj")
-disabled = true
-
 [node name="DoorHandle" type="Sprite2D" parent="FridgeDoor" unique_id=997671111]
+z_index = 2
 material = SubResource("ShaderMaterial_6wty1")
-position = Vector2(160.00002, 339)
-scale = Vector2(0.5859375, 2.3593748)
-texture = ExtResource("1_cslhh")
+position = Vector2(321, 462)
+texture = SubResource("AtlasTexture_1g6qo")
 
 [node name="GrabbableHandleArea" type="Area2D" parent="FridgeDoor/DoorHandle" unique_id=1676492664 groups=["Grabbable"]]
+collision_priority = 2.0
+priority = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FridgeDoor/DoorHandle/GrabbableHandleArea" unique_id=1079466515]
-shape = SubResource("CapsuleShape2D_e1qvk")
-
-[node name="RightLimit" type="Node2D" parent="FridgeDoor" unique_id=1872783618]
-position = Vector2(1035, 342)
-
-[node name="scene" type="Sprite2D" parent="." unique_id=2037278696]
-z_index = -1
-position = Vector2(592, 358)
-texture = ExtResource("1_2hab0")
+position = Vector2(-4, 234)
+shape = SubResource("RectangleShape2D_6wty1")
 metadata/_edit_lock_ = true
 
-[node name="Platforms" type="StaticBody2D" parent="." unique_id=17026645]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="FridgeDoor/DoorHandle/GrabbableHandleArea" unique_id=1646182243]
+position = Vector2(9, -305)
+shape = SubResource("RectangleShape2D_e56nt")
+metadata/_edit_lock_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms" unique_id=1060022298]
+[node name="Door_open" type="Sprite2D" parent="FridgeDoor" unique_id=611385285]
+visible = false
+position = Vector2(916, 461)
+texture = SubResource("AtlasTexture_e1qvk")
+metadata/_edit_lock_ = true
+
+[node name="Door_closed" type="Sprite2D" parent="FridgeDoor" unique_id=1410743787]
+z_index = 1
+position = Vector2(423, 468)
+texture = SubResource("AtlasTexture_ynyxh")
+metadata/_edit_lock_ = true
+
+[node name="StickyNote" parent="FridgeDoor/Door_closed" unique_id=732052893 instance=ExtResource("6_1g6qo")]
+position = Vector2(144, 207)
+
+[node name="RightLimit" type="Node2D" parent="FridgeDoor" unique_id=1872783618]
+position = Vector2(1139, 318)
+
+[node name="HingePoint" type="Node2D" parent="FridgeDoor" unique_id=1676367133]
+position = Vector2(649, -47)
+
+[node name="DoorWay" type="Area2D" parent="FridgeDoor" unique_id=508838162 groups=["BlocksInteraction"]]
+input_pickable = false
+priority = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FridgeDoor/DoorWay" unique_id=458744875]
+position = Vector2(396, 449)
+shape = SubResource("RectangleShape2D_nvicj")
+metadata/_edit_lock_ = true
+
+[node name="Platforms" type="StaticBody2D" parent="FridgeDoor" unique_id=17026645]
+position = Vector2(-2, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FridgeDoor/Platforms" unique_id=1060022298]
 position = Vector2(395.5, 352.5)
 shape = SubResource("RectangleShape2D_e1qvk")
 one_way_collision = true
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Platforms" unique_id=1235820995]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="FridgeDoor/Platforms" unique_id=1235820995]
 position = Vector2(396, 628)
 shape = SubResource("RectangleShape2D_e1qvk")
 one_way_collision = true
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="Platforms" unique_id=142514684]
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="FridgeDoor/Platforms" unique_id=142514684]
 position = Vector2(402, 842)
 shape = SubResource("RectangleShape2D_e1qvk")
 one_way_collision = true
 
+[node name="Inside" type="Sprite2D" parent="FridgeDoor" unique_id=1093719897]
+z_index = -1
+position = Vector2(381, 442)
+texture = SubResource("AtlasTexture_nvicj")
+metadata/_edit_lock_ = true
+
+[node name="scene" type="Sprite2D" parent="." unique_id=2037278696]
+z_index = -2
+position = Vector2(592, 358)
+texture = ExtResource("4_1g6qo")
+metadata/_edit_lock_ = true
+
 [node name="Milk" parent="." unique_id=993039001 instance=ExtResource("2_m1b8a")]
 position = Vector2(424, 151)
 
-[node name="StickyNote" parent="." unique_id=732052893 instance=ExtResource("6_1g6qo")]
-position = Vector2(817, 140)
+[connection signal="toggle_door" from="FridgeDoor" to="FridgeDoor" method="_on_toggle_door"]
+[connection signal="toggle_door" from="FridgeDoor" to="FridgeDoor/Door_closed/StickyNote" method="_on_fridge_door_toggle_door"]

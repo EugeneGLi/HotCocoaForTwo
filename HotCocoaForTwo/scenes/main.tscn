@@ -23,7 +23,7 @@
 distance = -1024.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2f3dj"]
-size = Vector2(4773.5, 191)
+size = Vector2(5103, 191)
 
 [node name="Main" type="Node2D" unique_id=554834825]
 script = ExtResource("1_muem4")
@@ -146,10 +146,9 @@ collision_mask = 1073741825
 shape = SubResource("WorldBoundaryShape2D_e1qvk")
 
 [node name="CounterTopStaticBody" type="StaticBody2D" parent="." unique_id=1698275021]
-visible = false
 
 [node name="table collision" type="CollisionShape2D" parent="CounterTopStaticBody" unique_id=1169874473]
-position = Vector2(699.25, 333)
+position = Vector2(534.5, 333)
 shape = SubResource("RectangleShape2D_2f3dj")
 
 [node name="Background" type="Parallax2D" parent="." unique_id=2069946304]

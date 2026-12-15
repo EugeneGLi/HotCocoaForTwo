@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Sfx="*uid://ca3g0f8optdqi"
+Music="*uid://d25cpws5tqbia"
 
 [display]
 
