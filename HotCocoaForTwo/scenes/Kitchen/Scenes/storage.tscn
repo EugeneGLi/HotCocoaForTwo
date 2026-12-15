@@ -86,3 +86,14 @@ position = Vector2(424, 151)
 
 [node name="Hand" parent="." unique_id=872173790 instance=ExtResource("3_bl4ve")]
 metadata/_edit_lock_ = true
+[ext_resource type="PackedScene" uid="uid://6adk851omohi" path="res://scenes/sticky_note.tscn" id="2_m1b8a"]
+
+[node name="Storage" type="Node2D" unique_id=400335328]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2037278696]
+z_index = -4
+position = Vector2(592, 358)
+texture = ExtResource("1_2hab0")
+
+[node name="StickyNote" parent="." unique_id=1068343142 instance=ExtResource("2_m1b8a")]
+position = Vector2(812, 158)

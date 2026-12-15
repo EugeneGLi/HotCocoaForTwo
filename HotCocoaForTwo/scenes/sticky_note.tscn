@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://6adk851omohi"]
+
+[ext_resource type="Texture2D" uid="uid://b7knt8qk8y6sl" path="res://assets/Kitchen/temp assets/cartoon sticky note.png" id="1_0rqsl"]
+[ext_resource type="Script" uid="uid://7gq5nbhntj67" path="res://scripts/kitchen/sticky_note.gd" id="1_xkgb4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lyljj"]
+size = Vector2(268.57147, 248.57147)
+
+[node name="StickyNote" type="Area2D" unique_id=732052893]
+script = ExtResource("1_xkgb4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=577958673]
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("1_0rqsl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=695896024]
+position = Vector2(-1.0000055, -0.50000286)
+scale = Vector2(0.34999987, 0.34999987)
+shape = SubResource("RectangleShape2D_lyljj")

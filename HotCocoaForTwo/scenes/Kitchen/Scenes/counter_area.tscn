@@ -4,13 +4,13 @@
 [ext_resource type="Script" uid="uid://3yktok8kna1q" path="res://scripts/kitchen/countertop.gd" id="1_poeqn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iwjun"]
-size = Vector2(400, 200)
+size = Vector2(500, 200)
 
 [node name="CounterArea" type="Node2D" unique_id=43231408]
 
 [node name="table" type="Sprite2D" parent="." unique_id=279699644]
-z_index = -1
-position = Vector2(601, 311)
+z_index = -4
+position = Vector2(601, 299)
 texture = ExtResource("1_jn8fr")
 
 [node name="countertop" type="Area2D" parent="." unique_id=180166592]

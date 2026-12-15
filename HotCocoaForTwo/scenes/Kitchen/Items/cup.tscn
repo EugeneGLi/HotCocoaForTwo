@@ -3,8 +3,14 @@
 [ext_resource type="Script" uid="uid://bglfqgypxu2dw" path="res://scripts/kitchen/movable objects/items/cup.gd" id="1_c274o"]
 [ext_resource type="Texture2D" uid="uid://cwg1ommox7t2u" path="res://assets/Kitchen/Cup/CupEmpty.png" id="2_c274o"]
 [ext_resource type="Shader" uid="uid://2mphbtjpnii1" path="res://shaders/outline.gdshader" id="2_nssmq"]
+[ext_resource type="Texture2D" uid="uid://dj5fd7761ynh3" path="res://assets/Kitchen/Cup/CupBack.png" id="4_jqpdv"]
+[ext_resource type="Texture2D" uid="uid://copmqrrtcu14s" path="res://assets/Kitchen/Cup/CupCocoa.png" id="5_5ucoe"]
+[ext_resource type="Texture2D" uid="uid://dcnsq7ev5xrik" path="res://assets/Kitchen/Cup/CupMarshmallows.png" id="6_o4pcq"]
+[ext_resource type="Texture2D" uid="uid://co2o7fwlyyf0u" path="res://assets/Kitchen/Cup/CupFront.png" id="7_ltxuc"]
+[ext_resource type="Texture2D" uid="uid://dq4qxcurbjbwu" path="res://assets/Kitchen/Cup/CupFull.PNG" id="8_876jc"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_210ik"]
+resource_local_to_scene = true
 shader = ExtResource("2_nssmq")
 shader_parameter/color = Color(1, 1, 1, 1)
 shader_parameter/width = 5.0000002375
@@ -39,17 +45,30 @@ visible = false
 position = Vector2(-7, 12.000001)
 shape = SubResource("RectangleShape2D_c274o")
 
-[node name="DrinkFill" type="ColorRect" parent="." unique_id=1377516415]
+[node name="DrinkLayers" type="Node2D" parent="." unique_id=1970430905]
 visible = false
-offset_left = -42.0
-offset_top = -40.0
-offset_right = 14.0
-offset_bottom = -26.0
+texture_filter = 3
+scale = Vector2(0.774, 0.774)
+
+[node name="CupBack" type="Sprite2D" parent="DrinkLayers" unique_id=925929952]
+texture = ExtResource("4_jqpdv")
+
+[node name="CupCocoa" type="Sprite2D" parent="DrinkLayers" unique_id=1580058203]
+texture = ExtResource("5_5ucoe")
+
+[node name="CupMarshmallows" type="Sprite2D" parent="DrinkLayers" unique_id=391441950]
+texture = ExtResource("6_o4pcq")
+
+[node name="CupFront" type="Sprite2D" parent="DrinkLayers" unique_id=1005794245]
+texture = ExtResource("7_ltxuc")
+
+[node name="CupFull" type="Sprite2D" parent="DrinkLayers" unique_id=1097053535]
+texture = ExtResource("8_876jc")
 
 [node name="DrinkLabel" type="Label" parent="." unique_id=1002227798]
-offset_left = -110.0
+offset_left = -125.0
 offset_top = -105.0
-offset_right = 110.0
+offset_right = 95.0
 offset_bottom = -75.0
 horizontal_alignment = 1
 
@@ -61,6 +80,5 @@ visible = false
 unique_name_in_owner = true
 position = Vector2(-7, 12)
 shape = SubResource("RectangleShape2D_nssmq")
-disabled = true
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -36,6 +36,8 @@ position = Vector2(39, 0)
 shape = SubResource("RectangleShape2D_58oq8")
 
 [node name="Camera2D" type="Camera2D" parent="RigidBody2D" unique_id=405540575]
+limit_left = -2891
+limit_right = 3109
 
 [node name="AudioListener2D" type="AudioListener2D" parent="RigidBody2D" unique_id=897365748]
 current = true
