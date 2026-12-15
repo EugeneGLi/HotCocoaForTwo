@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://cai0m5xuone5r"]
 
-[ext_resource type="Texture2D" uid="uid://dh31461mqgyxn" path="res://assets/Kitchen/temp assets/choclate.png" id="1_rcex7"]
 [ext_resource type="Script" uid="uid://b1nw3g8frec8o" path="res://scripts/kitchen/movable objects/ingredients/ingredient.gd" id="1_ssx0k"]
 [ext_resource type="PackedScene" uid="uid://clgm0opwuomqn" path="res://scenes/Kitchen/grabbable.tscn" id="2_de0p5"]
 
@@ -67,7 +66,7 @@ void fragment() {
 	}
 }"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_o1y5p"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oyoeo"]
 resource_local_to_scene = true
 shader = SubResource("Shader_tylr0")
 shader_parameter/color = Color(1, 1, 1, 1)
@@ -83,12 +82,12 @@ size = Vector2(121.3591, 176.7355)
 [sub_resource type="CircleShape2D" id="CircleShape2D_8iyfc"]
 radius = 59.486755
 
-[node name="Ingredient - base form" type="Node2D" unique_id=993039001 node_paths=PackedStringArray("grabbable_area", "rigidBody", "area2d", "sprite")]
+[node name="Ingredient - base form" type="Node2D" unique_id=993039001 node_paths=PackedStringArray("grabbable_area", "area2d", "sprite", "rigidBody")]
 script = ExtResource("1_ssx0k")
 grabbable_area = NodePath("GrabbableTemplate/GrabbableArea")
-rigidBody = NodePath("GrabbableTemplate")
 area2d = NodePath("GrabbableTemplate/GrabbableArea")
 sprite = NodePath("GrabbableTemplate/Sprite")
+rigidBody = NodePath("GrabbableTemplate")
 
 [node name="GrabbableTemplate" parent="." unique_id=1450439087 instance=ExtResource("2_de0p5")]
 unique_name_in_owner = true
@@ -96,9 +95,8 @@ collision_layer = 7
 mass = 0.5
 
 [node name="Sprite" parent="GrabbableTemplate" index="0" unique_id=2049580082]
-material = SubResource("ShaderMaterial_o1y5p")
+material = SubResource("ShaderMaterial_oyoeo")
 scale = Vector2(2, 2)
-texture = ExtResource("1_rcex7")
 
 [node name="CollisionBox" parent="GrabbableTemplate" index="1" unique_id=1875963700]
 position = Vector2(0.18999426, -4.613084)
