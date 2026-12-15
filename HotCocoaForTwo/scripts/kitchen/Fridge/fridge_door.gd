@@ -16,7 +16,6 @@ func _physics_process(delta: float) -> void:
 	if isGrabbed:
 		$DoorHandle.position.x = get_local_mouse_position().x 
 		
-		print("%.2f, %.2f" % [$DoorHandle.position.x , left_limit])
 		if($DoorHandle.position.x < left_limit):
 			$DoorHandle.position.x = left_limit
 		elif $DoorHandle.position.x > right_limit:

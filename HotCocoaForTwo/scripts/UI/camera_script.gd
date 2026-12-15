@@ -7,14 +7,21 @@ extends Node2D
 @export var ignore_velocity: float = 10
 @export var movement_amount = 15;
 
-@export var bound_size: float = 1919.0
+@export var bound_size : float = 4200.0
+@export var left_bound : Node2D
+@export var right_bound : Node2D
 enum state {MOVING,STOP_LEFT, STOP_RIGHT}
 
 var offset: float
 var originY: float
 func _ready() -> void:
 	originY = rb.position.y
-	%bounds.shape.size.x = bound_size
+	if left_bound != null and right_bound != null:
+		%bounds.shape.size.x = abs(left_bound.global_position.x) + \
+		abs(right_bound.global_position.x)
+
+	else:
+		%bounds.shape.size.x = bound_size
 	rb.physics_material_override.friction = damping
 	var bounds : RectangleShape2D = %bounds.shape
 	offset = bounds.size.x / 2

@@ -25,23 +25,24 @@ distance = -1024.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2f3dj"]
 size = Vector2(4773.5, 191)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lyljj"]
-size = Vector2(200, 5000)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_iwjun"]
-size = Vector2(200, 5000)
-
 [node name="Main" type="Node2D" unique_id=554834825]
 script = ExtResource("1_muem4")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1117616058]
 
-[node name="Camera" parent="." unique_id=1961589255 instance=ExtResource("2_0wfyh")]
+[node name="Camera" parent="." unique_id=1961589255 node_paths=PackedStringArray("left_bound", "right_bound") instance=ExtResource("2_0wfyh")]
 unique_name_in_owner = true
 position = Vector2(109, -24)
 movement_amount = 30
-bound_size = 4200.0
+left_bound = NodePath("LeftWall")
+right_bound = NodePath("RightWall")
 metadata/_edit_lock_ = true
+
+[node name="LeftWall" type="Node2D" parent="Camera" unique_id=1634946094]
+position = Vector2(-2140, 24)
+
+[node name="RightWall" type="Node2D" parent="Camera" unique_id=1513690463]
+position = Vector2(2140, 24)
 
 [node name="Areas" type="Node" parent="." unique_id=139692590]
 
@@ -59,6 +60,9 @@ position = Vector2(-1728, -416)
 
 [node name="counter area" parent="Areas" unique_id=43231408 instance=ExtResource("7_jbj1t")]
 position = Vector2(1908, -399)
+
+[node name="table" parent="Areas/counter area" index="0" unique_id=279699644]
+metadata/_edit_lock_ = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1041201407]
 visible = false
@@ -156,18 +160,6 @@ metadata/_edit_use_anchors_ = true
 
 [node name="EndScreen" parent="." unique_id=21379022 instance=ExtResource("17_muem4")]
 visible = false
-
-[node name="LeftWall" type="StaticBody2D" parent="." unique_id=1852156284]
-position = Vector2(-2991, 0)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=111066566]
-shape = SubResource("RectangleShape2D_lyljj")
-
-[node name="RightWall" type="StaticBody2D" parent="." unique_id=324832644]
-position = Vector2(3209, 0)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=1881248408]
-shape = SubResource("RectangleShape2D_iwjun")
 
 [node name="NoteMenu" parent="." unique_id=1395920282 instance=ExtResource("18_dp3eg")]
 

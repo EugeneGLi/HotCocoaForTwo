@@ -9,4 +9,4 @@ func _on_area_body_entered(body: Node2D) -> void:
 	if body.has_method("reset_position"):
 		body.reset_position()
 	else:
-		push_error("%s fell off the map and does not have implementation to reset its position" % [body.name])
+		push_error("%s's %s fell off the map and does not have implementation to reset its position" % [body.get_parent(),body.name])
