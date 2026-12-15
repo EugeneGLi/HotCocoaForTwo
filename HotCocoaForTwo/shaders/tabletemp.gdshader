@@ -1,7 +1,5 @@
 shader_type canvas_item;
 
-uniform sampler2D tex:
-	repeat_enable;
 uniform float horizon = 0.3;
 
 void fragment() {
@@ -13,6 +11,6 @@ void fragment() {
 	warped.y = (uv.y) / z;
 	uv = warped;
 	
-	vec4 tex_to_vec = texture(tex, uv);
+	vec4 tex_to_vec = texture(TEXTURE, uv);
 	COLOR = tex_to_vec;
 }
