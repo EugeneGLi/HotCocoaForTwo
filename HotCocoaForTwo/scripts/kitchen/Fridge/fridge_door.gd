@@ -1,15 +1,20 @@
+class_name Fridge
 extends MovableObject
 
 var left_limit : float
 var right_limit : float
+##This is the shape that blocks interactions
 @export var collision_shape : CollisionShape2D
+##closed door sprite
 @export var door_close : Sprite2D
+##open door sprite
 @export var door_open : Sprite2D
 @export var right__limit : Node2D
 @export var open_door_handle : AtlasTexture
+@export var fridge_area : Area2D
 var close_door_handle : Texture2D
 var position_x : float
-var ordering_of_children : Array
+var stored_ingredients : Node2D
 signal toggle_door(state: bool)
 var is_open := false
 func _ready() -> void:
@@ -17,7 +22,7 @@ func _ready() -> void:
 	toggle_door.emit(is_open)
 	left_limit = sprite.position.x
 	position_x = sprite.position.x
-	ordering_of_children = get_children()
+	stored_ingredients = $StoredIngredients
 func _on_main_thingy_grab_item(info: bool, hand: Area2D) -> void:
 	if area2d != hand:
 		return
@@ -53,14 +58,17 @@ func case_right() -> void:
 	is_open = true
 	sprite.position.x = right_limit
 
-
+var items_in_fridge := []
 func _on_toggle_door(state: bool) -> void:
 	collision_shape.disabled = state
 	door_close.visible = !state
 	door_open.visible = state
 	if state:
 		move_child(sprite,1)
-		sprite.texture = open_door_handle  
+		sprite.texture = open_door_handle
 	else:
 		move_child(sprite,4)
 		sprite.texture = close_door_handle
+		print(collision_shape.disabled)
+		for area in fridge_area.get_overlapping_areas():
+			print(area)

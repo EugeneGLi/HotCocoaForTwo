@@ -52,6 +52,12 @@ size = Vector2(487, 950)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e1qvk"]
 size = Vector2(435, 67)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xyp7v"]
+size = Vector2(72, 993)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_icfai"]
+size = Vector2(558, 19)
+
 [node name="Storage" type="Node2D" unique_id=400335328]
 
 [node name="scene" type="Sprite2D" parent="." unique_id=2037278696]
@@ -66,7 +72,7 @@ position = Vector2(297, 442)
 texture = SubResource("AtlasTexture_nvicj")
 metadata/_edit_lock_ = true
 
-[node name="FridgeDoor" type="Node2D" parent="." unique_id=1452883946 node_paths=PackedStringArray("collision_shape", "door_close", "door_open", "right__limit", "area2d", "sprite")]
+[node name="FridgeDoor" type="Node2D" parent="." unique_id=1452883946 node_paths=PackedStringArray("collision_shape", "door_close", "door_open", "right__limit", "fridge_area", "area2d", "sprite")]
 position = Vector2(-84, 0)
 script = ExtResource("1_2mwsl")
 collision_shape = NodePath("DoorWay/CollisionShape2D")
@@ -74,6 +80,7 @@ door_close = NodePath("Door_closed")
 door_open = NodePath("Door_open")
 right__limit = NodePath("RightLimit")
 open_door_handle = SubResource("AtlasTexture_xyp7v")
+fridge_area = NodePath("DoorWay2ForMovableObjects")
 area2d = NodePath("DoorHandle/GrabbableHandleArea")
 sprite = NodePath("DoorHandle")
 rigidbody_enabled = false
@@ -91,6 +98,7 @@ texture = SubResource("AtlasTexture_1g6qo")
 
 [node name="GrabbableHandleArea" type="Area2D" parent="FridgeDoor/DoorHandle" unique_id=1676492664 groups=["Grabbable"]]
 collision_priority = 2.0
+monitoring = false
 priority = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FridgeDoor/DoorHandle/GrabbableHandleArea" unique_id=1079466515]
@@ -134,6 +142,15 @@ position = Vector2(396, 449)
 shape = SubResource("RectangleShape2D_nvicj")
 metadata/_edit_lock_ = true
 
+[node name="DoorWay2ForMovableObjects" type="Area2D" parent="FridgeDoor" unique_id=536046104]
+input_pickable = false
+priority = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FridgeDoor/DoorWay2ForMovableObjects" unique_id=1903454347]
+position = Vector2(396, 449)
+shape = SubResource("RectangleShape2D_nvicj")
+metadata/_edit_lock_ = true
+
 [node name="Platforms" type="StaticBody2D" parent="FridgeDoor" unique_id=17026645]
 position = Vector2(-2, 0)
 
@@ -151,6 +168,14 @@ one_way_collision = true
 position = Vector2(402, 842)
 shape = SubResource("RectangleShape2D_e1qvk")
 one_way_collision = true
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="FridgeDoor/Platforms" unique_id=1673964031]
+position = Vector2(116, 467.5)
+shape = SubResource("RectangleShape2D_xyp7v")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="FridgeDoor/Platforms" unique_id=302528707]
+position = Vector2(359, -19.5)
+shape = SubResource("RectangleShape2D_icfai")
 
 [connection signal="toggle_door" from="FridgeDoor" to="FridgeDoor" method="_on_toggle_door"]
 [connection signal="toggle_door" from="FridgeDoor" to="FridgeDoor/Door_closed/StickyNote" method="_on_fridge_door_toggle_door"]

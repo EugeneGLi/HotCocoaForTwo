@@ -14,6 +14,7 @@ size = Vector2(298.10422, 306.3631)
 script = ExtResource("1_xkgb4")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=577958673]
+texture_filter = 3
 texture = SubResource("AtlasTexture_e56nt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=695896024]
