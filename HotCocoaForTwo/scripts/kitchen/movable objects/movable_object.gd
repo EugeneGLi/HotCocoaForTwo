@@ -3,8 +3,9 @@
 ##this includes foodstuffs and any other objects that would behave similarly when picked up
 @abstract class_name MovableObject
 extends Node2D
-##The main variable that determines whether or not is in the grabbed state.
 var original_pos: Vector2
+##The main variable that determines whether or not is in the grabbed state.
+
 ##variable determining if the rigidbody is grabbed or not
 ##by the player
 var isGrabbed = false;
@@ -36,7 +37,7 @@ var current_grav
 var has_custom_rigidbody := false
 func _ready() -> void:
 	if rigidbody_enabled : current_grav = rigidBody.gravity_scale
-	
+	original_pos = rigidBody.global_position if rigidbody_enabled else global_position
 func handle_grabbed(_delta: float) -> void:
 	if isGrabbed:
 		var destination := get_global_mouse_position()

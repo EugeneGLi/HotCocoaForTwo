@@ -72,3 +72,13 @@ func _on_main_thingy_grab_item(info: bool, _node: Area2D) -> void:
 		rigidBody.gravity_scale = 0
 	else:
 		rigidBody.gravity_scale = current_grav
+var reset_requested := false
+func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+	if reset_requested:
+		reset_requested = false
+		state.transform = Transform2D(0.0,original_pos)
+		state.linear_velocity = Vector2()
+		state.angular_velocity = 0.0
+
+func reset_position() -> void:
+	reset_requested = true

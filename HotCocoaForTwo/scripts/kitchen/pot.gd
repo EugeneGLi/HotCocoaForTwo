@@ -365,3 +365,16 @@ func _on_temp_changed(new_temp: float) -> void:
 				inverse_lerp(0.0, 100.0, new_temp),
 				duration + 8.0
 			).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+var reset_requested := false
+func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+	if reset_requested:
+		print("reset")
+		reset_requested = false
+		state.transform = Transform2D(0.0,original_pos)
+		state.linear_velocity = Vector2()
+		state.angular_velocity = 0.0
+
+func reset_position() -> void:
+	reset_requested = true
