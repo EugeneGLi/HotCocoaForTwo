@@ -31,6 +31,7 @@ func _on_body_entered(body: Node) -> void:
 		var pot := body as Pot
 		# Only a full pot can pour, and only into an empty cup
 		if(body.is_full() and not has_drink):
+			rigidBody.angular_damp  = 31
 			print("Drink Up!")
 			pour_from(pot)
 			Sfx.play("slurp")

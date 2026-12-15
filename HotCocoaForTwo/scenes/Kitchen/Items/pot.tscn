@@ -59,7 +59,7 @@ radius = 17.0
 height = 150.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_drop"]
-size = Vector2(250, 190)
+size = Vector2(250, 158)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8m7u4"]
 radius = 27.0
@@ -69,13 +69,13 @@ height = 150.0
 radius = 27.0
 height = 150.0
 
-[node name="Bowl2" type="RigidBody2D" unique_id=1134803651 node_paths=PackedStringArray("pot_sprites", "steam_sprite", "rigidBody", "area2d")]
+[node name="Bowl2" type="RigidBody2D" unique_id=1134803651 node_paths=PackedStringArray("pot_sprites", "steam_sprite", "area2d", "rigidBody")]
 collision_layer = 3
 script = ExtResource("1_5lbjc")
 pot_sprites = [NodePath("PotBack"), NodePath("PotFront")]
 steam_sprite = NodePath("Steam")
-rigidBody = NodePath(".")
 area2d = NodePath("WhenGrabbable")
+rigidBody = NodePath(".")
 
 [node name="Steam" parent="." unique_id=71452223 instance=ExtResource("2_8m7u4")]
 position = Vector2(-8, -302)
@@ -126,10 +126,9 @@ shape = SubResource("CapsuleShape2D_r7vfw")
 metadata/_edit_lock_ = true
 
 [node name="DropArea" type="Area2D" parent="." unique_id=1771203455]
-visible = false
 
 [node name="DropShape" type="CollisionShape2D" parent="DropArea" unique_id=1771203456]
-position = Vector2(0, 15)
+position = Vector2(0, 31)
 shape = SubResource("RectangleShape2D_drop")
 
 [node name="WhenGrabbable" type="Area2D" parent="." unique_id=1630427660 groups=["Grabbable"]]

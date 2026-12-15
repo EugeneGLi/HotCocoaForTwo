@@ -98,6 +98,7 @@ func add_ingredient(ingredient: Ingredient) -> bool:
 	print("Pot now contains: ", get_contents_as_text())
 	if is_full():
 		print("this pot is full now!")
+		rigidBody.angular_damp = 31
 		pot_full.emit()
 		bump_leftovers.call_deferred() # bump out anything still waiting
 	return true
@@ -180,7 +181,6 @@ func _on_main_thingy_grab_item(info: bool, node: Area2D) -> void:
 	if node != %WhenGrabbable:
 		return
 	if(info):
-		self.freeze = false
 		self.gravity_scale = 0
 	else:
 		self.gravity_scale = current_grav
@@ -313,11 +313,13 @@ func tween_liquid(new_color: Color, new_dissolve: float) -> void:
 func handle_grabbed(_delta: float) -> void:
 	if isGrabbed:
 		var destination := get_global_mouse_position()
-		var current := global_position
-		var mass_offset = 1.0 if !self.is_full() else (self.mass)
-		var distance: Vector2 = to_local(current.lerp(destination, _delta * 1 / mass_offset))
+		var current := rigidBody.global_position
+		var mass_offset : float = 1.0 if !self.is_full() else (self.mass)
+		var distance: Vector2 = (current.lerp(destination, _delta * 1 / mass_offset))
+		distance = distance - global_position
 		self.linear_velocity = (distance / _delta).limit_length(max_speed)
-		self.angular_velocity = 0
+		rigidBody.angular_velocity = move_toward(rigidBody.angular_velocity, 0.0, angular_damping * _delta * 10.0)
+
 
 func melt_items(ingredients_to_melt: Array):
 	var key : float
