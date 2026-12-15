@@ -28,7 +28,48 @@ size = Vector2(4773.5, 191)
 [node name="Main" type="Node2D" unique_id=554834825]
 script = ExtResource("1_muem4")
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=1117616058]
+[node name="UI" type="Node" parent="." unique_id=1293662531]
+
+[node name="Introduction Panel" type="CanvasLayer" parent="UI" unique_id=1041201407]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="UI/Introduction Panel" unique_id=1302384555]
+self_modulate = Color(1, 1, 1, 0.54901963)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("8_a8y0u")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="UI/Introduction Panel/ColorRect" unique_id=1363195230]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 52
+text = "Hello!
+Left Click and Drag Items to create ingredients
+
+Right Click and Drag (or A/D) to Navigate around the Kitchen!
+
+Make Your Hot Cocoa and Serve it!
+
+Press/Click Anywhere to Continue"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauseMenu" parent="UI" unique_id=1447955011 instance=ExtResource("15_jkv2x")]
+visible = false
+
+[node name="EndScreen" parent="UI" unique_id=21379022 instance=ExtResource("17_muem4")]
+visible = false
+
+[node name="NoteMenu" parent="UI" unique_id=1395920282 instance=ExtResource("18_dp3eg")]
+visible = false
 
 [node name="Camera" parent="." unique_id=1961589255 node_paths=PackedStringArray("left_bound", "right_bound") instance=ExtResource("2_0wfyh")]
 unique_name_in_owner = true
@@ -64,53 +105,10 @@ position = Vector2(1908, -399)
 [node name="table" parent="Areas/counter area" index="0" unique_id=279699644]
 metadata/_edit_lock_ = true
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1041201407]
-visible = false
-
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1302384555]
-self_modulate = Color(1, 1, 1, 0.54901963)
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("8_a8y0u")
-
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/ColorRect" unique_id=1363195230]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/normal_font_size = 52
-text = "Hello!
-Left Click and Drag Items to create ingredients
-
-Right Click and Drag (or A/D) to Navigate around the Kitchen!
-
-Make Your Hot Cocoa and Serve it!
-
-Press/Click Anywhere to Continue"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="PauseMenu" parent="." unique_id=1447955011 instance=ExtResource("15_jkv2x")]
-visible = false
-
-[node name="cup" parent="." unique_id=499591205 instance=ExtResource("5_tbgi4")]
-z_index = 1
-position = Vector2(-632, 88)
-
-[node name="cup2" parent="." unique_id=1944893996 instance=ExtResource("5_tbgi4")]
-z_index = 1
-position = Vector2(-330, 88)
-
 [node name="Hand" parent="." unique_id=872173790 instance=ExtResource("9_85g3d")]
 position = Vector2(8, -480)
 
-[node name="Ingredients" type="Node2D" parent="." unique_id=1176257894]
+[node name="Ingredients" type="Node" parent="." unique_id=1776292542]
 
 [node name="Chocolate" parent="Ingredients" unique_id=993039001 instance=ExtResource("10_ya4ey")]
 
@@ -127,10 +125,18 @@ position = Vector2(-1520, 16)
 [node name="Marshmallow3" parent="Ingredients" unique_id=124997103 instance=ExtResource("12_eb6dy")]
 position = Vector2(-1480, 88)
 
-[node name="Tools" type="Node2D" parent="." unique_id=1773024003]
+[node name="Tools and Items" type="Node" parent="." unique_id=1803500328]
 
-[node name="Knife" parent="Tools" unique_id=34372068 instance=ExtResource("13_trceg")]
+[node name="Knife" parent="Tools and Items" unique_id=34372068 instance=ExtResource("13_trceg")]
 position = Vector2(680, 48)
+
+[node name="cup" parent="Tools and Items" unique_id=499591205 instance=ExtResource("5_tbgi4")]
+z_index = 1
+position = Vector2(-632, 88)
+
+[node name="cup2" parent="Tools and Items" unique_id=1944893996 instance=ExtResource("5_tbgi4")]
+z_index = 1
+position = Vector2(-330, 88)
 
 [node name="World Border" type="Area2D" parent="." unique_id=997997069]
 visible = false
@@ -158,12 +164,7 @@ scale = Vector2(0.79999864, 1)
 texture = ExtResource("1_0wfyh")
 metadata/_edit_use_anchors_ = true
 
-[node name="EndScreen" parent="." unique_id=21379022 instance=ExtResource("17_muem4")]
-visible = false
-
-[node name="NoteMenu" parent="." unique_id=1395920282 instance=ExtResource("18_dp3eg")]
-
-[connection signal="cup_served" from="Areas/counter area/countertop" to="EndScreen" method="show_end_screen"]
+[connection signal="cup_served" from="Areas/counter area/countertop" to="UI/EndScreen" method="show_end_screen"]
 [connection signal="body_entered" from="World Border" to="." method="_on_area_body_entered"]
 
 [editable path="Areas/counter area"]

@@ -13,7 +13,7 @@ extends Node2D
 	"OpenHand" : null,
 	"ClosedHand": null
 }
-
+static var instance_count = 0
 var grabbedItem: Area2D = null
 
 ##called when the hand interacts with a grabbable item
@@ -24,6 +24,8 @@ signal grab_item(info: bool, hand: Area2D)
 var grabbable_dictionary : Dictionary[Area2D, MovableObject]
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	instance_count+=1
+	assert(instance_count == 1, "Multiple Hand Objects exist!")
 	setup_grabbables()
 
 
