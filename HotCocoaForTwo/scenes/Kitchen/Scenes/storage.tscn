@@ -72,7 +72,7 @@ position = Vector2(297, 442)
 texture = SubResource("AtlasTexture_nvicj")
 metadata/_edit_lock_ = true
 
-[node name="FridgeDoor" type="Node2D" parent="." unique_id=1452883946 node_paths=PackedStringArray("collision_shape", "door_close", "door_open", "right__limit", "fridge_area", "area2d", "sprite")]
+[node name="FridgeDoor" type="Node2D" parent="." unique_id=1452883946 node_paths=PackedStringArray("collision_shape", "door_close", "door_open", "right__limit", "fridge_area", "stored_ingredients", "area2d", "sprite")]
 position = Vector2(-84, 0)
 script = ExtResource("1_2mwsl")
 collision_shape = NodePath("DoorWay/CollisionShape2D")
@@ -80,7 +80,8 @@ door_close = NodePath("Door_closed")
 door_open = NodePath("Door_open")
 right__limit = NodePath("RightLimit")
 open_door_handle = SubResource("AtlasTexture_xyp7v")
-fridge_area = NodePath("DoorWay2ForMovableObjects")
+fridge_area = NodePath("DoorWay")
+stored_ingredients = NodePath("StoredIngredients")
 area2d = NodePath("DoorHandle/GrabbableHandleArea")
 sprite = NodePath("DoorHandle")
 rigidbody_enabled = false
@@ -133,20 +134,11 @@ position = Vector2(1139, 318)
 [node name="HingePoint" type="Node2D" parent="FridgeDoor" unique_id=1676367133]
 position = Vector2(649, -47)
 
-[node name="DoorWay" type="Area2D" parent="FridgeDoor" unique_id=508838162 groups=["BlocksInteraction"]]
+[node name="DoorWay" type="Area2D" parent="FridgeDoor" unique_id=508838162]
 input_pickable = false
 priority = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FridgeDoor/DoorWay" unique_id=458744875]
-position = Vector2(396, 449)
-shape = SubResource("RectangleShape2D_nvicj")
-metadata/_edit_lock_ = true
-
-[node name="DoorWay2ForMovableObjects" type="Area2D" parent="FridgeDoor" unique_id=536046104]
-input_pickable = false
-priority = 1
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="FridgeDoor/DoorWay2ForMovableObjects" unique_id=1903454347]
 position = Vector2(396, 449)
 shape = SubResource("RectangleShape2D_nvicj")
 metadata/_edit_lock_ = true
@@ -179,3 +171,5 @@ shape = SubResource("RectangleShape2D_icfai")
 
 [connection signal="toggle_door" from="FridgeDoor" to="FridgeDoor" method="_on_toggle_door"]
 [connection signal="toggle_door" from="FridgeDoor" to="FridgeDoor/Door_closed/StickyNote" method="_on_fridge_door_toggle_door"]
+[connection signal="body_entered" from="FridgeDoor/DoorWay" to="FridgeDoor" method="_on_fridge_entered"]
+[connection signal="body_exited" from="FridgeDoor/DoorWay" to="FridgeDoor" method="_on_fridge_exited"]

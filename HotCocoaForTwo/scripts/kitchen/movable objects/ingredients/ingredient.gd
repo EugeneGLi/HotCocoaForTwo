@@ -23,7 +23,7 @@ func _on_main_thingy_grab_item(info: bool, hand: Area2D) -> void:
 		return
 	isGrabbed = info
 	if info:
-		rigidBody.angular_velocity = 0
+		#rigidBody.angular_velocity = 0
 		rigidBody.position = get_local_mouse_position()
 	else:
 		ingredient_released.emit(grabbable_area, self)

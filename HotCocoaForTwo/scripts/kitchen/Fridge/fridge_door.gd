@@ -14,7 +14,7 @@ var right_limit : float
 @export var fridge_area : Area2D
 var close_door_handle : Texture2D
 var position_x : float
-var stored_ingredients : Node2D
+@export var stored_ingredients : Node2D
 signal toggle_door(state: bool)
 var is_open := false
 func _ready() -> void:
@@ -60,15 +60,26 @@ func case_right() -> void:
 
 var items_in_fridge := []
 func _on_toggle_door(state: bool) -> void:
-	collision_shape.disabled = state
+	#collision_shape.disabled = state
 	door_close.visible = !state
 	door_open.visible = state
-	if state:
+	if state: # open
 		move_child(sprite,1)
 		sprite.texture = open_door_handle
-	else:
+	else: # close
 		move_child(sprite,4)
 		sprite.texture = close_door_handle
-		print(collision_shape.disabled)
-		for area in fridge_area.get_overlapping_areas():
-			print(area)
+		for node in stored_ingredients.get_children():
+			if node is MovableObject:
+				if node.rigidbody_enabled:
+					print(node.rigidBody)
+
+func _on_fridge_entered(body: Node2D) -> void:
+	if body is GrabbableRigidBody or body is MovableObject:
+		items_in_fridge.append(body)
+	
+
+
+func _on_fridge_exited(body: Node2D) -> void:
+	if body is GrabbableRigidBody or body is MovableObject:
+		items_in_fridge.erase(body)
