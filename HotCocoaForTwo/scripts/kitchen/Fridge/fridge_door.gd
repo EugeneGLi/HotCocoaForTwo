@@ -82,7 +82,6 @@ func case_right() -> void:
 var items_in_fridge : Array[RigidBody2D]= []
 ##temp array to reduce repetitive calls
 func _on_toggle_door(state: bool) -> void:
-	print("hello")
 	door_close.visible = !state
 	door_open.visible = state
 	if state: # open

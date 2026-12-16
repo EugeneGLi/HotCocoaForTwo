@@ -1,6 +1,7 @@
 class_name GrabbableRigidBody
 extends RigidBody2D
 
+@warning_ignore("unused_signal")
 signal position_reset
 
 var reset_requested := false

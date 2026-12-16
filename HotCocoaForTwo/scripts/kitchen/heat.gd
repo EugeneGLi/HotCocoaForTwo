@@ -9,6 +9,7 @@ var fire_mat: ShaderMaterial
 func _ready() -> void:
 	if(fire != null):
 		fire_mat = fire.material
+		fire_mat.set_shader_parameter("fire_radius",0.0)
 # Called when the node enters the scene tree for the first time.
 @warning_ignore("unused_parameter")
 func _on_main_thingy_grab_item(info: bool, hand: Area2D) -> void:

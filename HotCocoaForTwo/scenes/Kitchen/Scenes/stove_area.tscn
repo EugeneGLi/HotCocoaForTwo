@@ -22,7 +22,7 @@ width = 256
 height = 256
 noise = SubResource("FastNoiseLite_d4dkl")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_eyhmo"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oh3s1"]
 resource_local_to_scene = true
 shader = ExtResource("4_oh3s1")
 shader_parameter/texture1 = ExtResource("5_eyhmo")
@@ -56,7 +56,7 @@ shape = SubResource("RectangleShape2D_nvicj")
 position = Vector2(532, 408)
 
 [node name="Liquid" parent="Bowl2" index="2" unique_id=1405234207]
-material = SubResource("ShaderMaterial_eyhmo")
+material = SubResource("ShaderMaterial_oh3s1")
 
 [node name="knob" parent="." unique_id=1112785657 node_paths=PackedStringArray("fire") instance=ExtResource("4_negoy")]
 position = Vector2(644, 844)

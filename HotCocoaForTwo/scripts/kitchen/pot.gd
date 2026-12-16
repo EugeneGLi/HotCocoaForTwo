@@ -28,7 +28,6 @@ var current_temp: float = 0.0:
 						melt_items(point)
 		if not is_boiling and 90 <= current_temp and not content_types.is_empty():
 			is_boiling = true
-			print("boiling sound")
 		update_simmer()
 ##if the pot is boiling. Used to trigger the boiling sound effect
 var is_boiling := false
@@ -397,7 +396,6 @@ func _on_temp_changed(new_temp: float) -> void:
 var reset_requested := false
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 	if reset_requested:
-		print("reset")
 		reset_requested = false
 		state.transform = Transform2D(0.0,original_pos)
 		state.linear_velocity = Vector2()
