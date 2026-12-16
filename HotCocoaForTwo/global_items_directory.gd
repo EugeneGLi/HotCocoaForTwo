@@ -27,7 +27,6 @@ func setup():
 		if node.rigidbody_enabled:
 			RigidBodies.set(node.rigidBody, node)
 	setup_done.emit()
-	print(RigidBodies)
 func refresh() -> void:
 	setup()
 	await(setup_done)
@@ -36,7 +35,6 @@ func from_area(area: Area2D) -> MovableObject:
 	return Areas.get(area, null)
 
 func from_rigid_body(rb: RigidBody2D) -> MovableObject:
-	print(rb)
 	return RigidBodies.get(rb, null)
 
 func set_area_pair_for(value: MovableObject) -> void:

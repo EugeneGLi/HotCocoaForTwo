@@ -109,10 +109,13 @@ func _on_fridge_entered(body: Node2D) -> void:
 		return
 	_fridge_enter_helper(body)
 func _fridge_enter_helper(body: Node2D) -> void:
-	if body is not RigidBody2D:
-		return
-	items_in_fridge.append(body)
+	if body is RigidBody2D and body not in items_in_fridge:
+		items_in_fridge.append(body)
 func _on_fridge_exited(body: Node2D) -> void:
 	if body is not RigidBody2D:
 		return
+	if  not is_open:
+		print("?")
+		return
+	print("exiting")
 	items_in_fridge.erase(body)
