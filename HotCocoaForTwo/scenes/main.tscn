@@ -178,7 +178,7 @@ shape = SubResource("RectangleShape2D_0ld40")
 [node name="ParallaxLayer1" type="Parallax2D" parent="." unique_id=240416764]
 scroll_scale = Vector2(0.4, 1)
 repeat_size = Vector2(1200, 0)
-repeat_times = 3
+repeat_times = 5
 metadata/_edit_lock_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer1" unique_id=2050156401]
