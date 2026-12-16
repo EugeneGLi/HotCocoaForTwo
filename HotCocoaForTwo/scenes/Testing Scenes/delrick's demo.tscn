@@ -133,7 +133,7 @@ shape = SubResource("RectangleShape2D_e1qvk")
 visible = false
 position = Vector2(600, 520)
 script = ExtResource("7_np76i")
-knife = NodePath("../Knife/Knife_RigidBody")
+knife = NodePath("../Knife")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ChoppingZone" unique_id=1309077922]
 shape = SubResource("RectangleShape2D_3ruus")
