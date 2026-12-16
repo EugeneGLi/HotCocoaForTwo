@@ -14,7 +14,7 @@ func _ready() -> void:
 
 func _sync_progress(total_ingredients: int) -> void:
 	var total_steps := maxi(pot.max_ingredients, 1)
-	var progress := clampi(total_ingredients + 1, 1, total_steps)
+	var progress := clampi(total_ingredients, 0, total_steps)
 	progress_label.text = "%d/%d" % [progress, total_steps]
 	progress_bar.max_value = total_steps
 	progress_bar.value = progress

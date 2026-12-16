@@ -2,6 +2,7 @@ class_name chocolate_bar
 extends Ingredient
 
 const REQUIRED_CHOPS := 2
+const PIECE_GAP := 32.0
 
 var chop_count: int = 0
 @export var is_chopped: bool = false
@@ -16,7 +17,7 @@ var wrapped_scale: Vector2 # the starting size
 @export var chopped_offset: Vector2 = Vector2.ZERO
 var wrapped_rotation: float # the starting tilt and shift
 var wrapped_offset: Vector2
-var cut_marks: Array[Line2D] = []
+var chop_pieces: Array[Sprite2D] = []
 
 ##Chocolate is chopped, allowing it to be placed in pot
 func chop() -> bool:
@@ -39,57 +40,54 @@ func _ready() -> void:
 		_update_chop_visual()
 
 func _update_chop_visual() -> void:
+	var visual_texture := chopped_texture if chopped_texture != null else wrapped_texture
+	if chop_count <= 0 or visual_texture == null:
+		return
+
 	if chopped_texture != null:
 		bar_sprite.texture = chopped_texture
 		bar_sprite.scale = chopped_scale
 		bar_sprite.rotation_degrees = chopped_rotation_degrees
 		bar_sprite.offset = chopped_offset
 
-	_clear_cut_marks()
-	var visual_texture := bar_sprite.texture
-	if chop_count <= 0 or visual_texture == null:
-		return
-
+	_clear_chop_pieces()
 	var visible_rect := visual_texture.get_image().get_used_rect()
 	if visible_rect.size == Vector2i.ZERO:
 		return
 
 	var texture_size := Vector2(visual_texture.get_size())
-	var bounds_position := Vector2(visible_rect.position) - texture_size / 2.0
-	var bounds_size := Vector2(visible_rect.size)
-	var center_y := bounds_position.y + bounds_size.y / 2.0
-	var cut_positions: Array[float] = [center_y]
-	if chop_count >= REQUIRED_CHOPS:
-		var quarter_height := bounds_size.y / 4.0
-		cut_positions = [
-			center_y - quarter_height,
-			center_y,
-			center_y + quarter_height
-		]
+	var piece_count := chop_count + 1
+	for piece_index in range(piece_count):
+		var start_y := visible_rect.position.y + roundi(float(visible_rect.size.y) * piece_index / piece_count)
+		var end_y := visible_rect.position.y + roundi(float(visible_rect.size.y) * (piece_index + 1) / piece_count)
+		var region_rect := Rect2(
+			Vector2(visible_rect.position.x, start_y),
+			Vector2(visible_rect.size.x, end_y - start_y)
+		)
+		var piece := Sprite2D.new()
+		piece.texture = visual_texture
+		piece.region_enabled = true
+		piece.region_rect = region_rect
+		piece.texture_filter = bar_sprite.texture_filter
+		piece.material = bar_sprite.material
+		piece.position = region_rect.get_center() - texture_size / 2.0 + bar_sprite.offset
+		piece.position.y += (float(piece_index) - float(piece_count - 1) / 2.0) * PIECE_GAP
+		bar_sprite.add_child(piece)
+		chop_pieces.append(piece)
 
-	for cut_y: float in cut_positions:
-		var cut_mark := Line2D.new()
-		cut_mark.position = bar_sprite.offset
-		cut_mark.width = maxf(10.0, bounds_size.x * 0.035)
-		cut_mark.default_color = Color(0.12, 0.06, 0.03, 0.95)
-		cut_mark.points = PackedVector2Array([
-			Vector2(bounds_position.x, cut_y),
-			Vector2(bounds_position.x + bounds_size.x, cut_y)
-		])
-		bar_sprite.add_child(cut_mark)
-		cut_marks.append(cut_mark)
+	bar_sprite.texture = null
 
-func _clear_cut_marks() -> void:
-	for mark: Line2D in cut_marks:
-		bar_sprite.remove_child(mark)
-		mark.queue_free()
-	cut_marks.clear()
+func _clear_chop_pieces() -> void:
+	for piece: Sprite2D in chop_pieces:
+		bar_sprite.remove_child(piece)
+		piece.queue_free()
+	chop_pieces.clear()
 
 func respawn() -> void:
 	super.respawn() # restart
 	chop_count = 0
 	is_chopped = false
-	_clear_cut_marks()
+	_clear_chop_pieces()
 	bar_sprite.texture = wrapped_texture # put the wrapper back on
 	bar_sprite.scale = wrapped_scale
 	bar_sprite.rotation_degrees = wrapped_rotation

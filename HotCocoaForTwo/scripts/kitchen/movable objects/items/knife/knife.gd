@@ -7,6 +7,7 @@ func _on_main_thingy_grab_item(info: bool, hand: Area2D) -> void:
 	isGrabbed = info
 	if info:
 		knife_hold_point.angular_velocity = 0
+	chopped_this_contact.clear()
 	knife_hold_point.gravity_scale = 0 if info else current_grav
 
 @export var sharp_part : Area2D
@@ -14,58 +15,34 @@ func _on_main_thingy_grab_item(info: bool, hand: Area2D) -> void:
 @export var knife_parts : Array[GrabbableRigidBody]
 signal chop(to_cut: Ingredient)
 
-var swipe_active := false
-var swipe_moved := false
-var chopped_this_swipe: Dictionary[int, bool] = {}
+var chopped_this_contact: Dictionary[int, bool] = {}
 
 func _ready() -> void:
 	super._ready()
-	sharp_part.connect("body_entered", chop_item)
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion:
-		if swipe_active and not event.relative.is_zero_approx():
-			swipe_moved = true
-			for body: Node2D in sharp_part.get_overlapping_bodies():
-				chop_item(body)
-		return
-	if not event is InputEventMouseButton:
+	if not event is InputEventMouseMotion or event.relative.is_zero_approx() or not isGrabbed:
 		return
 
-	var mouse_button_event := event as InputEventMouseButton
-	if mouse_button_event.button_index != MOUSE_BUTTON_RIGHT:
-		return
-	if mouse_button_event.pressed:
-		swipe_active = isGrabbed
-		swipe_moved = false
-		chopped_this_swipe.clear()
-	else:
-		swipe_active = false
-		swipe_moved = false
+	var overlapping_chocolate: Dictionary[int, chocolate_bar] = {}
+	for body: Node2D in sharp_part.get_overlapping_bodies():
+		if not body.is_in_group("Choppable"):
+			continue
+		var chocolate := body.get_parent() as chocolate_bar
+		if chocolate != null:
+			overlapping_chocolate[chocolate.get_instance_id()] = chocolate
 
-func try_chop(chocolate: chocolate_bar) -> bool:
-	if not isGrabbed or not swipe_active or not swipe_moved \
-	or not Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
-		return false
+	for chocolate_id: int in chopped_this_contact.keys():
+		if not overlapping_chocolate.has(chocolate_id):
+			chopped_this_contact.erase(chocolate_id)
 
-	var chocolate_id := chocolate.get_instance_id()
-	if chopped_this_swipe.has(chocolate_id):
-		return false
-	chopped_this_swipe[chocolate_id] = true
-
-	if not chocolate.chop():
-		return false
-	chop.emit(chocolate)
-	return true
-
-##Chops the item
-##detects PhysicsBody2D nodes, and not Area2D nodes
-func chop_item(body : Node2D) -> void:
-	if not body.is_in_group("Choppable"):
-		return
-	var chocolate := body.get_parent() as chocolate_bar
-	if chocolate != null:
-		try_chop(chocolate)
+	for chocolate_id: int in overlapping_chocolate:
+		if chopped_this_contact.has(chocolate_id):
+			continue
+		var chocolate: chocolate_bar = overlapping_chocolate[chocolate_id]
+		if chocolate.chop():
+			chopped_this_contact[chocolate_id] = true
+			chop.emit(chocolate)
 
 var count := 0
 func reset_position() -> void:
