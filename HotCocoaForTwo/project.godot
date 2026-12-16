@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Sfx="*uid://ca3g0f8optdqi"
 Music="*uid://d25cpws5tqbia"
+GlobalItemsDirectory="*uid://x2yu4lw7kkqt"
 
 [display]
 
@@ -32,7 +33,7 @@ window/stretch/aspect="expand"
 
 Grabbable="These are things that can be grabbed"
 Choppable="These Items can be chopped by sharp objects"
-BlocksInteraction="blocks interactions with any objects after it"
+InteractableObject="Describes a Node2D or RigidBody2D that can be interacted with"
 
 [input]
 

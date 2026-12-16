@@ -25,7 +25,7 @@ size = Vector2(130, 136)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nssmq"]
 size = Vector2(150, 160)
 
-[node name="cup" type="RigidBody2D" unique_id=499591205 node_paths=PackedStringArray("area2d", "sprite", "rigidBody")]
+[node name="cup" type="RigidBody2D" unique_id=499591205 node_paths=PackedStringArray("area2d", "sprite", "rigidBody") groups=["InteractableObject"]]
 can_sleep = false
 contact_monitor = true
 max_contacts_reported = 4
@@ -42,8 +42,7 @@ scale = Vector2(0.694, 0.774)
 texture = ExtResource("2_c274o")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1527879151]
-visible = false
-position = Vector2(-7, 12.000001)
+position = Vector2(-12, 45)
 shape = SubResource("RectangleShape2D_c274o")
 
 [node name="DrinkLayers" type="Node2D" parent="." unique_id=1970430905]

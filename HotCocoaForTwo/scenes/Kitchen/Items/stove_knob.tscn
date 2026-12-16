@@ -16,10 +16,11 @@ shader_parameter/active = true
 [sub_resource type="CircleShape2D" id="CircleShape2D_e1qvk"]
 radius = 130.29199
 
-[node name="knob" type="Node2D" unique_id=1112785657 node_paths=PackedStringArray("area2d", "sprite")]
+[node name="knob" type="Node2D" unique_id=1112785657 node_paths=PackedStringArray("area2d", "sprite") groups=["InteractableObject"]]
 script = ExtResource("1_i4kmq")
 area2d = NodePath("Area2D")
 sprite = NodePath("Sprite2D")
+rigidbody_enabled = false
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1753392606]
 material = SubResource("ShaderMaterial_eu8n0")

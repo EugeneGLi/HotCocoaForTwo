@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://cm4j3a52g73ip" path="res://scripts/kitchen/Fridge/fridge_door.gd" id="1_2mwsl"]
 [ext_resource type="Shader" uid="uid://2mphbtjpnii1" path="res://shaders/outline.gdshader" id="2_1g6qo"]
-[ext_resource type="PackedScene" uid="uid://dc67gkvy6j36c" path="res://scenes/Kitchen/Ingredients/milk.tscn" id="2_m1b8a"]
 [ext_resource type="Texture2D" uid="uid://c87ckfnvqd82s" path="res://assets/Kitchen/Fridge/FridgeDoorFront.png" id="3_1g6qo"]
 [ext_resource type="Texture2D" uid="uid://dqm7687hvfp5p" path="res://assets/Backgrounds/KitchenSceneNoFridge.png" id="4_1g6qo"]
 [ext_resource type="Texture2D" uid="uid://frp1r5bts2if" path="res://assets/Kitchen/Fridge/FridgeInside.png" id="5_6wty1"]
@@ -53,7 +52,7 @@ size = Vector2(487, 950)
 size = Vector2(435, 67)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xyp7v"]
-size = Vector2(72, 993)
+size = Vector2(117, 993)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_icfai"]
 size = Vector2(558, 19)
@@ -72,7 +71,7 @@ position = Vector2(297, 442)
 texture = SubResource("AtlasTexture_nvicj")
 metadata/_edit_lock_ = true
 
-[node name="FridgeDoor" type="Node2D" parent="." unique_id=1452883946 node_paths=PackedStringArray("collision_shape", "door_close", "door_open", "right__limit", "fridge_area", "stored_ingredients", "area2d", "sprite")]
+[node name="FridgeDoor" type="Node2D" parent="." unique_id=1452883946 node_paths=PackedStringArray("collision_shape", "door_close", "door_open", "right__limit", "fridge_area", "stored_ingredients", "platforms", "area2d", "sprite") groups=["InteractableObject"]]
 position = Vector2(-84, 0)
 script = ExtResource("1_2mwsl")
 collision_shape = NodePath("DoorWay/CollisionShape2D")
@@ -82,6 +81,7 @@ right__limit = NodePath("RightLimit")
 open_door_handle = SubResource("AtlasTexture_xyp7v")
 fridge_area = NodePath("DoorWay")
 stored_ingredients = NodePath("StoredIngredients")
+platforms = NodePath("Platforms")
 area2d = NodePath("DoorHandle/GrabbableHandleArea")
 sprite = NodePath("DoorHandle")
 rigidbody_enabled = false
@@ -114,9 +114,6 @@ metadata/_edit_lock_ = true
 
 [node name="StoredIngredients" type="Node2D" parent="FridgeDoor" unique_id=1410612421]
 position = Vector2(84, 0)
-
-[node name="Milk" parent="FridgeDoor/StoredIngredients" unique_id=993039001 instance=ExtResource("2_m1b8a")]
-position = Vector2(424, 151)
 
 [node name="Door_closed" type="Sprite2D" parent="FridgeDoor" unique_id=1410743787]
 visible = false
@@ -162,7 +159,7 @@ shape = SubResource("RectangleShape2D_e1qvk")
 one_way_collision = true
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="FridgeDoor/Platforms" unique_id=1673964031]
-position = Vector2(116, 467.5)
+position = Vector2(138.5, 467.5)
 shape = SubResource("RectangleShape2D_xyp7v")
 
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="FridgeDoor/Platforms" unique_id=302528707]

@@ -19,9 +19,6 @@ var grabbedItem: Area2D = null
 ##called when the hand interacts with a grabbable item
 signal grab_item(info: bool, hand: Area2D)
 
-##dictionary that holds the key pair value for
-##grabbable items such that [grabbled item's area , grabbable item node]
-var grabbable_dictionary : Dictionary[Area2D, MovableObject]
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if instance == null:
@@ -29,7 +26,7 @@ func _ready() -> void:
 	else:
 		push_error("multiple hands in scene")
 	#assert(instance_count == 1, "Multiple Hand Objects exist!")
-	setup_grabbables()
+
 
 
 @warning_ignore("unused_parameter")
@@ -38,8 +35,8 @@ func _physics_process(delta: float) -> void:
 		var new_position = get_local_mouse_position()
 		hand.position = new_position
 		if grabbedItem:
-			var movable_object =  grabbable_dictionary.get(grabbedItem) as MovableObject
-			if(movable_object.rigidBody != null):
+			var movable_object =  GlobalItemsDirectory.from_area(grabbedItem)
+			if(movable_object.rigidbody_enabled):
 				hand.rotation = movable_object.rigidBody.rotation
 			else:
 				hand.rotation = movable_object.rotation
@@ -57,17 +54,16 @@ func _input(event: InputEvent) -> void:
 		var toGrab : Area2D = null
 		for area: Area2D in handHitBox.get_overlapping_areas():
 			#if grabbable
-			if area.is_in_group("BlocksInteraction") and area.priority > current_priority:
-				current_priority = area.priority
-				toGrab = null
-				continue
 			if area.is_in_group("Grabbable") and area.priority > current_priority:
-				#grab
+				var movable_object = GlobalItemsDirectory.from_area(area)
+				if movable_object == null or (movable_object.rigidbody_enabled and movable_object.rigidBody.freeze):
+					continue
 				toGrab = area
+				current_priority = area.priority
 				continue
 		if toGrab != null:
 				grabbedItem = toGrab
-				grabbable_dictionary.get(toGrab)._on_main_thingy_grab_item(true, toGrab)
+				GlobalItemsDirectory.from_area(grabbedItem)._on_main_thingy_grab_item(true, toGrab)
 				grab_item.emit(true, toGrab)
 				Sfx.play("click")
 
@@ -75,7 +71,7 @@ func _input(event: InputEvent) -> void:
 		hand.texture = handSprites["OpenHand"]
 		hand.rotation = 0
 		if(grabbedItem != null):
-			grabbable_dictionary.get(grabbedItem)._on_main_thingy_grab_item(false, grabbedItem)
+			GlobalItemsDirectory.from_area(grabbedItem)._on_main_thingy_grab_item(false, grabbedItem)
 			grab_item.emit(false, grabbedItem)
 			var item_in_contact := false
 			for area: Area2D in handHitBox.get_overlapping_areas():
@@ -85,32 +81,11 @@ func _input(event: InputEvent) -> void:
 				set_outline(false, grabbedItem)
 			grabbedItem = null
 
-##connects all grabbable objects in the scene to
-##the grab signal the hand emits when interacting with a grabbable area
-##a grabbable object must have a _on_main_thingy_grab_item method, or nothing will happen
-##ALSO ALSO, the node with that script should be the grandparent of the grabbable area
-func setup_grabbables() -> void:
-	for node in get_tree().get_nodes_in_group("Grabbable"):
-		var parent = _find_grab_handler(node)
-		if(parent == null):
-			print(error_string(ERR_CANT_ACQUIRE_RESOURCE) + ": given node " + \
-			 str(node) + " does not have the method \
-			(_on_main_thingy_grab_item()) to handle grabbing")
-			continue
-		grabbable_dictionary.set(node,parent)
-		#grab_item.connect(parent._on_main_thingy_grab_item)
-		
-func _find_grab_handler(start: Node) -> MovableObject:
-	var current := start
-	while current != null:
-		if current.has_method("_on_main_thingy_grab_item"):
-			return current
-		current = current.get_parent()
-	return null
+
 
 func set_outline(state: bool, area: Area2D) -> void:
 	if area.is_in_group("Grabbable"):
-		var script = grabbable_dictionary.get(area, null)
+		var script = GlobalItemsDirectory.from_area(area)
 		if(script == null || !script.has_method("_set_outline")):
 			return
 		script._set_outline(state)
@@ -119,5 +94,4 @@ func _on_hand_area_entered(area: Area2D) -> void:
 
 
 func _on_hand_area_exited(area: Area2D) -> void:
-	if(grabbedItem == null):
-		set_outline(false, area)
+	set_outline(false, area)

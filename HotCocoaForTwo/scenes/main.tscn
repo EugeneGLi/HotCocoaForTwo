@@ -119,7 +119,7 @@ position = Vector2(8, -480)
 [node name="Chocolate" parent="Ingredients" unique_id=993039001 instance=ExtResource("10_ya4ey")]
 
 [node name="Milk" parent="Ingredients" unique_id=4539888 instance=ExtResource("11_eb6dy")]
-position = Vector2(1336, 40)
+position = Vector2(-2463, -304)
 
 [node name="Marshmallow" parent="Ingredients" unique_id=204611259 instance=ExtResource("12_eb6dy")]
 position = Vector2(-1552, 88.00003)
@@ -132,9 +132,6 @@ position = Vector2(-1480, 88)
 
 [node name="Tools and Items" type="Node" parent="." unique_id=1803500328]
 
-[node name="Knife" parent="Tools and Items" unique_id=34372068 instance=ExtResource("13_trceg")]
-position = Vector2(680, 48)
-
 [node name="cup" parent="Tools and Items" unique_id=499591205 instance=ExtResource("5_tbgi4")]
 z_index = 1
 position = Vector2(-632, 88)
@@ -142,6 +139,9 @@ position = Vector2(-632, 88)
 [node name="cup2" parent="Tools and Items" unique_id=1944893996 instance=ExtResource("5_tbgi4")]
 z_index = 1
 position = Vector2(-330, 88)
+
+[node name="Knife" parent="Tools and Items" unique_id=34372068 instance=ExtResource("13_trceg")]
+position = Vector2(704, 102)
 
 [node name="World Border" type="Area2D" parent="." unique_id=997997069]
 visible = false
@@ -151,6 +151,7 @@ collision_mask = 1073741825
 shape = SubResource("WorldBoundaryShape2D_e1qvk")
 
 [node name="CounterTopStaticBody" type="StaticBody2D" parent="." unique_id=1698275021]
+metadata/_edit_lock_ = true
 
 [node name="table collision" type="CollisionShape2D" parent="CounterTopStaticBody" unique_id=1169874473]
 position = Vector2(534.5, 333)
@@ -160,12 +161,14 @@ shape = SubResource("RectangleShape2D_2f3dj")
 scroll_scale = Vector2(0.4, 1)
 repeat_size = Vector2(1200, 0)
 repeat_times = 3
+metadata/_edit_lock_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxLayer1" unique_id=2050156401]
 z_index = -5
 texture_filter = 3
 texture = SubResource("CompressedTexture2D_muem4")
 region_rect = Rect2(960, 0, 1920, 1080)
+metadata/_edit_lock_ = true
 
 [connection signal="cup_served" from="Areas/counter area/countertop" to="UI/EndScreen" method="show_end_screen"]
 [connection signal="body_entered" from="World Border" to="." method="_on_area_body_entered"]

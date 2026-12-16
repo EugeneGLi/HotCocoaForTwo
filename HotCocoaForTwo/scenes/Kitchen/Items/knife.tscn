@@ -95,13 +95,13 @@ height = 93.28203
 radius = 16.0
 height = 160.0
 
-[node name="Knife" type="Node2D" unique_id=34372068 node_paths=PackedStringArray("sharp_part", "knife_parts", "rigidBody", "area2d", "sprite")]
+[node name="Knife" type="Node2D" unique_id=34372068 node_paths=PackedStringArray("sharp_part", "knife_parts", "area2d", "sprite", "rigidBody") groups=["InteractableObject"]]
 script = ExtResource("1_5o4cd")
 sharp_part = NodePath("Knife_RigidBody/Sharp")
 knife_parts = [NodePath("KnifeHoldPoint"), NodePath("Knife_RigidBody")]
-rigidBody = NodePath("KnifeHoldPoint")
 area2d = NodePath("Knife_RigidBody/GrabbableArea")
 sprite = NodePath("Knife_RigidBody/Sprite")
+rigidBody = NodePath("KnifeHoldPoint")
 max_speed = 1500.0
 angular_damping = 50.0
 
