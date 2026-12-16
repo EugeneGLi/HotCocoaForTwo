@@ -40,7 +40,6 @@ func use_up() -> void:
 func respawn() -> void:
 	var body := rigidBody as GrabbableRigidBody
 	body.sleeping = false
-	body.gravity_scale = current_grav
 	body.reset_position()
 	isGrabbed = false
 	is_used = false

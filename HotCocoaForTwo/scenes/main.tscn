@@ -121,10 +121,10 @@ position = Vector2(8, -480)
 [node name="Ingredients" type="Node" parent="." unique_id=1776292542]
 
 [node name="Chocolate" parent="Ingredients" unique_id=993039001 instance=ExtResource("10_ya4ey")]
-position = Vector2(-1880, 100)
+position = Vector2(-2512, 24)
 
 [node name="Milk" parent="Ingredients" unique_id=4539888 instance=ExtResource("11_eb6dy")]
-position = Vector2(-1270, 80)
+position = Vector2(-2465, -280)
 
 [node name="Marshmallow" parent="Ingredients" unique_id=204611259 instance=ExtResource("12_eb6dy")]
 position = Vector2(-1552, 88.00003)
