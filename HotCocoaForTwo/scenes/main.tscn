@@ -23,7 +23,13 @@
 distance = -1024.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2f3dj"]
-size = Vector2(5103, 191)
+size = Vector2(1568, 191)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dp3eg"]
+size = Vector2(3061, 191)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0ld40"]
+size = Vector2(3029, 85.75)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_muem4"]
 load_path = "res://.godot/imported/SceneBackground.png-88d5ad623915c94ace0045ce5bcd8d58.ctex"
@@ -138,11 +144,9 @@ position = Vector2(-1480, 88)
 [node name="Tools and Items" type="Node" parent="." unique_id=1803500328]
 
 [node name="cup" parent="Tools and Items" unique_id=499591205 instance=ExtResource("5_tbgi4")]
-z_index = 1
 position = Vector2(-632, 88)
 
 [node name="cup2" parent="Tools and Items" unique_id=1944893996 instance=ExtResource("5_tbgi4")]
-z_index = 1
 position = Vector2(-330, 88)
 
 [node name="Knife" parent="Tools and Items" unique_id=34372068 instance=ExtResource("13_trceg")]
@@ -157,12 +161,19 @@ visible = false
 shape = SubResource("WorldBoundaryShape2D_e1qvk")
 
 [node name="CounterTopStaticBody" type="StaticBody2D" parent="." unique_id=1698275021]
-visible = false
 metadata/_edit_lock_ = true
 
 [node name="table collision" type="CollisionShape2D" parent="CounterTopStaticBody" unique_id=1169874473]
-position = Vector2(534.5, 333)
+position = Vector2(2302, 333)
 shape = SubResource("RectangleShape2D_2f3dj")
+
+[node name="table collision2" type="CollisionShape2D" parent="CounterTopStaticBody" unique_id=1925599659]
+position = Vector2(-486.5, 333)
+shape = SubResource("RectangleShape2D_dp3eg")
+
+[node name="table collision3" type="CollisionShape2D" parent="CounterTopStaticBody" unique_id=841510544]
+position = Vector2(1289, 361.875)
+shape = SubResource("RectangleShape2D_0ld40")
 
 [node name="ParallaxLayer1" type="Parallax2D" parent="." unique_id=240416764]
 scroll_scale = Vector2(0.4, 1)

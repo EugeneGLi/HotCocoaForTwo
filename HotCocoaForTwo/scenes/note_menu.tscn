@@ -43,6 +43,11 @@ theme_override_font_sizes/font_size = 44
 text = "How to Make Hot Cocoa"
 horizontal_alignment = 1
 
+[node name="Label" type="Label" parent="Center/Panel/Margin/Rows" unique_id=735897485]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Navigate the Kitchen Either With A/D ( <- / ->) or by dragging with Right Click"
+
 [node name="Instructions" type="Label" parent="Center/Panel/Margin/Rows" unique_id=1726925963]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28

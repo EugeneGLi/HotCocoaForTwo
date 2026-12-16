@@ -10,10 +10,11 @@ config_version=5
 
 [application]
 
-config/name="HotCocoaForTwoGame"
+config/name="HotCocoaForTwo"
+config/version="beta 1"
 run/main_scene="uid://b2dyecfx310u1"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://dq4qxcurbjbwu"
 
 [autoload]
 
@@ -25,7 +26,6 @@ GlobalItemsDirectory="*uid://x2yu4lw7kkqt"
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
-window/size/borderless=true
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
@@ -71,3 +71,5 @@ Move_Camera={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+lights_and_shadows/icon="res://icon.svg"
+lights_and_shadows/version=""
