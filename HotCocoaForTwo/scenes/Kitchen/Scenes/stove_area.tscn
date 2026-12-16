@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://bl6d2q3iwocav" path="res://assets/Kitchen/Pot/Liquid States/Cocoa2.PNG" id="6_qrlud"]
 [ext_resource type="Texture2D" uid="uid://cgsp4e26vsq17" path="res://assets/Kitchen/Pot/Liquid States/Cocoa3.PNG" id="7_c4tke"]
 [ext_resource type="Texture2D" uid="uid://o028wxioj8a1" path="res://assets/Kitchen/Pot/Liquid States/Cocoa4.PNG" id="8_8r8lg"]
+[ext_resource type="Texture2D" uid="uid://cqx1op40savih" path="res://assets/Kitchen/heat_icon.png" id="10_oh3s1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nvicj"]
 size = Vector2(92, 22)
@@ -21,7 +22,7 @@ width = 256
 height = 256
 noise = SubResource("FastNoiseLite_d4dkl")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_exvvv"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eyhmo"]
 resource_local_to_scene = true
 shader = ExtResource("4_oh3s1")
 shader_parameter/texture1 = ExtResource("5_eyhmo")
@@ -55,7 +56,7 @@ shape = SubResource("RectangleShape2D_nvicj")
 position = Vector2(532, 408)
 
 [node name="Liquid" parent="Bowl2" index="2" unique_id=1405234207]
-material = SubResource("ShaderMaterial_exvvv")
+material = SubResource("ShaderMaterial_eyhmo")
 
 [node name="knob" parent="." unique_id=1112785657 node_paths=PackedStringArray("fire") instance=ExtResource("4_negoy")]
 position = Vector2(644, 844)
@@ -200,6 +201,12 @@ offset_right = 916.58496
 offset_bottom = 641.99023
 scale = Vector2(0.035, 0.062)
 flip_h = true
+
+[node name="heat icon" type="Sprite2D" parent="." unique_id=99906435]
+modulate = Color(0.62, 0.62, 0.62, 1)
+texture_filter = 3
+position = Vector2(700, 887)
+texture = ExtResource("10_oh3s1")
 
 [connection signal="body_entered" from="KitchenScene/Stove_HitBox" to="Bowl2" method="_on_stove_enter"]
 [connection signal="body_entered" from="KitchenScene/Stove_HitBox" to="knob" method="_on_stove_entered"]
