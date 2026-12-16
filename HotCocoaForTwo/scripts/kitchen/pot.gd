@@ -22,17 +22,22 @@ var current_temp: float = 0.0:
 		for val: float in items_in_pot.keys():
 			if value >= val && !is_full():
 				var point = items_in_pot.get(val)
-
 				if(point != null):
 					if !point.is_empty():
 						melt_items(point)
 		if not is_boiling and 90 <= current_temp and not content_types.is_empty():
 			is_boiling = true
 			print("boiling sound")
+		update_simmer()
 ##if the pot is boiling. Used to trigger the boiling sound effect
 var is_boiling := false
 ##if the pot is on the stove
 var on_stove := false
+##The pot starts simmering once it has this temperature
+@export var simmer_temp: float = 50.0
+##How loud the simmer sound is
+@export var simmer_volume_db: float = 6.0
+var simmer_player := AudioStreamPlayer.new() # plays the bubbling loop
 @export_group("Pot 2D")
 ##The grabbable template we'll add to the pot once its full
 ##Liquid pictures: slot 0 = Cocoa1, slot 1 = Cocoa2, slot 2 = Cocoa3
@@ -68,6 +73,11 @@ var items_in_pot : Dictionary[float, Array]
 func _ready() -> void:
 	super._ready()
 	original_mass = self.mass
+	# Set up the simmer sound
+	simmer_player.stream = Sfx.SOUNDS["simmer"]
+	simmer_player.volume_db = simmer_volume_db
+	add_child(simmer_player)
+	simmer_player.finished.connect(func(): if is_simmering(): simmer_player.play())
 	if steam_sprite != null:
 		steam_mat = steam_sprite.material
 		steam_mat.set_shader_parameter("factor", 0.0)
@@ -90,6 +100,7 @@ func add_ingredient(ingredient: Ingredient) -> bool:
 	if is_full():
 		return false
 	content_types.append(ingredient.type)
+	update_simmer()
 	Sfx.play("pop",0.0,true,self)
 	updated_look()
 	ingredient_added.emit(ingredient.type, content_types.size())
@@ -126,11 +137,24 @@ func get_contents_as_text() -> String:
 		names.append(Ingredient.Type.keys()[type])
 	return ", ".join(names)
 
+##True when the pot has something in it and has hot steam
+func is_simmering() -> bool:
+	return not content_types.is_empty() and current_temp >= simmer_temp
+
+##Starts or stops the simmering bubble sound
+func update_simmer() -> void:
+	if is_simmering():
+		if not simmer_player.playing:
+			simmer_player.play()
+	elif simmer_player.playing:
+			simmer_player.stop()
+
 ##Used to empty the pot and its content_types
 func empty_pot() -> void:
 	content_types.clear()
 	self.mass = original_mass
 	updated_look()
+	update_simmer()
 
 ##RECIPES:
 ##The first line that is true takes priority, so put the most specific drinks at the

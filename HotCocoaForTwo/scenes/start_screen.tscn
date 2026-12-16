@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ycl0ty7u1glo" path="res://assets/Backgrounds/Title Screen.png" id="1_tx5wa"]
 [ext_resource type="Texture2D" uid="uid://xuhrdtu0w637" path="res://assets/UI/ButtonPlay.png" id="3_he1sj"]
 [ext_resource type="Texture2D" uid="uid://b0lgrb7vrn8ty" path="res://assets/UI/ButtonQuit.png" id="4_r2jwc"]
+[ext_resource type="Texture2D" uid="uid://gyaakjh3nqg7" path="res://assets/UI/Title.png" id="5_hm208"]
 
 [node name="StartScreen" type="Node2D" unique_id=1786329822]
 script = ExtResource("1_o7i0r")
@@ -21,10 +22,10 @@ expand_mode = 2
 stretch_mode = 5
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1947952969]
-offset_left = 1128.0
-offset_top = 192.0
-offset_right = 1396.0
-offset_bottom = 412.0
+offset_left = 1109.0
+offset_top = 563.0
+offset_right = 1377.0
+offset_bottom = 783.0
 
 [node name="Start" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1602449408]
 layout_mode = 2
@@ -37,6 +38,15 @@ layout_mode = 2
 theme_override_colors/icon_hover_color = Color(1, 0, 1, 1)
 icon = ExtResource("4_r2jwc")
 flat = true
+
+[node name="Title" type="TextureRect" parent="CanvasLayer" unique_id=2036694950]
+offset_left = 1001.0
+offset_top = 21.0
+offset_right = 1451.0
+offset_bottom = 471.0
+texture = ExtResource("5_hm208")
+expand_mode = 1
+stretch_mode = 5
 
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
