@@ -176,4 +176,5 @@ metadata/_edit_lock_ = true
 [connection signal="cup_served" from="Areas/counter area/countertop" to="UI/EndScreen" method="show_end_screen"]
 [connection signal="body_entered" from="World Border" to="." method="_on_area_body_entered"]
 
+[editable path="Areas/Storage"]
 [editable path="Areas/counter area"]
