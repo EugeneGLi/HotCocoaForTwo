@@ -57,7 +57,7 @@ position = Vector2(532, 408)
 material = SubResource("ShaderMaterial_exvvv")
 
 [node name="knob" parent="." unique_id=1112785657 node_paths=PackedStringArray("fire") instance=ExtResource("4_negoy")]
-position = Vector2(864, 709)
+position = Vector2(644, 844)
 scale = Vector2(0.5, 0.5)
 fire = NodePath("../fires/fire")
 
