@@ -28,6 +28,9 @@ func _ready() -> void:
 	#assert(instance_count == 1, "Multiple Hand Objects exist!")
 
 
+##Runs when the hand leaves the game to fix a bug of multiple hands
+func _exit_tree() -> void:
+	instance_count -= 1 # so the next game starts counting from zero
 
 @warning_ignore("unused_parameter")
 func _physics_process(delta: float) -> void:

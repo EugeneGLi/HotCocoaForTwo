@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cai0m5xuone5r" path="res://scenes/Kitchen/Ingredients/ingredient.tscn" id="1_hy7xg"]
 [ext_resource type="Texture2D" uid="uid://dmd08ot5teyxj" path="res://assets/Kitchen/Ingredients/chocolate.png" id="2_ds5d5"]
 [ext_resource type="Script" uid="uid://chd2p7up6h0j7" path="res://scripts/kitchen/movable objects/ingredients/chocolate_bar.gd" id="2_tkqv0"]
+[ext_resource type="Texture2D" uid="uid://dloq5elef6bhi" path="res://assets/Kitchen/Ingredients/Chocolate no wrapper.png" id="3_p5d8o"]
 [ext_resource type="Script" uid="uid://cna6iuj1k20oq" path="res://scenes/Kitchen/Ingredients/chop_circle.gd" id="4_dn7ad"]
 
 [sub_resource type="Shader" id="Shader_tylr0"]
@@ -68,7 +69,7 @@ void fragment() {
 	}
 }"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_dn7ad"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p5d8o"]
 resource_local_to_scene = true
 shader = SubResource("Shader_tylr0")
 shader_parameter/color = Color(1, 1, 1, 1)
@@ -84,24 +85,29 @@ size = Vector2(85.30734, 212.29407)
 [node name="Chocolate" unique_id=993039001 instance=ExtResource("1_hy7xg")]
 script = ExtResource("2_tkqv0")
 is_chopped = false
+chopped_texture = ExtResource("3_p5d8o")
+chopped_scale = Vector2(0.28, 0.28)
+chopped_rotation_degrees = 46.8
+chopped_offset = Vector2(-338.5, 7.5)
 
 [node name="GrabbableTemplate" parent="." index="0" unique_id=1450439087 groups=["Choppable"]]
 
 [node name="Sprite" parent="GrabbableTemplate" index="0" unique_id=2049580082]
-material = SubResource("ShaderMaterial_dn7ad")
+material = SubResource("ShaderMaterial_p5d8o")
 texture = ExtResource("2_ds5d5")
 
 [node name="CollisionBox" parent="GrabbableTemplate" index="1" unique_id=1875963700]
-visible = false
 position = Vector2(-3.8319361, 1.3134135)
 rotation = 0.8176156
 scale = Vector2(0.99999964, 0.99999964)
 shape = SubResource("RectangleShape2D_tkqv0")
 
 [node name="GrabbableArea" parent="GrabbableTemplate" index="2" unique_id=66990672]
-visible = false
 rotation = -0.7853982
 scale = Vector2(2.1305375, 1)
+
+[node name="CollisionShape2D" parent="GrabbableTemplate/GrabbableArea" index="0" unique_id=921676458]
+visible = true
 
 [node name="ChopCircle" type="Node2D" parent="GrabbableTemplate" index="3" unique_id=1197733952]
 scale = Vector2(2, 2)

@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://cmaooh2impgyq"]
+
+[ext_resource type="Script" uid="uid://d4dbrldky3nna" path="res://scripts/kitchen/hand.gd" id="1_gjpvo"]
+[ext_resource type="Shader" uid="uid://ihjiyr6nhntm" path="res://shaders/tabletemp.gdshader" id="2_pb3k6"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="3_urs2a"]
+[ext_resource type="PackedScene" uid="uid://cvacwf6q2s7nr" path="res://scenes/hand.tscn" id="4_m1bvj"]
+[ext_resource type="PackedScene" uid="uid://cai0m5xuone5r" path="res://scenes/Kitchen/Ingredients/ingredient.tscn" id="6_god2a"]
+[ext_resource type="Script" uid="uid://crm58d3x34hwd" path="res://scripts/kitchen/chopping_zone.gd" id="7_np76i"]
+[ext_resource type="PackedScene" uid="uid://bjhawf5rwu08h" path="res://scenes/Kitchen/Items/knife.tscn" id="8_0to0x"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l20p6"]
+shader = ExtResource("2_pb3k6")
+shader_parameter/tex = ExtResource("3_urs2a")
+shader_parameter/horizon = 6.515
+
+[sub_resource type="Shader" id="Shader_tylr0"]
+code = "shader_type canvas_item;
+
+uniform vec4 color : source_color = vec4(1.0);
+uniform float width : hint_range(0, 10) = 1.0;
+uniform int pattern : hint_range(0, 2) = 0; // diamond, circle, square
+uniform bool inside = false;
+uniform bool add_margins = true; // only useful when inside is false
+uniform bool active = true;
+void vertex() {
+	if (add_margins) {
+		VERTEX += (UV * 2.0 - 1.0) * width;
+	}
+}
+
+bool hasContraryNeighbour(vec2 uv, vec2 texture_pixel_size, sampler2D texture) {
+	for (float i = -ceil(width); i <= ceil(width); i++) {
+		float x = abs(i) > width ? width * sign(i) : i;
+		float offset;
+		
+		if (pattern == 0) {
+			offset = width - abs(x);
+		} else if (pattern == 1) {
+			offset = floor(sqrt(pow(width + 0.5, 2) - x * x));
+		} else if (pattern == 2) {
+			offset = width;
+		}
+		
+		for (float j = -ceil(offset); j <= ceil(offset); j++) {
+			float y = abs(j) > offset ? offset * sign(j) : j;
+			vec2 xy = uv + texture_pixel_size * vec2(x, y);
+			
+			if ((xy != clamp(xy, vec2(0.0), vec2(1.0)) || texture(texture, xy).a <= 0.0) == inside) {
+				return true;
+			}
+		}
+	}
+	
+	return false;
+}
+
+void fragment() {
+	vec2 uv = UV;
+	if (add_margins) {
+		vec2 texture_pixel_size = vec2(1.0) / (vec2(1.0) / TEXTURE_PIXEL_SIZE + vec2(width * 2.0));
+		
+		uv = (uv - texture_pixel_size * width) * TEXTURE_PIXEL_SIZE / texture_pixel_size;
+		
+		if (uv != clamp(uv, vec2(0.0), vec2(1.0))) {
+			COLOR.a = 0.0;
+		} else {
+			COLOR = texture(TEXTURE, uv);
+		}
+	} else {
+		COLOR = texture(TEXTURE, uv);
+	}
+	
+	if ((COLOR.a > 0.0) == inside && hasContraryNeighbour(uv, TEXTURE_PIXEL_SIZE, TEXTURE) && active) {
+		COLOR.rgb = inside ? mix(COLOR.rgb, color.rgb, color.a) : color.rgb;
+		COLOR.a += (1.0 - COLOR.a) * color.a;
+	}
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wlg7m"]
+resource_local_to_scene = true
+shader = SubResource("Shader_tylr0")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 5.0000002375
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/active = false
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e1qvk"]
+size = Vector2(1221.5, 191)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ruus"]
+size = Vector2(1200, 800)
+
+[node name="Node2D" type="Node2D" unique_id=1738999152]
+script = ExtResource("1_gjpvo")
+
+[node name="table" type="Sprite2D" parent="." unique_id=1138692711]
+modulate = Color(0.64705884, 0.16470589, 0.16470589, 1)
+self_modulate = Color(0.64705884, 0.16470589, 0.16470589, 1)
+material = SubResource("ShaderMaterial_l20p6")
+position = Vector2(583, 626.5)
+scale = Vector2(8.859375, 4.273437)
+texture = ExtResource("3_urs2a")
+
+[node name="Hand" parent="." unique_id=872173790 instance=ExtResource("4_m1bvj")]
+position = Vector2(769, 384)
+
+[node name="Ingredient" parent="." unique_id=92610464 instance=ExtResource("6_god2a")]
+position = Vector2(199, 404)
+
+[node name="GrabbableTemplate" parent="Ingredient" index="0" unique_id=1450439087 groups=["Choppable"]]
+
+[node name="Sprite" parent="Ingredient/GrabbableTemplate" index="0" unique_id=2049580082]
+material = SubResource("ShaderMaterial_wlg7m")
+
+[node name="CollisionBox" parent="Ingredient/GrabbableTemplate" index="1" unique_id=1875963700]
+visible = true
+
+[node name="GrabbableArea" parent="Ingredient/GrabbableTemplate" index="2" unique_id=66990672]
+visible = true
+
+[node name="CollisionShape2D" parent="Ingredient/GrabbableTemplate/GrabbableArea" index="0" unique_id=921676458]
+visible = true
+
+[node name="table2" type="StaticBody2D" parent="." unique_id=219589099]
+
+[node name="table collision" type="CollisionShape2D" parent="table2" unique_id=976665633]
+position = Vector2(619.25, 723)
+shape = SubResource("RectangleShape2D_e1qvk")
+
+[node name="ChoppingZone" type="Area2D" parent="." unique_id=1986180533 node_paths=PackedStringArray("knife")]
+visible = false
+position = Vector2(600, 520)
+script = ExtResource("7_np76i")
+knife = NodePath("../Knife/Knife_RigidBody")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChoppingZone" unique_id=1309077922]
+shape = SubResource("RectangleShape2D_3ruus")
+
+[node name="Knife" parent="." unique_id=34372068 instance=ExtResource("8_0to0x")]
+position = Vector2(929, 403)
+
+[editable path="Ingredient"]
+[editable path="Ingredient/GrabbableTemplate"]
