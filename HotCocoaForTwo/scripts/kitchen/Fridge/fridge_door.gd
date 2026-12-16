@@ -91,7 +91,15 @@ func _on_toggle_door(state: bool) -> void:
 		if not GlobalItemsDirectory.RigidBodies.has(item):
 			continue
 		item.freeze = !state
-		GlobalItemsDirectory.from_rigid_body(item).sprite.visible = state
+		var movable_object = GlobalItemsDirectory.from_rigid_body(item)
+		movable_object.sprite.visible = state
+		for child in item.get_children():
+			if child is CollisionShape2D:
+				child = child as CollisionShape2D
+				child.disabled = !state
+			elif child is CollisionPolygon2D:
+				child = child as CollisionShape2D
+				child.disabled = !state
 	for platform in platforms.get_children():
 		platform.disabled = !state
 

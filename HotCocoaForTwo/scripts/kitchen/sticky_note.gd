@@ -17,6 +17,9 @@ func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> vo
 		var menu := get_tree().get_first_node_in_group("note_menu")
 		if menu:
 			menu.open()
+			sprite.material.set_shader_parameter("width", 0.0)
+			sprite.material.set_shader_parameter("highlight", false)
+
 
 func _on_mouse_entered() -> void:
 	sprite.scale = normal_scale * hover_scale # sticky note grows

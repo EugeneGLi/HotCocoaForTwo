@@ -1,11 +1,23 @@
 [gd_scene format=3 uid="uid://6adk851omohi"]
 
 [ext_resource type="Script" uid="uid://7gq5nbhntj67" path="res://scripts/kitchen/sticky_note.gd" id="1_xkgb4"]
+[ext_resource type="Shader" uid="uid://2mphbtjpnii1" path="res://shaders/outline.gdshader" id="2_k7cmk"]
 [ext_resource type="Texture2D" uid="uid://c87ckfnvqd82s" path="res://assets/Kitchen/Fridge/FridgeDoorFront.png" id="2_xkgb4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4e05h"]
+shader = ExtResource("2_k7cmk")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 10.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+shader_parameter/active = true
+shader_parameter/highlight = true
+shader_parameter/speed = 5.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e56nt"]
 atlas = ExtResource("2_xkgb4")
-region = Rect2(0, 0, 125.431496, 127.97043)
+region = Rect2(0, 0, 161.88657, 150.83397)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lyljj"]
 size = Vector2(298.10422, 306.3631)
@@ -15,10 +27,12 @@ script = ExtResource("1_xkgb4")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=577958673]
 texture_filter = 3
+material = SubResource("ShaderMaterial_4e05h")
 texture = SubResource("AtlasTexture_e56nt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=695896024]
-position = Vector2(-0.60135007, -0.21668673)
+visible = false
+position = Vector2(-20, -12)
 rotation = -0.17510884
 scale = Vector2(0.34999987, 0.34999987)
 shape = SubResource("RectangleShape2D_lyljj")

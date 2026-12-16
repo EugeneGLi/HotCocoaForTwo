@@ -30,6 +30,8 @@ shader_parameter/pattern = 0
 shader_parameter/inside = true
 shader_parameter/add_margins = true
 shader_parameter/active = false
+shader_parameter/highlight = false
+shader_parameter/speed = 1.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1g6qo"]
 atlas = ExtResource("3_1g6qo")
@@ -98,6 +100,7 @@ position = Vector2(321, 462)
 texture = SubResource("AtlasTexture_1g6qo")
 
 [node name="GrabbableHandleArea" type="Area2D" parent="FridgeDoor/DoorHandle" unique_id=1676492664 groups=["Grabbable"]]
+visible = false
 collision_priority = 2.0
 monitoring = false
 priority = 2
@@ -116,14 +119,13 @@ metadata/_edit_lock_ = true
 position = Vector2(84, 0)
 
 [node name="Door_closed" type="Sprite2D" parent="FridgeDoor" unique_id=1410743787]
-visible = false
 y_sort_enabled = true
 position = Vector2(423, 468)
 texture = SubResource("AtlasTexture_ynyxh")
 metadata/_edit_lock_ = true
 
 [node name="StickyNote" parent="FridgeDoor/Door_closed" unique_id=732052893 instance=ExtResource("6_1g6qo")]
-position = Vector2(144, 207)
+position = Vector2(160, 232)
 
 [node name="RightLimit" type="Node2D" parent="FridgeDoor" unique_id=1872783618]
 position = Vector2(1139, 318)
@@ -132,6 +134,7 @@ position = Vector2(1139, 318)
 position = Vector2(649, -47)
 
 [node name="DoorWay" type="Area2D" parent="FridgeDoor" unique_id=508838162]
+visible = false
 input_pickable = false
 priority = 1
 

@@ -20,6 +20,8 @@ shader_parameter/pattern = 0
 shader_parameter/inside = false
 shader_parameter/add_margins = true
 shader_parameter/active = false
+shader_parameter/highlight = false
+shader_parameter/speed = 1.0
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_d4dkl"]
 noise_type = 3
@@ -49,6 +51,8 @@ shader_parameter/pattern = 0
 shader_parameter/inside = false
 shader_parameter/add_margins = true
 shader_parameter/active = false
+shader_parameter/highlight = false
+shader_parameter/speed = 1.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_e1qvk"]
 radius = 18.0
