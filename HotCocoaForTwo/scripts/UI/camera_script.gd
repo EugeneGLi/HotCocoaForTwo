@@ -10,6 +10,8 @@ extends Node2D
 @export var bound_size : float = 4200.0
 @export var left_bound : Node2D
 @export var right_bound : Node2D
+
+
 enum state {MOVING,STOP_LEFT, STOP_RIGHT}
 
 var offset: float
@@ -27,6 +29,8 @@ func _ready() -> void:
 	offset = bounds.size.x / 2
 	%right_bound.position.x = %bounds.position.x + offset
 	%left_bound.position.x = %bounds.position.x - offset
+	
+	rb.position.x = %left_bound.position.x
 var move_cam: bool = false
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("Move_Camera"):

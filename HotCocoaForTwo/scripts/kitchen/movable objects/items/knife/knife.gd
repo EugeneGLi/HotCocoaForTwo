@@ -6,11 +6,11 @@ func _on_main_thingy_grab_item(info: bool, hand: Area2D) -> void:
 		return
 	isGrabbed = info
 	if info:
-		rigidBody.angular_velocity = 0
-	rigidBody.gravity_scale = 0 if info else current_grav
+		knife_hold_point.angular_velocity = 0
+	knife_hold_point.gravity_scale = 0 if info else current_grav
 
 @export var sharp_part : Node2D
-
+@export var knife_hold_point : RigidBody2D
 @export var knife_parts : Array[GrabbableRigidBody]
 signal chop(to_cut: Ingredient)
 func _ready() -> void:
@@ -35,3 +35,11 @@ func reset_position() -> void:
 		count = 0
 		for part in knife_parts:
 			part.reset_requested = true
+
+func handle_grabbed(_delta: float) -> void:
+	if isGrabbed:
+		var destination := get_global_mouse_position()
+		var current := knife_hold_point.global_position
+		var distance := destination - current
+		knife_hold_point.linear_velocity = (distance / _delta).limit_length(max_speed)
+		knife_hold_point.angular_velocity = move_toward(knife_hold_point.angular_velocity, 0.0, angular_damping * _delta * 10.0)
