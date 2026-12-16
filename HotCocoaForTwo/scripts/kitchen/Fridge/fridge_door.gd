@@ -46,6 +46,10 @@ func _physics_process(delta: float) -> void:
 				continue
 			if movable_object.rigidbody_enabled:
 				items_in_fridge.append(movable_object.rigidBody)
+				if movable_object is Ingredient:
+					var body := movable_object.rigidBody as GrabbableRigidBody
+					if body != null and not body.position_reset.is_connected(_on_fridge_item_reset.bind(body)):
+						body.position_reset.connect(_on_fridge_item_reset.bind(body))
 				_on_toggle_door(is_open)
 	if isGrabbed:
 		position_x = get_local_mouse_position().x 
@@ -91,18 +95,22 @@ func _on_toggle_door(state: bool) -> void:
 	for item in items_in_fridge:
 		if not GlobalItemsDirectory.RigidBodies.has(item):
 			continue
-		item.freeze = !state
-		var movable_object = GlobalItemsDirectory.from_rigid_body(item)
-		movable_object.sprite.visible = state
-		for child in item.get_children():
-			if child is CollisionShape2D:
-				child = child as CollisionShape2D
-				child.disabled = !state
-			elif child is CollisionPolygon2D:
-				child = child as CollisionShape2D
-				child.disabled = !state
+		_set_item_door_state(item, state)
 	for platform in platforms.get_children():
 		platform.disabled = !state
+
+func _set_item_door_state(item: RigidBody2D, state: bool) -> void:
+	item.freeze = !state
+	var movable_object = GlobalItemsDirectory.from_rigid_body(item)
+	movable_object.sprite.visible = state
+	for child in item.get_children():
+		if child is CollisionShape2D or child is CollisionPolygon2D:
+			child.disabled = !state
+
+func _on_fridge_item_reset(body: GrabbableRigidBody) -> void:
+	_fridge_enter_helper(body)
+	if not is_open:
+		_set_item_door_state(body, false)
 
 
 func _on_fridge_entered(body: Node2D) -> void:

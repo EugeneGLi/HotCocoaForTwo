@@ -4,6 +4,7 @@ extends MovableObject
 
 ##Used for sounds effects, recipe checkers, etc.
 signal ingredient_added(type: Ingredient.Type, total: int)
+signal contents_changed(total: int)
 ##Used when the pot reaches its max size
 signal pot_full
 
@@ -104,6 +105,7 @@ func add_ingredient(ingredient: Ingredient) -> bool:
 	Sfx.play("pop",0.0,true,self)
 	updated_look()
 	ingredient_added.emit(ingredient.type, content_types.size())
+	contents_changed.emit(content_types.size())
 	self.mass += ingredient.mass
 	portion_filled += ingredient.mass
 	print("Pot now contains: ", get_contents_as_text())
@@ -152,6 +154,7 @@ func update_simmer() -> void:
 ##Used to empty the pot and its content_types
 func empty_pot() -> void:
 	content_types.clear()
+	contents_changed.emit(content_types.size())
 	self.mass = original_mass
 	updated_look()
 	update_simmer()

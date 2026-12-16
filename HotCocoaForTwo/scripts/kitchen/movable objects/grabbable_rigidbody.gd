@@ -1,6 +1,8 @@
 class_name GrabbableRigidBody
 extends RigidBody2D
 
+signal position_reset
+
 var reset_requested := false
 var original_position : Vector2
 
@@ -14,6 +16,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 		state.transform = Transform2D(0.0,original_position)
 		state.linear_velocity = Vector2()
 		state.angular_velocity = 0.0
+		call_deferred("emit_signal", "position_reset")
 
 func reset_position() -> void:
 	reset_requested = true

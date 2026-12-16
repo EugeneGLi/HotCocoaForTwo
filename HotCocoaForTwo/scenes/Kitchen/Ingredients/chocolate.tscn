@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://dmd08ot5teyxj" path="res://assets/Kitchen/Ingredients/chocolate.png" id="2_ds5d5"]
 [ext_resource type="Script" uid="uid://chd2p7up6h0j7" path="res://scripts/kitchen/movable objects/ingredients/chocolate_bar.gd" id="2_tkqv0"]
 [ext_resource type="Texture2D" uid="uid://dloq5elef6bhi" path="res://assets/Kitchen/Ingredients/Chocolate no wrapper.png" id="3_p5d8o"]
-[ext_resource type="Script" uid="uid://cna6iuj1k20oq" path="res://scenes/Kitchen/Ingredients/chop_circle.gd" id="4_dn7ad"]
 
 [sub_resource type="Shader" id="Shader_tylr0"]
 code = "shader_type canvas_item;
@@ -108,9 +107,5 @@ scale = Vector2(2.1305375, 1)
 
 [node name="CollisionShape2D" parent="GrabbableTemplate/GrabbableArea" index="0" unique_id=921676458]
 visible = true
-
-[node name="ChopCircle" type="Node2D" parent="GrabbableTemplate" index="3" unique_id=1197733952]
-scale = Vector2(2, 2)
-script = ExtResource("4_dn7ad")
 
 [editable path="GrabbableTemplate"]
