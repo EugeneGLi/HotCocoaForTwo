@@ -12,6 +12,7 @@ script = ExtResource("1_o7i0r")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=608308015]
 
 [node name="Background" type="TextureRect" parent="CanvasLayer" unique_id=1711675529]
+texture_filter = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -28,18 +29,21 @@ offset_right = 1377.0
 offset_bottom = 783.0
 
 [node name="Start" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1602449408]
+texture_filter = 3
 layout_mode = 2
 theme_override_colors/icon_hover_color = Color(1, 0, 1, 1)
 icon = ExtResource("3_he1sj")
 flat = true
 
 [node name="Quit" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=191274304]
+texture_filter = 3
 layout_mode = 2
 theme_override_colors/icon_hover_color = Color(1, 0, 1, 1)
 icon = ExtResource("4_r2jwc")
 flat = true
 
 [node name="Title" type="TextureRect" parent="CanvasLayer" unique_id=2036694950]
+texture_filter = 3
 offset_left = 1001.0
 offset_top = 21.0
 offset_right = 1451.0

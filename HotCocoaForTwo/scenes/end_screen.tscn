@@ -17,6 +17,7 @@ grow_vertical = 2
 color = Color(0.16078432, 0.11372549, 0.11372549, 1)
 
 [node name="Background" type="TextureRect" parent="." unique_id=2136561810]
+texture_filter = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -33,9 +34,10 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -150.0
+offset_left = -210.0
 offset_top = -66.0
-offset_right = 150.0
+offset_right = 210.0
+offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/separation = 20

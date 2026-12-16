@@ -10,6 +10,7 @@ size = Vector2(500, 200)
 
 [node name="table" type="Sprite2D" parent="." unique_id=279699644]
 z_index = -4
+texture_filter = 3
 position = Vector2(601, 299)
 texture = ExtResource("1_jn8fr")
 

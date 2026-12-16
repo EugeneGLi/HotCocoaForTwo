@@ -82,6 +82,7 @@ area2d = NodePath("WhenGrabbable")
 rigidBody = NodePath(".")
 
 [node name="Steam" parent="." unique_id=71452223 instance=ExtResource("2_8m7u4")]
+texture_filter = 3
 position = Vector2(-8, -302)
 
 [node name="PotBack" type="Sprite2D" parent="." unique_id=1512527938]

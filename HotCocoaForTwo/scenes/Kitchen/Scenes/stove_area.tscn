@@ -38,6 +38,7 @@ shader_parameter/edge_softness = 0.05
 [node name="KitchenScene" type="Sprite2D" parent="." unique_id=1183903517]
 process_priority = -100
 z_index = -5
+texture_filter = 3
 position = Vector2(637, 314)
 texture = ExtResource("1_exvvv")
 metadata/_edit_lock_ = true

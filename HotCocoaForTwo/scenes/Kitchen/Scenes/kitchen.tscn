@@ -6,5 +6,6 @@
 
 [node name="table" type="Sprite2D" parent="." unique_id=1138692711]
 z_index = -4
+texture_filter = 3
 position = Vector2(596, 269)
 texture = ExtResource("1_gloob")

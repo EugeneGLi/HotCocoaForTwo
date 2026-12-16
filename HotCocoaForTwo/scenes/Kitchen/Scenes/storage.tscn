@@ -63,12 +63,14 @@ size = Vector2(558, 19)
 
 [node name="scene" type="Sprite2D" parent="." unique_id=2037278696]
 z_index = -2
+texture_filter = 3
 position = Vector2(592, 358)
 texture = ExtResource("4_1g6qo")
 metadata/_edit_lock_ = true
 
 [node name="Inside" type="Sprite2D" parent="." unique_id=1093719897]
 z_index = -1
+texture_filter = 3
 position = Vector2(297, 442)
 texture = SubResource("AtlasTexture_nvicj")
 metadata/_edit_lock_ = true
@@ -90,11 +92,13 @@ rigidbody_enabled = false
 
 [node name="Door_open" type="Sprite2D" parent="FridgeDoor" unique_id=611385285]
 z_index = -1
+texture_filter = 3
 position = Vector2(916, 461)
 texture = SubResource("AtlasTexture_e1qvk")
 metadata/_edit_lock_ = true
 
 [node name="DoorHandle" type="Sprite2D" parent="FridgeDoor" unique_id=997671111]
+texture_filter = 3
 material = SubResource("ShaderMaterial_6wty1")
 position = Vector2(321, 462)
 texture = SubResource("AtlasTexture_1g6qo")
@@ -120,6 +124,7 @@ position = Vector2(84, 0)
 
 [node name="Door_closed" type="Sprite2D" parent="FridgeDoor" unique_id=1410743787]
 y_sort_enabled = true
+texture_filter = 3
 position = Vector2(423, 468)
 texture = SubResource("AtlasTexture_ynyxh")
 metadata/_edit_lock_ = true

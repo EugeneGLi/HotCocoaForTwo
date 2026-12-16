@@ -25,6 +25,7 @@ sprite = NodePath("Sprite2D")
 rigidbody_enabled = false
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1753392606]
+texture_filter = 1
 material = SubResource("ShaderMaterial_eu8n0")
 scale = Vector2(1.8, 1.8)
 texture = ExtResource("3_0yeis")

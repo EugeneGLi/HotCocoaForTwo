@@ -10,6 +10,7 @@ size = Vector2(560, 298)
 
 [node name="table" type="Sprite2D" parent="." unique_id=1138692711]
 z_index = -4
+texture_filter = 3
 position = Vector2(616, 210)
 texture = ExtResource("1_wgivi")
 
