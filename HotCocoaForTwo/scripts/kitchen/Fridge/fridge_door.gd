@@ -101,7 +101,10 @@ func _on_toggle_door(state: bool) -> void:
 func _set_item_door_state(item: RigidBody2D, state: bool) -> void:
 	item.freeze = !state
 	var movable_object = GlobalItemsDirectory.from_rigid_body(item)
-	movable_object.sprite.visible = state
+	if movable_object == null:
+		return
+	if movable_object.sprite != null:
+		movable_object.sprite.visible = state
 	for child in item.get_children():
 		if child is CollisionShape2D or child is CollisionPolygon2D:
 			child.disabled = !state

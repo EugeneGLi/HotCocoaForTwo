@@ -74,7 +74,7 @@ visible = false
 [node name="NoteMenu" parent="UI" unique_id=1395920282 instance=ExtResource("18_dp3eg")]
 visible = false
 
-[node name="IngredientProgress" parent="UI" node_paths=PackedStringArray("pot") instance=ExtResource("19_progress")]
+[node name="IngredientProgress" parent="UI" unique_id=217322103 node_paths=PackedStringArray("pot") instance=ExtResource("19_progress")]
 pot = NodePath("../../Areas/stove area/Bowl2")
 
 [node name="Camera" parent="." unique_id=1961589255 node_paths=PackedStringArray("left_bound", "right_bound") instance=ExtResource("2_0wfyh")]
