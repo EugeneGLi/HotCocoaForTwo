@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://decgiqqhrwf8e"
-path="res://.godot/imported/CupFullIcon.PNG-e7fea4ac2d48ee789201201a56ea4f75.ctex"
+uid="uid://c5mxlwh44ae14"
+path="res://.godot/imported/HotCocoaForTwoIcon.png-03971bc82d6c3051b15a406cc2868f2a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Kitchen/Cup/CupFullIcon.PNG"
-dest_files=["res://.godot/imported/CupFullIcon.PNG-e7fea4ac2d48ee789201201a56ea4f75.ctex"]
+source_file="res://assets/HotCocoaForTwoIcon.png"
+dest_files=["res://.godot/imported/HotCocoaForTwoIcon.png-03971bc82d6c3051b15a406cc2868f2a.ctex"]
 
 [params]
 

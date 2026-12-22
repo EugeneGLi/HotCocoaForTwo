@@ -14,7 +14,7 @@ config/name="HotCocoaForTwo"
 config/version="beta 1"
 run/main_scene="uid://b2dyecfx310u1"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="uid://dq4qxcurbjbwu"
+config/icon="uid://c5mxlwh44ae14"
 
 [autoload]
 
