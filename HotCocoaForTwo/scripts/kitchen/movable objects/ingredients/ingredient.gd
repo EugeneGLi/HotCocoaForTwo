@@ -19,17 +19,10 @@ func _ready() -> void:
 @export var melting_point: float = 50.0
 
 func _on_main_thingy_grab_item(info: bool, hand: Area2D) -> void:
-	if hand != area2d:
-		return
-	isGrabbed = info
-	if info:
-		#rigidBody.angular_velocity = 0
-		rigidBody.position = get_local_mouse_position()
-	else:
+	super._on_main_thingy_grab_item(info,hand)
+	if !info:
 		ingredient_released.emit(grabbable_area, self)
-	rigidBody.gravity_scale = 0 if info else current_grav
 
-# Used to stop the pot from counting the ingredient that was just dropped, twice
 var is_used: bool = false
 
 # Called by the pot when it accepts this ingredient

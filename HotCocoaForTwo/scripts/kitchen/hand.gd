@@ -23,6 +23,7 @@ signal grab_item(info: bool, hand: Area2D)
 func _ready() -> void:
 	if instance == null:
 		instance = self
+		GlobalItemsDirectory.set_hand(self)
 	else:
 		push_error("multiple hands in scene")
 	#assert(instance_count == 1, "Multiple Hand Objects exist!")

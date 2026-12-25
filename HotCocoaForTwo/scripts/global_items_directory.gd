@@ -13,6 +13,8 @@ var Areas : Dictionary[Area2D, MovableObject]
 ##grabbable items such that [grabbled item's main rigidbody , grabbable item node]
 var RigidBodies : Dictionary[RigidBody2D, MovableObject]
 signal setup_done()
+
+var Hand_node: Hand = null
 func _ready() -> void:
 	setup()
 	await setup_done
@@ -42,3 +44,6 @@ func set_area_pair_for(value: MovableObject) -> void:
 
 func set_rb_pair_for(value: MovableObject) -> void:
 	RigidBodies.set(value.rigidBody, value)
+
+func set_hand(hand : Hand) -> void:
+	Hand_node = hand

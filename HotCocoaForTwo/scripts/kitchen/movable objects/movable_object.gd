@@ -39,13 +39,21 @@ func _ready() -> void:
 	if rigidbody_enabled : current_grav = rigidBody.gravity_scale
 	original_pos = rigidBody.global_position if rigidbody_enabled else global_position
 func handle_grabbed(_delta: float) -> void:
-	if isGrabbed:
-		var destination := get_global_mouse_position()
+	if isGrabbed and toFollow != null:
+		var destination : Vector2 = toFollow.hand.global_position
 		var current := rigidBody.global_position
 		var distance := destination - current
 		rigidBody.linear_velocity = (distance / _delta).limit_length(max_speed)
 		rigidBody.angular_velocity = move_toward(rigidBody.angular_velocity, 0.0, angular_damping * _delta * 10.0)
-@abstract func _on_main_thingy_grab_item(info: bool, hand: Area2D) -> void
+
+func _on_main_thingy_grab_item(info: bool, hand: Area2D) -> void:
+	if hand != area2d:
+		return
+	isGrabbed = info
+	toFollow = GlobalItemsDirectory.Hand_node if info else null
+	if info:
+		rigidBody.position = get_local_mouse_position()
+	rigidBody.gravity_scale = 0 if info else current_grav
 
 # To add a new ingredient kind type a new name inside the { } below
 # Make sure to add the name at the end of the list and add a color for it in pot.gd
