@@ -52,7 +52,7 @@ void vertex() {
 }
 
 void fragment() {
-	vec2 noise_offset = hash22(flame_seed + 17.31);
+	vec2 noise_offset = hash22((flame_seed + 17.31) * (SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x));
 	vec4 sum_color;
 	float mod_time = mod(TIME * animation_factor , 6000.0);
 	vec2 coord = UV / stretch;
